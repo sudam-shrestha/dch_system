@@ -21,4 +21,8 @@ class Driver extends Model
        'status',
        'due'
     ];
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
 }

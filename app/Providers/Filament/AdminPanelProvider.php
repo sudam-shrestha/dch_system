@@ -28,6 +28,7 @@ class AdminPanelProvider extends PanelProvider
             ->path('admin')
             ->authGuard('admin')
             ->registration()
+            ->sidebarCollapsibleOnDesktop()
             ->profile()
             ->login()
             ->colors([
