@@ -5,6 +5,7 @@ namespace App\Filament\Resources;
 use App\Filament\Resources\VehicleTypeResource\Pages;
 use App\Filament\Resources\VehicleTypeResource\RelationManagers;
 use App\Models\VehicleType;
+use App\Filament\Resources\VechicleResource;
 use Filament\Forms;
 use Filament\Forms\Components\Section;
 use Filament\Forms\Form;
@@ -18,19 +19,27 @@ class VehicleTypeResource extends Resource
 {
     protected static ?string $model = VehicleType::class;
 
+    protected static ?string $navigationGroup = 'Vehicle Management';
     protected static ?string $navigationIcon = 'heroicon-o-map';
-
+    public static function getNavigationBadge(): ?string
+    {
+        return static::getModel()::count();
+    }
+    public static function getNavigationBadgeColor(): string|array|null
+    {
+        return 'primary';
+    }
     public static function form(Form $form): Form
     {
         return $form
             ->schema([
-               Section::make('Vehicle Type Details')
-               ->columns(2)
-               ->schema([
-                    Forms\Components\TextInput::make('name')
-                    ->required()
-                    ->maxLength(255),
-               ])
+                Section::make('Vehicle Type Details')
+                    ->columns(2)
+                    ->schema([
+                        Forms\Components\TextInput::make('name')
+                            ->required()
+                            ->maxLength(255),
+                    ])
             ]);
     }
 
@@ -53,10 +62,13 @@ class VehicleTypeResource extends Resource
                 //
             ])
             ->actions([
+                Tables\Actions\ViewAction::make(),
                 Tables\Actions\EditAction::make(),
+                Tables\Actions\DeleteAction::make(),
             ])
             ->bulkActions([
                 Tables\Actions\BulkActionGroup::make([
+
                     Tables\Actions\DeleteBulkAction::make(),
                 ]),
             ]);

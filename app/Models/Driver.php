@@ -25,4 +25,8 @@ class Driver extends Model
     {
         return $this->belongsTo(User::class);
     }
+    public function driver_availabilities()
+    {
+        return $this->hasMany(DriverAvailability::class);
+    }
 }
