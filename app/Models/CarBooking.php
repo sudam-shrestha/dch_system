@@ -1,0 +1,22 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+class CarBooking extends Model
+{
+    public function passenger(): BelongsTo
+    {   
+        return $this->belongsTo(Passenger::class);
+    }
+    public function car_owner(): BelongsTo
+    {   
+        return $this->belongsTo(CarOwner::class);
+    }
+    public function vehicle_type(): BelongsTo
+    {   
+        return $this->belongsTo(VehicleType::class);
+    }
+}

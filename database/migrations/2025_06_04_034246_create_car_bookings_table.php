@@ -1,0 +1,40 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('car_bookings', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('passenger_id')->constrained('passengers');
+            $table->foreignId('car_onwer_id')->constrained('car_owners');
+            $table->date('date');
+            $table->time('departure_time');
+            $table->string('from');
+            $table->string('to');
+            $table->foreignId('vehicle_type_id')->constrained('vehicle_types');
+            $table->integer('passenger_count');
+            $table->integer('bag_luggage_count');
+            $table->integer('estimated_amount')->nullable();
+            $table->integer('final_amount')->nullable();
+            $table->string('payment_type');
+            $table->string('status');
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('car_bookings');
+    }
+};
