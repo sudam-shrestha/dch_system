@@ -6,10 +6,14 @@ use App\Filament\Resources\DriverResource\Pages;
 use App\Filament\Resources\DriverResource\RelationManagers;
 use App\Models\Driver;
 use Filament\Forms;
+use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Section;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
+use Filament\Tables\Filters\Filter;
+use Filament\Tables\Filters\SelectFilter;
+use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
@@ -18,72 +22,86 @@ class DriverResource extends Resource
 {
     protected static ?string $model = Driver::class;
 
+    protected static ?string $navigationGroup = 'Driver Management';
+
     protected static ?string $navigationIcon = 'heroicon-o-identification';
+
+    protected static ?string $recordTitleAttribute = 'name';
+
+    public static function getNavigationBadge(): ?string
+    {
+        return static::getModel()::count();
+    }
+   public static function getNavigationBadgeColor(): string|array|null
+   {
+       return 'primary';
+   }
+
 
     public static function form(Form $form): Form
     {
         return $form
             ->schema([
-                // Forms\Components\TextInput::make('user_id')
-                //     ->numeric()
-                //     ->default(null),
-               Section::make('Driver Details')
-               ->columns(2)
-               ->schema([
-                 Forms\Components\TextInput::make('name')
-                    ->required()
-                    ->maxLength(255),
-                Forms\Components\TextInput::make('email')
-                    ->email()
-                    ->required()
-                    ->maxLength(255),
-                Forms\Components\TextInput::make('phone')
-                    ->tel()
-                    ->required()
-                    ->maxLength(255),
-                Forms\Components\TextInput::make('address')
-                    ->required()
-                    ->maxLength(255)
-                  ,
-                Forms\Components\FileUpload::make('driving_licence')
-                    ->required()
-                    ->image()
-                    ->maxSize(1024)
-                    ->directory('drivers-licences'),
-                Forms\Components\FileUpload::make('profile_picture')
-                    ->directory('drivers-profile')
-                    ->maxSize(1024)
-                    ->default(null),
-                Forms\Components\TextInput::make('experience')
-                    ->required()
-                    ->maxLength(255)
-                    ->numeric(),
-                Forms\Components\TextInput::make('age')
-                    ->required()
-                    ->maxLength(255)
-                    ->numeric(),
-                Forms\Components\TextInput::make('status')
-                    ->required()
-                    ->maxLength(255),
-                Forms\Components\Toggle::make('due')
-                    ->required(),
-               ])
+                Section::make('Driver Details')
+                    ->columns(2)
+                    ->schema(self::getDriverFormSchema())
             ]);
+    }
+        public static function getDriverFormSchema(): array
+    {
+        return [
+            Forms\Components\TextInput::make('name')
+                ->required()
+                ->maxLength(255),
+            Forms\Components\TextInput::make('email')
+                ->email()
+                ->required()
+                ->maxLength(255),
+            Forms\Components\TextInput::make('phone')
+                ->tel()
+                ->required()
+                ->maxLength(255),
+            Forms\Components\TextInput::make('address')
+                ->required()
+                ->maxLength(255),
+            Forms\Components\FileUpload::make('driving_licence')
+                ->required()
+                ->image()
+                ->maxSize(1024)
+                ->directory('drivers-licences'),
+            Forms\Components\FileUpload::make('profile_picture')
+                ->directory('drivers-profile')
+                ->maxSize(1024)
+                ->default(null),
+            Forms\Components\TextInput::make('experience')
+                ->required()
+                ->maxLength(255)
+                ->numeric(),
+            Forms\Components\TextInput::make('age')
+                ->required()
+                ->maxLength(255)
+                ->numeric(),
+            Forms\Components\Select::make('status')
+                ->options([
+                    'active' => 'Active',
+                    'inactive' => 'Inactive',
+                    'on_leave' => 'On Leave',
+                ])
+                ->required(),
+            Forms\Components\Toggle::make('due')
+                ->required(),
+        ];
     }
 
     public static function table(Table $table): Table
     {
         return $table
             ->columns([
-                  Tables\Columns\ImageColumn::make('driving_licence')
+                Tables\Columns\ImageColumn::make('driving_licence')
                     ->width(100)
-                    ->width(100),
+                    ->height(100),
                 Tables\Columns\ImageColumn::make('profile_picture')
-                
-                   ->circular(),
-                // Tables\Columns\TextColumn::make('user_id')
-                //     ->numeric()
-                //     ->sortable(),
+                    ->circular(),
                 Tables\Columns\TextColumn::make('name')
                     ->searchable(),
                 Tables\Columns\TextColumn::make('email')
@@ -91,16 +109,29 @@ class DriverResource extends Resource
                 Tables\Columns\TextColumn::make('phone')
                     ->searchable(),
                 Tables\Columns\TextColumn::make('address')
-                    ->searchable(),
-              
+                    ->searchable()
+                    ->toggleable(isToggledHiddenByDefault: true),
                 Tables\Columns\TextColumn::make('experience')
-                    ->searchable(),
+                    ->searchable()
+                    ->suffix(' years')
+                    ->sortable(),
                 Tables\Columns\TextColumn::make('age')
-                    ->searchable(),
+                    ->searchable()
+                    ->sortable(),
                 Tables\Columns\TextColumn::make('status')
+                    ->badge()
+                    ->color(fn (string $state): string => match ($state) {
+                        'active' => 'success',
+                        'inactive' => 'danger',
+                        'on_leave' => 'warning',
+                        default => 'gray',
+                    })
                     ->searchable(),
                 Tables\Columns\ToggleColumn::make('due')
-                   ,
+                    ,
+                Tables\Columns\IconColumn::make('driver_availabilities.availability')
+                    ->label('Available')
+                    ->boolean(),
                 Tables\Columns\TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()
@@ -111,9 +142,46 @@ class DriverResource extends Resource
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
-                //
+                SelectFilter::make('status')
+                    ->options([
+                        'active' => 'Active',
+                        'inactive' => 'Inactive',
+                        'on_leave' => 'On Leave',
+                    ]),
+                TernaryFilter::make('due')
+                    ->label('Payment Due')
+                    ->boolean()
+                    ->trueLabel('Has Due Payments')
+                    ->falseLabel('No Due Payments'),
+                TernaryFilter::make('availability')
+                    ->label('Availability')
+                    ->boolean()
+                    ->trueLabel('Available')
+                    ->falseLabel('Unavailable')
+                    ->queries(
+                        true: fn (Builder $query) => $query->whereHas('driver_availabilities', fn (Builder $q) => $q->where('availability', true)),
+                        false: fn (Builder $query) => $query->whereDoesntHave('driver_availabilities', fn (Builder $q) => $q->where('availability', true)),
+                    ),
+                Filter::make('created_at')
+                    ->form([
+                        DatePicker::make('created_from'),
+                        DatePicker::make('created_until'),
+                    ])
+                    ->query(function (Builder $query, array $data): Builder {
+                        return $query
+                            ->when(
+                                $data['created_from'],
+                                fn (Builder $query, $date): Builder => $query->whereDate('created_at', '>=', $date),
+                            )
+                            ->when(
+                                $data['created_until'],
+                                fn (Builder $query, $date): Builder => $query->whereDate('created_at', '<=', $date),
+                            );
+                    })
             ])
             ->actions([
+               
+                Tables\Actions\ViewAction::make(),
                 Tables\Actions\EditAction::make(),
                 Tables\Actions\DeleteAction::make(),
             ])
@@ -127,7 +195,7 @@ class DriverResource extends Resource
     public static function getRelations(): array
     {
         return [
-            //
+           //
         ];
     }
 
