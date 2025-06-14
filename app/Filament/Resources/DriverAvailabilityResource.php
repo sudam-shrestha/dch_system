@@ -36,19 +36,25 @@ class DriverAvailabilityResource extends Resource
             ->schema([
                 Section::make('Driver Availability Details')
                     ->columns(1)
-                    ->schema([
-                        Forms\Components\Select::make('driver_id')
-                            ->required()
-                            ->relationship('driver', 'name')
-                            ->searchable()
-                            ->preload()
-                            ->createOptionForm(DriverResource::getDriverFormSchema()),
-                        Forms\Components\Textarea::make('remarks')
-                            ->columnSpanFull(),
-                        Forms\Components\Toggle::make('availability')
-                            ->required(),
-                    ])
+                    ->schema(self::getDriverAvailabilityFormSchema())
             ]);
+    }
+    public static function getDriverAvailabilityFormSchema(): array
+    {
+        return [
+                Forms\Components\Select::make('driver_id')
+                ->required()
+                ->relationship('driver', 'name')
+                ->searchable()
+                ->preload()
+                ->createOptionForm(DriverResource::getDriverFormSchema()),
+            Forms\Components\Textarea::make('remarks')
+                ->columnSpanFull(),
+            Forms\Components\Toggle::make('availability')
+                ->required()
+                ->default(true),
+
+        ];
     }
 
     public static function table(Table $table): Table
@@ -57,9 +63,14 @@ class DriverAvailabilityResource extends Resource
             ->columns([
                 Tables\Columns\TextColumn::make('driver.name')
                     ->searchable()
-                    ->sortable(),
+                    ->sortable()
+                    ->icon('heroicon-o-user'),
                 Tables\Columns\ToggleColumn::make('availability')
-                    ->sortable(),
+                    ->sortable()
+                        ->onIcon('heroicon-o-check-circle') 
+                        ->offIcon('heroicon-o-x-circle')
+                        ->onColor('primary') 
+                        ->offColor('gray'),
                 Tables\Columns\TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()

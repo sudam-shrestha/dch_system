@@ -13,7 +13,11 @@ class CarBooking extends Model
     }
     public function car_owner(): BelongsTo
     {   
-        return $this->belongsTo(CarOwner::class);
+        return $this->belongsTo(CarOwner::class, 'car_owner_id');
+    }
+    public function driver(): BelongsTo
+    {
+        return $this->belongsTo(Driver::class);
     }
     public function vehicle_type(): BelongsTo
     {   

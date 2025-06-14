@@ -20,6 +20,7 @@ return new class extends Migration
             $table->string('to');
             $table->text('message');
             $table->integer('no_of_passenger')->nullable();
+            $table->string('booking_type');
             $table->string('status')->default('request');
             $table->timestamps();
         });

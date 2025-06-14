@@ -29,4 +29,12 @@ class Driver extends Model
     {
         return $this->hasMany(DriverAvailability::class);
     }
+    public function car_bookings()
+    {
+        return $this->hasMany(CarBooking::class);
+    }
+    public function driver_bookings()
+    {
+        return $this->hasMany(DriverBooking::class);
+    }
 }

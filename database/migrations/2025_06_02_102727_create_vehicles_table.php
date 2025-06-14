@@ -21,10 +21,6 @@ return new class extends Migration
             $table->string('seat');
             $table->string('transmission');
             $table->json('pictures');
-            
-
-
-
             $table->timestamps();
         });
     }
