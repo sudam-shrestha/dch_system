@@ -3,13 +3,17 @@
 namespace App\Filament\Resources;
 
 use App\Filament\Resources\VehicleResource\Pages;
+use App\Filament\Resources\VehicleResource\RelationManagers\VechileTypeRelationManager;
+use App\Filament\Resources\VehicleResource\RelationManagers\VehicleTypeRelationManager;
 use App\Models\Vehicle;
 use Filament\Forms;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Section as FormSection;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
+use Filament\Support\Enums\MaxWidth;
 use Filament\Tables;
+use Filament\Tables\Enums\FiltersLayout;
 use Filament\Tables\Filters\Filter;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
@@ -35,9 +39,9 @@ class VehicleResource extends Resource
     public static function form(Form $form): Form
     {
         // Use the shared schema for the main form
-        return $form->schema(self::getVechicleFormSchema());
+        return $form->schema(self::getVehicleFormSchema());
     }
-    public static function getVechicleFormSchema(): array
+    public static function getVehicleFormSchema(): array
     {
         return [
             FormSection::make('Vehicle Details')
@@ -53,7 +57,7 @@ class VehicleResource extends Resource
                         ->relationship('carOwner', 'name')
                         ->preload()
                         ->searchable()
-                        ->createOptionForm(CarOwnerResource::getCarOwnerSchema()), // Reusing for consistency
+                        ->createOptionForm(CarOwnerResource::getCarOwnerFormSchema()), 
                     Forms\Components\Select::make('vehicle_type_id')
                         ->relationship('vehicleType', 'name')
                         ->preload()
@@ -92,41 +96,59 @@ class VehicleResource extends Resource
 
     public static function table(Table $table): Table
     {
-        return $table
-            ->columns([
-                Tables\Columns\ImageColumn::make('pictures.0')
-                    ->label('Picture')
-                    ->width(100)
-                    ->height(100),
-                Tables\Columns\TextColumn::make('name')
-                    ->searchable(),
-                Tables\Columns\TextColumn::make('carOwner.name')
-                    ->sortable()
-                    ->searchable(),
-                Tables\Columns\TextColumn::make('vehicleType.name')
-                    ->sortable()
-                    ->searchable(),
-                Tables\Columns\TextColumn::make('seat')
-                    ->numeric()
-                    ->sortable()
-                    ->searchable(),
-                Tables\Columns\TextColumn::make('transmission')
-                    ->searchable()
-                    ->badge()
-                    ->color(fn(string $state): string => match (strtolower($state)) {
-                        'automatic' => 'success',
-                        'manual' => 'info',
-                        default => 'gray',
-                    }),
-                Tables\Columns\TextColumn::make('created_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-                Tables\Columns\TextColumn::make('updated_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-            ])
+       return $table
+        ->columns([
+        Tables\Columns\ImageColumn::make('pictures.0')
+            ->label('Picture')
+            ->width(100)
+            ->height(100)
+            ->extraAttributes(['class' => 'rounded-lg']),
+        Tables\Columns\TextColumn::make('name')
+            ->searchable()
+            ->icon('heroicon-o-identification'),
+        Tables\Columns\TextColumn::make('carOwner.name')
+            ->sortable()
+            ->searchable()
+            ->icon('heroicon-o-user-group'),
+        Tables\Columns\TextColumn::make('vehicleType.name')
+            ->sortable()
+            ->searchable()
+            ->icon('heroicon-o-truck'),
+        Tables\Columns\TextColumn::make('seat')
+            ->numeric()
+            ->sortable()
+            ->searchable()
+            ->icon('heroicon-o-clipboard-document-list'),
+        Tables\Columns\TextColumn::make('transmission')
+            ->searchable()
+            ->badge()
+            ->icon(fn(string $state): string => match (strtolower($state)) {
+                'automatic' => 'heroicon-o-cog',
+                'manual' => 'heroicon-o-wrench',
+                default => 'heroicon-o-question-mark-circle',
+            })
+            ->color(fn(string $state): string => match (strtolower($state)) {
+                'automatic' => 'success',
+                'manual' => 'info',
+                default => 'gray',
+            })
+            ->formatStateUsing(fn(string $state): string => match (strtolower($state)) {
+                'automatic' => 'Automatic',
+                'manual' => 'Manual',
+                default => ucfirst(str_replace('_', ' ', $state)),
+            }),
+        Tables\Columns\TextColumn::make('created_at')
+            ->dateTime()
+            ->sortable()
+            ->toggleable(isToggledHiddenByDefault: true)
+            ->icon('heroicon-o-calendar'),
+        Tables\Columns\TextColumn::make('updated_at')
+            ->dateTime()
+            ->sortable()
+            ->toggleable(isToggledHiddenByDefault: true)
+            ->icon('heroicon-o-refresh'),
+    ])
+
             ->filters([
                 SelectFilter::make('vehicle_type_id')
                     ->label('Vehicle Type')
@@ -187,11 +209,12 @@ class VehicleResource extends Resource
                                 fn(Builder $query, $date): Builder => $query->whereDate('created_at', '<=', $date),
                             );
                     })
-            ])
+                ],layout: FiltersLayout::AboveContentCollapsible)
+              
             ->actions([
                 // Configure the ViewAction
-                Tables\Actions\ViewAction::make()
-                    ->form(array_map(fn($component) => $component->disabled(), self::getFormSchema())),
+                Tables\Actions\ViewAction::make(),
+                    
                 Tables\Actions\EditAction::make(),
                 Tables\Actions\DeleteAction::make(),
             ])
@@ -206,6 +229,7 @@ class VehicleResource extends Resource
     {
         return [
             //
+           VehicleTypeRelationManager::class
         ];
     }
 

@@ -10,7 +10,9 @@ use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Section;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
+use Filament\Support\Enums\MaxWidth;
 use Filament\Tables;
+use Filament\Tables\Enums\FiltersLayout;
 use Filament\Tables\Filters\Filter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
@@ -93,31 +95,38 @@ class CompanyResource extends Resource
 
 
     public static function table(Table $table): Table
-    {
-        return $table
-            ->columns([
-                Tables\Columns\ImageColumn::make('logo')
-                    ->width(100)
-                    ->height(100),
-                Tables\Columns\TextColumn::make('name')
-                    ->searchable(),
-                Tables\Columns\TextColumn::make('email')
-                    ->searchable(),
-                Tables\Columns\TextColumn::make('phone')
-                    ->searchable(),
-                Tables\Columns\TextColumn::make('tel')
-                    ->searchable(),
-                Tables\Columns\TextColumn::make('pan')
-                    ->searchable(),
-                Tables\Columns\TextColumn::make('created_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-                Tables\Columns\TextColumn::make('updated_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-            ])
+    {return $table
+       ->columns([
+        Tables\Columns\ImageColumn::make('logo')
+            ->width(100)
+            ->height(100)
+            ->extraAttributes(['class' => 'ronded-lg']),
+        Tables\Columns\TextColumn::make('name')
+            ->searchable()
+            ->icon('heroicon-o-user'),
+        Tables\Columns\TextColumn::make('email')
+            ->searchable()
+            ->icon('heroicon-o-envelope'),
+        Tables\Columns\TextColumn::make('phone')
+            ->searchable()
+            ->icon('heroicon-o-device-phone-mobile'),
+        Tables\Columns\TextColumn::make('tel')
+            ->searchable()
+            ->icon('heroicon-o-phone'),
+        Tables\Columns\TextColumn::make('pan')
+            ->searchable()
+            ->icon('heroicon-o-document-text'),
+        Tables\Columns\TextColumn::make('created_at')
+            ->dateTime()
+            ->sortable()
+            ->toggleable(isToggledHiddenByDefault: true)
+            ->icon('heroicon-o-calendar'),
+        Tables\Columns\TextColumn::make('updated_at')
+            ->dateTime()
+            ->sortable()
+            ->toggleable(isToggledHiddenByDefault: true)
+            ->icon('heroicon-o-refresh'),
+    ])
             ->filters([
                 Filter::make('created_at')
                     ->form([
@@ -135,7 +144,8 @@ class CompanyResource extends Resource
                                 fn(Builder $query, $date): Builder => $query->whereDate('created_at', '<=', $date),
                             );
                     })
-            ])
+                ])
+             
             ->actions([
                 Tables\Actions\ViewAction::make(),
                 Tables\Actions\EditAction::make(),

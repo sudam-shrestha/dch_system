@@ -24,8 +24,6 @@ return new class extends Migration
             $table->string('age');
             $table->string('status');
             $table->boolean('due')->default(false);
-
-
             $table->timestamps();
         });
     }

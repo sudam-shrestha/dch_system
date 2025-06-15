@@ -6,6 +6,8 @@ use App\Filament\Resources\VehicleTypeResource\Pages;
 use App\Filament\Resources\VehicleTypeResource\RelationManagers;
 use App\Models\VehicleType;
 use App\Filament\Resources\VechicleResource;
+use App\Filament\Resources\VehicleTypeResource\RelationManagers\CarBookingsRelationManager;
+use App\Filament\Resources\VehicleTypeResource\RelationManagers\VehiclesRelationManager;
 use Filament\Forms;
 use Filament\Forms\Components\Section;
 use Filament\Forms\Form;
@@ -35,12 +37,18 @@ class VehicleTypeResource extends Resource
             ->schema([
                 Section::make('Vehicle Type Details')
                     ->columns(2)
-                    ->schema([
-                        Forms\Components\TextInput::make('name')
-                            ->required()
-                            ->maxLength(255),
-                    ])
+                    ->schema(
+                      self::getVehicleTypeFormSchema()
+                    )
             ]);
+    }
+    public static function getVehicleTypeFormSchema(): array
+    {
+        return [
+            Forms\Components\TextInput::make('name')
+                ->required()
+                ->maxLength(255),
+        ];
     }
 
     public static function table(Table $table): Table
@@ -77,7 +85,8 @@ class VehicleTypeResource extends Resource
     public static function getRelations(): array
     {
         return [
-            //
+            VehiclesRelationManager::class,
+            CarBookingsRelationManager::class
         ];
     }
 

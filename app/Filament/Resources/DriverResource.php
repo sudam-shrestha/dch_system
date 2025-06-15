@@ -4,13 +4,19 @@ namespace App\Filament\Resources;
 
 use App\Filament\Resources\DriverResource\Pages;
 use App\Filament\Resources\DriverResource\RelationManagers;
+
+use App\Filament\Resources\DriverResource\RelationManagers\DriverAvailabilitiesRelationManager;
+use App\Filament\Resources\DriverResource\RelationManagers\DriverBookingsRelationManager;
 use App\Models\Driver;
 use Filament\Forms;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Section;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
+use Filament\Support\Enums\MaxWidth;
 use Filament\Tables;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Enums\FiltersLayout;
 use Filament\Tables\Filters\Filter;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Filters\TernaryFilter;
@@ -32,10 +38,10 @@ class DriverResource extends Resource
     {
         return static::getModel()::count();
     }
-   public static function getNavigationBadgeColor(): string|array|null
-   {
-       return 'primary';
-   }
+    public static function getNavigationBadgeColor(): string|array|null
+    {
+        return 'primary';
+    }
 
 
     public static function form(Form $form): Form
@@ -47,7 +53,7 @@ class DriverResource extends Resource
                     ->schema(self::getDriverFormSchema())
             ]);
     }
-        public static function getDriverFormSchema(): array
+    public static function getDriverFormSchema(): array
     {
         return [
             Forms\Components\TextInput::make('name')
@@ -96,51 +102,80 @@ class DriverResource extends Resource
     public static function table(Table $table): Table
     {
         return $table
-            ->columns([
-                Tables\Columns\ImageColumn::make('driving_licence')
-                    ->width(100)
-                    ->height(100),
-                Tables\Columns\ImageColumn::make('profile_picture')
-                    ->circular(),
-                Tables\Columns\TextColumn::make('name')
-                    ->searchable(),
-                Tables\Columns\TextColumn::make('email')
-                    ->searchable(),
-                Tables\Columns\TextColumn::make('phone')
-                    ->searchable(),
-                Tables\Columns\TextColumn::make('address')
-                    ->searchable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-                Tables\Columns\TextColumn::make('experience')
-                    ->searchable()
-                    ->suffix(' years')
-                    ->sortable(),
-                Tables\Columns\TextColumn::make('age')
-                    ->searchable()
-                    ->sortable(),
-                Tables\Columns\TextColumn::make('status')
-                    ->badge()
-                    ->color(fn (string $state): string => match ($state) {
-                        'active' => 'success',
-                        'inactive' => 'danger',
-                        'on_leave' => 'warning',
-                        default => 'gray',
-                    })
-                    ->searchable(),
-                Tables\Columns\ToggleColumn::make('due')
-                    ,
-                Tables\Columns\IconColumn::make('driver_availabilities.availability')
-                    ->label('Available')
-                    ->boolean(),
-                Tables\Columns\TextColumn::make('created_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-                Tables\Columns\TextColumn::make('updated_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-            ])
+           ->columns([
+        Tables\Columns\ImageColumn::make('driving_licence')
+            ->width(100)
+            ->height(100)
+            ->extraAttributes(['class' => 'rounded-lg']),
+        Tables\Columns\ImageColumn::make('profile_picture')
+            ->circular(),
+        Tables\Columns\TextColumn::make('name')
+            ->searchable()
+            ->icon('heroicon-o-identification'),
+        Tables\Columns\TextColumn::make('email')
+            ->searchable()
+            ->icon('heroicon-o-envelope'),
+        Tables\Columns\TextColumn::make('phone')
+            ->searchable()
+            ->icon('heroicon-o-phone'),
+        Tables\Columns\TextColumn::make('address')
+            ->searchable()
+            ->toggleable(isToggledHiddenByDefault: true)
+            ->icon('heroicon-o-map'),
+        Tables\Columns\TextColumn::make('experience')
+            ->searchable()
+            ->suffix(' years')
+            ->sortable()
+            ->icon('heroicon-o-trophy'),
+        Tables\Columns\TextColumn::make('age')
+            ->searchable()
+            ->sortable()
+            ->icon('heroicon-o-calendar'),
+        Tables\Columns\TextColumn::make('status')
+            ->badge()
+            ->icon(fn(string $state): string => match ($state) {
+                'active' => 'heroicon-o-check-circle',
+                'inactive' => 'heroicon-o-x-circle',
+                'on_leave' => 'heroicon-o-clock',
+                default => 'heroicon-o-question-mark-circle',
+            })
+            ->color(fn(string $state): string => match ($state) {
+                'active' => 'success',
+                'inactive' => 'danger',
+                'on_leave' => 'warning',
+                default => 'gray',
+            })
+            ->formatStateUsing(fn(string $state): string => match ($state) {
+                'active' => 'Active',
+                'inactive' => 'Inactive',
+                'on_leave' => 'On Leave',
+                default => ucfirst(str_replace('_', ' ', $state)),
+            })
+            ->searchable(),
+        Tables\Columns\ToggleColumn::make('due')
+            ->onIcon('heroicon-o-check-circle') 
+            ->offIcon('heroicon-o-x-circle')
+            ->onColor('primary') 
+            ->offColor('gray') 
+            ->sortable(),
+        Tables\Columns\IconColumn::make('driver_availabilities.availability')
+            ->label('Available')
+            ->boolean()
+            ->trueIcon('heroicon-o-check-circle') 
+            ->falseIcon('heroicon-o-x-circle') 
+            ->trueColor('success') 
+            ->falseColor('danger'),
+        Tables\Columns\TextColumn::make('created_at')
+            ->dateTime()
+            ->sortable()
+            ->toggleable(isToggledHiddenByDefault: true)
+            ->icon('heroicon-o-calendar'),
+        Tables\Columns\TextColumn::make('updated_at')
+            ->dateTime()
+            ->sortable()
+            ->toggleable(isToggledHiddenByDefault: true)
+            ->icon('heroicon-o-refresh'),
+        ])
             ->filters([
                 SelectFilter::make('status')
                     ->options([
@@ -159,8 +194,8 @@ class DriverResource extends Resource
                     ->trueLabel('Available')
                     ->falseLabel('Unavailable')
                     ->queries(
-                        true: fn (Builder $query) => $query->whereHas('driver_availabilities', fn (Builder $q) => $q->where('availability', true)),
-                        false: fn (Builder $query) => $query->whereDoesntHave('driver_availabilities', fn (Builder $q) => $q->where('availability', true)),
+                        true: fn(Builder $query) => $query->whereHas('driver_availabilities', fn(Builder $q) => $q->where('availability', true)),
+                        false: fn(Builder $query) => $query->whereDoesntHave('driver_availabilities', fn(Builder $q) => $q->where('availability', true)),
                     ),
                 Filter::make('created_at')
                     ->form([
@@ -171,16 +206,17 @@ class DriverResource extends Resource
                         return $query
                             ->when(
                                 $data['created_from'],
-                                fn (Builder $query, $date): Builder => $query->whereDate('created_at', '>=', $date),
+                                fn(Builder $query, $date): Builder => $query->whereDate('created_at', '>=', $date),
                             )
                             ->when(
                                 $data['created_until'],
-                                fn (Builder $query, $date): Builder => $query->whereDate('created_at', '<=', $date),
+                                fn(Builder $query, $date): Builder => $query->whereDate('created_at', '<=', $date),
                             );
                     })
-            ])
+            ], layout: FiltersLayout::AboveContentCollapsible)
+            ->filtersFormWidth(MaxWidth::Medium)
             ->actions([
-               
+
                 Tables\Actions\ViewAction::make(),
                 Tables\Actions\EditAction::make(),
                 Tables\Actions\DeleteAction::make(),
@@ -195,7 +231,9 @@ class DriverResource extends Resource
     public static function getRelations(): array
     {
         return [
-           //
+          DriverAvailabilitiesRelationManager::class,
+           DriverBookingsRelationManager::class
+         
         ];
     }
 

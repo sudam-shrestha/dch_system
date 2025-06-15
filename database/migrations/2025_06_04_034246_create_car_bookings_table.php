@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('car_bookings', function (Blueprint $table) {
             $table->id();
             $table->foreignId('passenger_id')->constrained('passengers');
-            $table->foreignId('car_onwer_id')->constrained('car_owners');
+            $table->foreignId('car_owner_id')->constrained('car_owners');
             $table->date('date');
             $table->time('departure_time');
             $table->string('from');

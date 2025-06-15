@@ -4,11 +4,16 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Passenger extends Model
 {
-     public function car_bookings(): BelongsTo
+     public function car_bookings(): HasMany
     {
-        return $this->belongsTo(CarBooking::class);
+        return $this->hasMany(CarBooking::class);
+    }
+    public function driver_bookings(): HasMany
+    {
+        return $this->hasMany(DriverBooking::class);
     }
 }
