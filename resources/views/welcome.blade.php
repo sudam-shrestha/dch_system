@@ -1,22 +1,5 @@
 <x-frontend-layout>
-    {{-- <section>
-        {{-- <div class="hero-section grid  py-10">
-                <div class="c   ml-[80px]  w-[640px] h-[110px]">
-                    <p class="font-bold lg:text-[48px] sm:text-[16px]">Find <span class="text-[#0261FF]">Cars,Drivers and Passenger</span> at same place</p>
-                    <p class="mt-4">We offer wide range of cars and drivers that suits your needs. </p>
-                    <p>Best fit for weekends , business ends or eventure</p>
-                    <div class="text-white mt-4 flex gap-4">
-                        <a href="" class="bg-[#0261FF] px-6 py-2 rounded">Fina a Driver</a>
-                        <a href="" class="bg-[#0261FF] px-6 py-2 rounded">Fina a Car</a>
-                    </div>
-                </div>
-                <div class="col-span-2">
-                    <div class="w-full h-[430px]">
-                        <img class="" src="https://img.freepik.com/free-psd/view-crossroad-car_23-2151780797.jpg?uid=R197239352&ga=GA1.1.680546144.1744431525&semt=ais_items_boosted&" alt="">
-                    </div>
-                </div>
-        </div> --}}
-    {{-- </section> --}}
+
     <section class="mt-[129px]">
         <div class="hero-section grid md:grid-cols-2">
             <div class="container">
@@ -35,6 +18,8 @@
 
         </div>
     </section>
+
+
 
     {{-- Features Rides Start --}}
     <section>
@@ -172,4 +157,4 @@
         </div>
     </section>
     {{-- Features Rides End --}}
-</x-frontend-layout>
+{{-- </x-frontend-layout>
