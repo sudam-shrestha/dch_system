@@ -161,14 +161,14 @@
         </div>
     </section>
     {{-- Features Rides End --}}
-        <x-why-choose-us> </x-why-choose-us>
+    <x-why-choose-us> </x-why-choose-us>
     {{-- Why choose Us start --}}
 
-<section>
-    <div >
+    <section>
+        <div>
 
-    </div>
-</section>
+        </div>
+    </section>
     {{-- Why choose Us End --}}
 
 
