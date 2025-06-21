@@ -22,7 +22,7 @@
 
 
     {{-- Features Rides Start --}}
-    <section>
+    <section class="container">
         <div>
             <div class="py-6">
                 <p class="text-[32px] flex gap-2 justify-center font-bold">Featured <span class="text-[#0261FF] ]">
@@ -31,7 +31,7 @@
             </div>
         </div>
 
-        <div class=" container grid lg:grid-cols-3 gap-4 ">
+        <div class="  grid lg:grid-cols-3 gap-4 ">
             <div class="">
                 <div><img src="{{ asset('images/image.png') }}" alt=""></div>
                 <div class="flex justify-between px-2">
@@ -155,6 +155,21 @@
             </div>
 
         </div>
+        <div class="flex justify-center py-4">
+            <a href="#" class="bg-[#0261FF] px-6 py-2 rounded">View all rides</a>
+
+        </div>
     </section>
     {{-- Features Rides End --}}
-{{-- </x-frontend-layout>
+        <x-why-choose-us> </x-why-choose-us>
+    {{-- Why choose Us start --}}
+
+<section>
+    <div >
+
+    </div>
+</section>
+    {{-- Why choose Us End --}}
+
+
+</x-frontend-layout>
