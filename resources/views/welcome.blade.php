@@ -22,7 +22,7 @@
 
 
     {{-- Features Rides Start --}}
-    <section>
+    <section >
         <div>
             <div class="py-6">
                 <p class="text-[32px] flex gap-2 justify-center font-bold">Featured <span class="text-[#0261FF] ]">
@@ -32,6 +32,7 @@
         </div>
 
         <div class=" container grid lg:grid-cols-3 gap-4 ">
+           
             <div class="">
                 <div><img src="{{ asset('images/image.png') }}" alt=""></div>
                 <div class="flex justify-between px-2">

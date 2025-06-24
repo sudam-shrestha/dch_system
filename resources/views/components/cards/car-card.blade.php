@@ -1,6 +1,6 @@
 <div class="flex flex-col items-center">
     <div class=" bg-gray-600 aspect-w-4 aspect-h-3 rounded-t-4xl">
-        <img class="w-[301px]  h-[196px] object-cover rounded-t-4xl"
+        <img class="w-full  h-full object-cover rounded-t-4xl"
             src="https://www.autoshippers.co.uk/blog/wp-content/uploads/bugatti-centodieci.jpg" alt="car-image">
     </div>
 
