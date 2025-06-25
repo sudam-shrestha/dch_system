@@ -1,0 +1,148 @@
+:root{
+   
+     /* --primary: #0261FF; 
+     --footer: #0261FF; 
+      --primary-hover:#0250d3;  */
+    --primary: #0261FF;
+    --footer: #0261FF;
+    --primary-hover:#0261FF;
+    --secondary: #D1D1D1;
+    --white: #fff;
+    --black: #000;
+}
+[x-cloak] 
+{ 
+    display: none !important; 
+}
+/* Chrome, Safari, Edge */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1; /* light track */
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--primary); /* or any color */
+  border-radius: 6px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--primary-hover); /* darker on hover */
+}
+
+input[type=number]::-webkit-outer-spin-button,
+input[type=number]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+/* Firefox */
+html, body {
+  
+  /* overflow-x: hidden;
+    overflow-y: auto; */
+     height: auto;
+  scroll-behavior: smooth;
+  scrollbar-width:thin;           /* "auto" or "thin" */
+  scrollbar-color: var(--primary) #f1f1f1; /* thumb and track */
+}
+.bg-primary{
+    background-color: var(--primary) !important;
+    &:hover{
+        background-color: var(--primary-hover) !important;
+    }
+
+}
+.text-primary{
+    color: var(--primary) !important;
+
+    &:hover{
+        color: var(--primary-hover) !important;
+    }
+}
+.bg-primary-footer{
+    background-color: var(--footer) !important;
+}
+
+.container{
+    width: 80%;
+    margin: auto;
+ 
+}
+@media (max-width:1450px){
+    .container {
+        width: 90%;
+        margin: auto;
+    }
+
+}
+
+
+
+
+
+
+/* Container for the navigation links */
+.navigation-menu {
+    display: flex;
+    align-items: center;
+    gap: 2rem; 
+ 
+    font-size: 1rem;
+    margin-top: 10px;
+    font-weight: 600;
+}
+
+/* Base styles for all navigation links */
+.navigation-menu a {
+   
+    position: relative;
+    text-decoration: none;
+    color: var(--black); 
+    padding-bottom: 5px;
+    transition: color 0.3s ease-in-out;
+}
+@media (max-width: 768px) {
+    .navigation-menu {
+        display: none;
+    }
+}
+
+/* Create the underline using the ::after pseudo-element */
+.navigation-menu a::after {
+    content: ''; /* Pseudo-elements must have a content property */
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    
+    /* Underline dimensions and color */
+    width: 100%;
+    height: 2px;
+    background-color: var(--primary); /* Your primary color */
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease-in-out;
+}
+
+/* --- Hover and Active States --- */
+
+/* On hover, change the link's text color */
+.navigation-menu a:hover {
+    color: var(--primary); /* Your primary color */
+}
+
+/* On hover, scale the ::after pseudo-element to 100% width */
+.navigation-menu a:hover::after {
+    transform: scaleX(1);
+}
+
+
+
+/* Make the underline on the active link visible by default */
+.navigation-menu a.active::after {
+    transform: scaleX(1);
+}

@@ -6,7 +6,7 @@
 
     <div class="flex flex-col justify-between w-full p-[10px] gap-[20px] bg-[#FFFFFF] rounded-b-xl">
         <div class="flex justify-between w-full">
-            <h2 class="font-medium text-[24px]">Toyota Camry</h2>
+            <h2 class="font-semibold text-[24px]">Toyota Camry</h2>
             <div
                 class="inline-flex self-start items-center bg-[#0BBB2B] p-[5px] text-[12px] font-medium text-[#FFFFFF]  rounded-md leading-none tracking-tight mt-2 ">
                 <span>Available</span>
@@ -93,9 +93,7 @@
         {{-- Button  Part --}}
         <div class="flex justify-between items-center w-full">
             <div class="flex gap-4 w-[281px] h-[40px]">
-                <a class="bg-[#0261FF] rounded-[10px] px-[12px] py-[8px] w-[206px] h-[40px]" href="#">
-                    <span class="flex justify-center items-center text-[16px] font-normal text-[#FFFFFF]">Reserve
-                        Now</span>
+                 <x-main-button >Reserve Now</x-main-button>
                 </a>
                 <a class="flex items-center self-start mt-1 bg-[#EBEBEB] rounded-[5px] px-[12px] py-[8px] w-[40px] h-[33px]"
                     href="#">

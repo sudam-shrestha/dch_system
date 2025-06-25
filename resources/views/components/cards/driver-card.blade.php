@@ -1,13 +1,13 @@
 <div class="flex flex-col items-center">
     <div class=" bg-gray-600 aspect-w-4 aspect-h-3 rounded-t-4xl">
-        <img class="w-[301px]  h-[196px] object-cover rounded-t-4xl"
+        <img class="w-full  h-full object-cover rounded-t-4xl"
             src="https://content.jdmagicbox.com/v2/comp/delhi/s4/011pxx11.xx11.170810090017.w9s4/catalogue/driver-job-provider-paschim-vihar-delhi-driver-service-agents-lkuyl.jpg"
             alt="driver-image">
     </div>
 
     <div class="flex flex-col justify-between w-full p-[10px] gap-[20px] bg-[#FFFFFF] rounded-b-xl">
         <div class="flex justify-between w-full">
-            <h2 class="font-medium text-[24px]">Prajwal Maharjan</h2>
+            <h2 class="font-semibold text-[24px]">Prajwal Maharjan</h2>
             <div
                 class="inline-flex self-start items-center bg-[#0BBB2B] p-[5px] text-[12px] font-medium text-[#FFFFFF]  rounded-md leading-none tracking-tight mt-2 ">
                 <span>Online</span>
@@ -86,10 +86,7 @@
         {{-- Start Button  Part --}}
         <div class="flex justify-between items-center w-full">
             <div class="flex gap-4 w-[281px] h-[40px]">
-                <a class="bg-[#0261FF] rounded-[10px] px-[12px] py-[8px] w-[206px] h-[40px]" href="#">
-                    <span class="flex justify-center items-center text-[16px] font-normal text-[#FFFFFF]">Hire
-                        Now</span>
-                </a>
+                <x-main-button >Hire Now</x-main-button>
                 <a class="flex items-center self-start mt-1 bg-[#EBEBEB] rounded-[5px] px-[12px] py-[8px] w-[40px] h-[33px]"
                     href="#">
                     <svg class="block fill-[#000000]" xmlns="http://www.w3.org/2000/svg" width="20" height="18"

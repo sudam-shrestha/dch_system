@@ -1,0 +1,7 @@
+<a {{ $attributes->merge(['href' => '#', 'class' => 
+'flex items-center justify-center bg-primary text-white rounded-[10px] px-[12px] py-[8px] 
+sm:w-[206px] h-[40px] font-normal text-[16px]  transition duration-150 ease-in-out gap-2
+text-[#FFFFFF]']) }}>
+    {{ $slot }}
+</a>
+ 

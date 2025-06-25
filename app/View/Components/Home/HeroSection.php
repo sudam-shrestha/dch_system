@@ -1,12 +1,12 @@
 <?php
 
-namespace App\View\Components;
+namespace App\View\Components\Home;
 
 use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
 
-class whyChooseUs extends Component
+class HeroSection extends Component
 {
     /**
      * Create a new component instance.
@@ -21,6 +21,6 @@ class whyChooseUs extends Component
      */
     public function render(): View|Closure|string
     {
-        return view('components.why-choose-us');
+        return view('components.home.hero-section');
     }
 }

@@ -2,17 +2,21 @@
 
 use App\Http\Controllers\frontend\PageController;
 use App\Http\Controllers\frontend\ReserveController;
+use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
-// Route::get('/', function () {
-//     return view('welcome');
-// });
-
-// frontend routes
-Route::get('/', [PageController::class, 'home'])->name('homepage');
+Route::get('/',[PageController::class,'home'])->name('home');
+Route::get('/reservation', [ReserveController::class, 'book']);
 
 
+Route::get('/dashboard', function () {
+    return view('dashboard');
+})->middleware(['auth', 'verified'])->name('dashboard');
 
-//Reservation
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+});
 
-Route::get('/reservation', [ReserveController::class, 'book'])->name('reserve');
+require __DIR__.'/auth.php';
