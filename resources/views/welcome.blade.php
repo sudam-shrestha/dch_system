@@ -31,8 +31,15 @@
             </div>
         </div>
 
-        <div class="  grid lg:grid-cols-3 gap-4 ">
-            <div class="">
+        <div class="  grid lg:grid-cols-3 gap-4 px-10">
+          <x-cards.car-card />
+          <x-cards.car-card />
+          <x-cards.car-card />
+          <x-cards.car-card />
+          <x-cards.car-card />
+          <x-cards.car-card />
+            
+            {{-- <div class="">
                 <div><img src="{{ asset('images/image.png') }}" alt=""></div>
                 <div class="flex justify-between px-2">
                     <p>Toyato Camry</p>
@@ -152,7 +159,7 @@
                     <div><i class="fa-solid fa-temperature-full"></i></div>
                     <p>Ithari, Dharan, Biratnagar, Damak</p>
                 </div>
-            </div>
+            </div> --}}
 
         </div>
         <div class="flex justify-center py-4">
