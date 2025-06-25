@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\frontend\PageController;
+use App\Http\Controllers\frontend\ReserveController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
@@ -18,3 +19,9 @@ Route::middleware('auth')->group(function () {
 });
 
 require __DIR__.'/auth.php';
+
+
+
+//Reservation
+
+Route::get('/reservation', [ReserveController::class, 'book'])->name('reserve');
