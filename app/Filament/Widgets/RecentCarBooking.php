@@ -31,9 +31,11 @@ class RecentCarBooking extends ChartWidget
             '#E91E63', '#9E9E9E', '#607D8B', '#FFEB3B', '#795548', '#00BCD4', '#CDDC39'
         ];
         $backgroundColors = [];
+        if ($bookings->count() > 0) {
         foreach (range(0, $bookings->count() - 1) as $index) {
             $backgroundColors[] = $baseColors[$index % count($baseColors)];
         }
+    }
 
         return [
             'labels' => $labels,
