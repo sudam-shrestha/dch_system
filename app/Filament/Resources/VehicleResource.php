@@ -58,6 +58,7 @@ class VehicleResource extends Resource
                         ->preload()
                         ->searchable()
                         ->createOptionForm(CarOwnerResource::getCarOwnerFormSchema()), 
+                    
                     Forms\Components\Select::make('vehicle_type_id')
                         ->relationship('vehicleType', 'name')
                         ->preload()
@@ -79,6 +80,21 @@ class VehicleResource extends Resource
                             'Automatic' => 'Automatic',
                             'Manual' => 'Manual'
                         ]),
+                    Forms\Components\TextInput::make('wheel_drive')
+                        ->required()
+                        ->maxLength(255),
+                    Forms\Components\TextInput::make('rating')
+                        ->required()
+                         ->step(0.1)
+                         ->numeric(),
+                Forms\Components\Select::make('status')
+                ->options([
+                    'active' => 'Active',
+                    'inactive' => 'Inactive',
+                  
+                ])
+                ->required(),
+            
                     Forms\Components\FileUpload::make('pictures')
                         ->required()
                         ->multiple()
@@ -88,12 +104,6 @@ class VehicleResource extends Resource
                 ])
         ];
     }
-
-
-
-
-
-
     public static function table(Table $table): Table
     {
        return $table

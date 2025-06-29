@@ -1,6 +1,7 @@
 import defaultTheme from 'tailwindcss/defaultTheme';
 import forms from '@tailwindcss/forms';
 
+
 /** @type {import('tailwindcss').Config} */
 export default {
     content: [
@@ -19,7 +20,8 @@ export default {
 
     plugins: [
         forms,
-        require('tailwind-scrollbar-hide')
+        require('tailwind-scrollbar-hide'),
+        require('@tailwindcss/aspect-ratio'),
     ]
     ,
 };

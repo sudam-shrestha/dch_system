@@ -29,4 +29,8 @@ protected $casts = [
             {
                 return $this->belongsTo(VehicleType::class);
             }
+            public function car_bookings()
+            {
+                return $this->hasMany(CarBooking::class);
+            }
 }

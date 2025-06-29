@@ -3,7 +3,7 @@
    <x-home.hero-section/>
 
 {{-- Features Rides Start --}}
- <x-home.featured-rides/> 
+ <x-home.featured-rides :featured_rides="$featured_rides"/> 
 {{-- Features Rides End --}}
 
     {{-- Why choose Us start --}}
@@ -11,7 +11,7 @@
  {{-- Why choose Us End --}}
 
  {{-- Featured drivers --}}
-    <x-home.featured-drivers/>
+    <x-home.featured-drivers :featured_drivers="$featured_drivers"/>
  {{-- End featured Drivers --}}
 
  {{-- Start Faq --}}

@@ -1,34 +1,47 @@
+@props(['driver'])
 <div class="flex flex-col items-center">
-    <div class=" bg-gray-600 aspect-w-4 aspect-h-3 rounded-t-4xl">
-        <img class="w-full  h-full object-cover rounded-t-4xl"
-            src="https://content.jdmagicbox.com/v2/comp/delhi/s4/011pxx11.xx11.170810090017.w9s4/catalogue/driver-job-provider-paschim-vihar-delhi-driver-service-agents-lkuyl.jpg"
+    <div class=" bg-gray-600 aspect-[5/3] rounded-t-3xl">
+        <img class="w-full  h-full object-cover rounded-t-3xl" src="{{ asset(Storage::url($driver->profile_picture)) }}"
             alt="driver-image">
     </div>
 
     <div class="flex flex-col justify-between w-full p-[10px] gap-[20px] bg-[#FFFFFF] rounded-b-xl">
         <div class="flex justify-between w-full">
-            <h2 class="font-semibold text-[24px]">Prajwal Maharjan</h2>
+            <h2 class="font-semibold text-[24px]">{{ $driver->name }}</h2>
+            @if($driver->status == "active")
             <div
                 class="inline-flex self-start items-center bg-[#0BBB2B] p-[5px] text-[12px] font-medium text-[#FFFFFF]  rounded-md leading-none tracking-tight mt-2 ">
-                <span>Online</span>
+                <span>
+                   Available
+                </span>
             </div>
+            @else
+            <div
+                class="inline-flex self-start items-center bg-[#bb0b20] p-[5px] text-[12px] font-medium text-[#FFFFFF]  rounded-md leading-none tracking-tight mt-2 ">
+                <span>
+                   Unavailable
+                </span>
+            </div>
+
+            @endif
         </div>
         {{-- Trips Part --}}
         <div class="flex justify-between w-full">
             {{-- Svg Stars --}}
             <div class="flex gap-[6px]">
-                @for ($i = 0; $i < 5; $i++)
+
+                @for ($i = 0; $i < floor($driver->rating); $i++)
                     <svg class="block fill-[#F6A926]" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
                         fill="currentColor" class="bi bi-star-fill" viewBox="0 0 16 16">
                         <path
                             d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z" />
                     </svg>
-                @endfor
-                {{-- End Svg Stars --}}
-                <div class="flex gap-[6px]">
-                    <p class="text-[12px] font-medium text-[#000000]">5.0</p>
-                    <p class="text-[12px] font-medium text-[#000000]">(200 trips)</p>
-                </div>
+                    @endfor
+                    {{-- End Svg Stars --}}
+                    <div class="flex gap-[6px]">
+                        <p class="text-[12px] font-medium text-[#000000]">{{ $driver->rating }}</p>
+                        <p class="text-[12px] font-medium text-[#000000]">({{ $driver->driver_bookings->count() }} trips)</p>
+                    </div>
             </div>
         </div>
         {{-- End Trips Part --}}
@@ -46,7 +59,7 @@
                                 d="M12 2c5.523 0 10 4.477 10 10s-4.477 10-10 10S2 17.523 2 12S6.477 2 12 2m0 2a8 8 0 1 0 0 16a8 8 0 0 0 0-16m0 2a1 1 0 0 1 .993.883L13 7v4.586l2.707 2.707a1 1 0 0 1-1.32 1.497l-.094-.083l-3-3a1 1 0 0 1-.284-.576L11 12V7a1 1 0 0 1 1-1" />
                         </g>
                     </svg>
-                    <p class="text-[12px] font-medium text-[#000000]">7 years of experience</p>
+                    <p class="text-[12px] font-medium text-[#000000]">{{ $driver->experience }} years of experience</p>
                 </div>
             </div>
         </div>
@@ -62,7 +75,12 @@
                         <path d="M5 9c0 2.144 2.952 3.908 6.7 4m.3 7l4-9l4 9m-.9-2h-6.2" />
                     </g>
                 </svg>
-                <p class="text-[12px] font-medium text-[#000000]">Nepali,English</p>
+             
+
+                <p class="text-[12px] font-medium text-black">
+                      {{ collect($driver->language)->implode(', ') ?? 'No Language' }}
+                </p>
+
             </div>
         </div>
         {{-- End Language Part --}}
@@ -78,15 +96,15 @@
                             d="M12 2a9 9 0 0 1 9 9c0 3.074-1.676 5.59-3.442 7.395a20.4 20.4 0 0 1-2.876 2.416l-.426.29l-.2.133l-.377.24l-.336.205l-.416.242a1.87 1.87 0 0 1-1.854 0l-.416-.242l-.52-.32l-.192-.125l-.41-.273a20.6 20.6 0 0 1-3.093-2.566C4.676 16.589 3 14.074 3 11a9 9 0 0 1 9-9m0 2a7 7 0 0 0-7 7c0 2.322 1.272 4.36 2.871 5.996a18 18 0 0 0 2.222 1.91l.458.326q.222.155.427.288l.39.25l.343.209l.289.169l.455-.269l.367-.23q.293-.186.627-.417l.458-.326a18 18 0 0 0 2.222-1.91C17.728 15.361 19 13.322 19 11a7 7 0 0 0-7-7m0 3a4 4 0 1 1 0 8a4 4 0 0 1 0-8m0 2a2 2 0 1 0 0 4a2 2 0 0 0 0-4" />
                     </g>
                 </svg>
-                <p class="text-[12px] font-medium text-[#000000]">Itahari, Nepal</p>
+                <p class="text-[12px] font-medium text-[#000000]">{{ $driver->address }}</p>
             </div>
         </div>
-        {{-- End Location Part  --}}
+        {{-- End Location Part --}}
 
-        {{-- Start Button  Part --}}
+        {{-- Start Button Part --}}
         <div class="flex justify-between items-center w-full">
             <div class="flex gap-4 w-[281px] h-[40px]">
-                <x-main-button >Hire Now</x-main-button>
+                <x-main-button>Hire Now</x-main-button>
                 <a class="flex items-center self-start mt-1 bg-[#EBEBEB] rounded-[5px] px-[12px] py-[8px] w-[40px] h-[33px]"
                     href="#">
                     <svg class="block fill-[#000000]" xmlns="http://www.w3.org/2000/svg" width="20" height="18"
@@ -100,6 +118,3 @@
         {{-- End Button Part --}}
     </div>
 </div>
-
-
-

@@ -19,7 +19,7 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->string('phone');
             $table->string('address');
-            $table->string('status');
+           $table->string('status');
             $table->string('amount')->default(0);
             $table->timestamps();
         });
