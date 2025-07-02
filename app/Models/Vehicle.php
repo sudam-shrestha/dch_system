@@ -8,7 +8,8 @@ class Vehicle extends Model
 {
     //
 protected $casts = [
-    'pictures' => 'array'
+    'pictures' => 'array',
+    'location_range'=>'array'
 ];
             protected $fillable = [
                 'car_owner_id',
@@ -18,7 +19,8 @@ protected $casts = [
                 'description',
                 'seat',
                 'transmission',
-                'pictures'
+                'pictures',
+                'location_range',
             ];
 
             public function carOwner()

@@ -103,7 +103,7 @@
 
 
         <div
-            class="flex justify-center mt-12 lg:mt-0 lg:justify-end lg:absolute lg:top-[50px] lg:right-0 overflow-x-hidden">
+            class="flex justify-center mt-12 lg:mt-0 lg:justify-end lg:absolute lg:top-[45px] lg:right-0 overflow-x-hidden">
             <img class="max-w-full h-auto" src="{{ asset('images/pngwing.com (20) 1.png') }}" alt="Car illustration">
         </div>
 

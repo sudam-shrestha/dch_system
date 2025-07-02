@@ -15,7 +15,7 @@
  {{-- End featured Drivers --}}
 
  {{-- Start Faq --}}
-    <x-home.faq-section/>
+    <x-home.faq-section :faqs="$faqs"/>
  {{-- End Faq --}}
      
    
