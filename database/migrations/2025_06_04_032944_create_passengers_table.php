@@ -13,7 +13,8 @@ return new class extends Migration
     {
         Schema::create('passengers', function (Blueprint $table) {
             $table->id();
-            $table->string('email');
+            $table->foreignId('user_id')->nullable()->constrained('users');
+            $table->string('email')->nullable();
             $table->string('name');
             $table->string('phone');
             $table->string('from');

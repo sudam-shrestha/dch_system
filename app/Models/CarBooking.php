@@ -23,4 +23,8 @@ class CarBooking extends Model
     {   
         return $this->belongsTo(VehicleType::class);
     }
+    public function vehicle(): BelongsTo
+    {   
+        return $this->belongsTo(Vehicle::class, 'vehicle_id');
+    }
 }
