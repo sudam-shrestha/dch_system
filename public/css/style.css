@@ -1,3 +1,6 @@
+body{
+    font-family: 'Poppins','sans-serif';
+}
 :root{
    
      /* --primary: #0261FF; 
@@ -81,7 +84,7 @@ html, body {
  
     font-size: 1rem;
     margin-top: 10px;
-    font-weight: 600;
+    
 }
 
 /* Base styles for all navigation links */

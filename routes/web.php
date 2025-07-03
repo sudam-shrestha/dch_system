@@ -20,8 +20,5 @@ Route::middleware('auth')->group(function () {
 
 require __DIR__.'/auth.php';
 
-
-
-//Reservation
-
-Route::get('/reservation', [ReserveController::class, 'book'])->name('reserve');
+Route::get('/reservation', [ReserveController::class, 'book'])->name('reservation');
+Route::post('/reservation/reserve', [ReserveController::class, 'reserve'])->name('reserve');
