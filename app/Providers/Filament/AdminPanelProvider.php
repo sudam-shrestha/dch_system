@@ -68,12 +68,12 @@ class AdminPanelProvider extends PanelProvider
             ->authMiddleware([
                 Authenticate::class,
             ])
-            ->plugin(
-                BreezyCore::make()
-                ->myProfile()
-                ->enableTwoFactorAuthentication(force: false)
-                ->enableBrowserSessions(condition: true) 
-            )
+            // ->plugin(
+                // BreezyCore::make()
+                // ->myProfile()
+                // ->enableTwoFactorAuthentication(force: false)
+                // ->enableBrowserSessions(condition: true) 
+            // )
              
             ;
     }
