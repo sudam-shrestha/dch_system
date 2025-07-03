@@ -19,8 +19,12 @@ return new class extends Migration
             $table->string('short_description');
             $table->longText('description');
             $table->string('seat');
+            $table->string('wheel_drive');
+            $table->json('location_range')->nullable();
+            $table->float('rating')->default(0);
             $table->string('transmission');
             $table->json('pictures');
+            $table->string('status');
             $table->timestamps();
         });
     }

@@ -94,6 +94,22 @@ class DriverResource extends Resource
                     'on_leave' => 'On Leave',
                 ])
                 ->required(),
+            Forms\Components\TextInput::make('rating')
+                ->step(0.1)
+                ->required()
+                ->numeric()
+                ->default(0),
+            Forms\Components\Select::make('language')
+                ->options([
+                    'English' => 'English',
+                    'Nepali' => 'Nepali',
+                    'Hindi' => 'Hindi',
+
+            ])
+            ->multiple()
+                ->required()
+                ->searchable(),
+       
             Forms\Components\Toggle::make('due')
                 ->required(),
         ];

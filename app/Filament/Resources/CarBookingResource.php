@@ -26,7 +26,7 @@ class CarBookingResource extends Resource
     protected static ?string $navigationGroup = 'Booking Management';
     public static function getNavigationBadge(): ?string
     {
-        return static::getModel()::where('status', 'pending')->count();
+        return static::getModel()::where('status', 'booked')->count();
     }
 
     public static function form(Form $form): Form
@@ -43,16 +43,27 @@ class CarBookingResource extends Resource
                         Forms\Components\Select::make('passenger_id')
                             ->relationship('passenger', 'name')
                             ->createOptionForm(PassengerResource::getPassengerFormSchema())
+                            ->searchable()
+                            ->preload()
                             ->required(),
                         Forms\Components\Select::make('car_owner_id')
                             ->relationship('car_owner', 'name')
                             ->createOptionForm(CarOwnerResource::getCarOwnerFormSchema())
+                            ->searchable()
+                            ->preload()
                             ->required(),
-
                         Forms\Components\Select::make('vehicle_type_id')
                             ->relationship('vehicle_type', 'name')
                             ->required()
+                            ->searchable()
+                            ->preload()
                             ->createOptionForm(VehicleTypeResource::getVehicleTypeFormSchema()),
+                        Forms\Components\Select::make('vehicle_id')
+                            ->relationship('vehicle', 'name')
+                            ->required()
+                            ->searchable()
+                            ->preload()
+                            ->createOptionForm(VehicleResource::getVehicleFormSchema()),
                         Forms\Components\TextInput::make('passenger_count')
                             ->required()
                             ->numeric(),

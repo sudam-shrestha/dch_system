@@ -7,6 +7,10 @@ use Illuminate\Database\Eloquent\Model;
 class Driver extends Model
 {
     //
+    protected $casts = [
+    'language' => 'array',
+];
+
    
     protected $fillable=[
     'user_id',

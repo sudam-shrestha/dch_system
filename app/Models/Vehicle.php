@@ -8,7 +8,8 @@ class Vehicle extends Model
 {
     //
 protected $casts = [
-    'pictures' => 'array'
+    'pictures' => 'array',
+    'location_range'=>'array'
 ];
             protected $fillable = [
                 'car_owner_id',
@@ -18,7 +19,8 @@ protected $casts = [
                 'description',
                 'seat',
                 'transmission',
-                'pictures'
+                'pictures',
+                'location_range',
             ];
 
             public function carOwner()
@@ -28,5 +30,9 @@ protected $casts = [
             public function vehicleType()
             {
                 return $this->belongsTo(VehicleType::class);
+            }
+            public function car_bookings()
+            {
+                return $this->hasMany(CarBooking::class);
             }
 }

@@ -22,6 +22,8 @@ return new class extends Migration
             $table->string('profile_picture')->nullable();
             $table->string('experience');
             $table->string('age');
+            $table->float('rating')->default(0);
+            $table->json('language')->nullable();
             $table->string('status');
             $table->boolean('due')->default(false);
             $table->timestamps();

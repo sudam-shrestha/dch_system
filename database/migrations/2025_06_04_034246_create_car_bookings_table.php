@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('passenger_id')->constrained('passengers');
             $table->foreignId('car_owner_id')->constrained('car_owners');
+            $table->foreignId('vehicle_id')->constrained('vehicles');
             $table->date('date');
             $table->time('departure_time');
             $table->string('from');
