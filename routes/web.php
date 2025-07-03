@@ -6,7 +6,6 @@ use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/',[PageController::class,'home'])->name('home');
-Route::get('/reservation', [ReserveController::class, 'book']);
 
 
 Route::get('/dashboard', function () {
@@ -20,3 +19,6 @@ Route::middleware('auth')->group(function () {
 });
 
 require __DIR__.'/auth.php';
+
+Route::get('/reservation', [ReserveController::class, 'book'])->name('reservation');
+Route::post('/reservation/reserve', [ReserveController::class, 'reserve'])->name('reserve');

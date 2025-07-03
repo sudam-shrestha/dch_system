@@ -1,23 +1,25 @@
 <x-frontend-layout>
+      
     <div style="background-color: #F9FAFB">
         <div class="container">
-            <div class="py-6">
-                <h1 class="text-3xl font-bold">Reserve a Ride</h1>
-                <p class="py-5">Fill in your ride detail and we’ll connect you with the perfect owner.</p>
+            <div class="py-4">
+                <h1 class="text-[32px] font-bold">Reserve a Ride</h1>
+                <p class="py-4">Fill in your ride detail and we’ll connect you with the perfect owner.</p>
             </div>
             <div class="grid grid-cols-12">
 
                 <div class="col-span-8">
 
                     <div>
-                        <p class="text-2xl font-bold py-4">Ride Details</p>
-                        <form>
+                        <p class="text-2xl font-bold py-2">Ride Details</p>
+                        <form method="POST" action="{{route('reserve')}}">
+                            @csrf
                             <div class="mr-[50px]">
                                 {{-- name --}}
                                 <div>
-                                    <div class="py-2"> <label for="name" class="font-semibold">Name</label></div>
+                                    <div class="py-2"> <label for="name" class="font-medium">Name</label></div>
                                     <div
-                                        class="border-1 border-gray-200 rounded-md bg-white py-2 px-4 flex flex-row justify-center items-center">
+                                        class="border-1 border-gray-200 rounded-md bg-white py-1 px-4 flex flex-row justify-center items-center">
                                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
                                             viewBox="0 0 24 24" fill="none">
                                             <path
@@ -30,18 +32,21 @@
                                         </svg>
 
                                         <input type="text" name="name" id="name"
-                                            class="border-0 focus:outline-none bg-ambe-100 w-full pl-3"
+                                            class="border-0 focus:outline-none focus:ring-0 bg-ambe-100 w-full pl-3"
                                             placeholder="Nima Lama" />
                                     </div>
+                                    @error('name')
+                                        <div class="text-red-500">{{$message}}</div>
+                                    @enderror
                                 </div>
 
                                 {{-- phone --}}
                                 <div>
-                                    <div class="py-2"> <label for="phone" class="font-semibold">Phone
+                                    <div class="py-2"> <label for="phone" class="font-medium">Phone
                                             Number</label>
                                     </div>
                                     <div
-                                        class="border-1 border-gray-200 rounded-md bg-white py-2 px-4 flex flex-row justify-center items-center">
+                                        class="border-1 border-gray-200 rounded-md bg-white py-1 px-4 flex flex-row justify-center items-center">
                                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
                                             viewBox="0 0 24 24">
                                             <path fill="#007BFF"
@@ -49,17 +54,20 @@
                                         </svg>
 
                                         <input type="text" name="phone" id="phone"
-                                            class="border-0 focus:outline-none bg-ambe-100 w-full pl-3"
+                                            class="border-0 focus:outline-none focus:ring-0 bg-ambe-100 w-full pl-3"
                                             placeholder="+977 9809843452" />
                                     </div>
+                                     @error('phone')
+                                        <div class="text-red-500">{{$message}}</div>
+                                    @enderror
                                 </div>
 
                                 {{-- source --}}
                                 <div>
-                                    <div class="py-2"> <label for="from" class="font-semibold">Source</label>
+                                    <div class="py-2"> <label for="source" class="font-medium">Source</label>
                                     </div>
                                     <div
-                                        class="border-1 border-gray-200 rounded-md bg-white py-2 px-4 flex flex-row justify-center items-center">
+                                        class="border-1 border-gray-200 rounded-md bg-white py-1 px-4 flex flex-row justify-center items-center">
                                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
                                             viewBox="0 0 24 24">
                                             <g fill="none" fill-rule="evenodd">
@@ -69,18 +77,21 @@
                                                     d="M12 2a9 9 0 0 1 9 9c0 3.074-1.676 5.59-3.442 7.395a20.4 20.4 0 0 1-2.876 2.416l-.426.29l-.2.133l-.377.24l-.336.205l-.416.242a1.87 1.87 0 0 1-1.854 0l-.416-.242l-.52-.32l-.192-.125l-.41-.273a20.6 20.6 0 0 1-3.093-2.566C4.676 16.589 3 14.074 3 11a9 9 0 0 1 9-9m0 2a7 7 0 0 0-7 7c0 2.322 1.272 4.36 2.871 5.996a18 18 0 0 0 2.222 1.91l.458.326q.222.155.427.288l.39.25l.343.209l.289.169l.455-.269l.367-.23q.293-.186.627-.417l.458-.326a18 18 0 0 0 2.222-1.91C17.728 15.361 19 13.322 19 11a7 7 0 0 0-7-7m0 3a4 4 0 1 1 0 8a4 4 0 0 1 0-8m0 2a2 2 0 1 0 0 4a2 2 0 0 0 0-4" />
                                             </g>
                                         </svg>
-                                        <input type="text" name="from" id="from"
-                                            class="border-0 focus:outline-none bg-ambe-100 w-full pl-3"
+                                        <input type="text" name="source" id="source"
+                                            class="border-0 focus:outline-none focus:ring-0 bg-ambe-100 w-full pl-3"
                                             placeholder="Dharan" />
                                     </div>
+                                     @error('source')
+                                        <div class="text-red-500">{{$message}}</div>
+                                    @enderror
                                 </div>
 
                                 {{-- destination --}}
                                 <div>
-                                    <div class="py-2"> <label for="to" class="font-semibold">Destination</label>
+                                    <div class="py-2"> <label for="destination" class="font-medium">Destination</label>
                                     </div>
                                     <div
-                                        class="border-1 border-gray-200 rounded-md bg-white py-2 px-4 flex flex-row justify-center items-center">
+                                        class="border-1 border-gray-200 rounded-md bg-white py-1 px-4 flex flex-row justify-center items-center">
                                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
                                             viewBox="0 0 24 24">
                                             <g fill="none" fill-rule="evenodd">
@@ -90,33 +101,41 @@
                                                     d="M12 2a9 9 0 0 1 9 9c0 3.074-1.676 5.59-3.442 7.395a20.4 20.4 0 0 1-2.876 2.416l-.426.29l-.2.133l-.377.24l-.336.205l-.416.242a1.87 1.87 0 0 1-1.854 0l-.416-.242l-.52-.32l-.192-.125l-.41-.273a20.6 20.6 0 0 1-3.093-2.566C4.676 16.589 3 14.074 3 11a9 9 0 0 1 9-9m0 2a7 7 0 0 0-7 7c0 2.322 1.272 4.36 2.871 5.996a18 18 0 0 0 2.222 1.91l.458.326q.222.155.427.288l.39.25l.343.209l.289.169l.455-.269l.367-.23q.293-.186.627-.417l.458-.326a18 18 0 0 0 2.222-1.91C17.728 15.361 19 13.322 19 11a7 7 0 0 0-7-7m0 3a4 4 0 1 1 0 8a4 4 0 0 1 0-8m0 2a2 2 0 1 0 0 4a2 2 0 0 0 0-4" />
                                             </g>
                                         </svg>
-                                        <input type="text" name="to" id="to"
-                                            class="border-0 focus:outline-none bg-ambe-100 w-full pl-3"
+                                        <input type="text" name="destination" id="destination"
+                                            class="border-0 focus:outline-none focus:ring-0 bg-ambe-100 w-full pl-3"
                                             placeholder="Itahari" />
                                     </div>
+                                     @error('destination')
+                                        <div class="text-red-500">{{$message}}</div>
+                                    @enderror
                                 </div>
 
                                 {{-- date and time --}}
                                 <div class="flex justify-between">
                                     <div>
-                                        <div class="py-2"> <label for="to" class="">Date</label></div>
+                                        <div class="py-2"> <label for="date" class="">Date</label></div>
                                         <div
-                                            class="border-1 border-gray-200 rounded-md bg-white py-2 px-4 flex flex-row justify-center items-center">
+                                            class="border-1 border-gray-200 rounded-md bg-white py-1 px-4 flex flex-row justify-center items-center">
                                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
                                                 viewBox="0 0 16 16">
                                                 <path fill="#000"
                                                     d="M14.5 16h-13C.67 16 0 15.33 0 14.5v-12C0 1.67.67 1 1.5 1h13c.83 0 1.5.67 1.5 1.5v12c0 .83-.67 1.5-1.5 1.5M1.5 2c-.28 0-.5.22-.5.5v12c0 .28.22.5.5.5h13c.28 0 .5-.22.5-.5v-12c0-.28-.22-.5-.5-.5z" />
                                                 <path fill="#000"
                                                     d="M4.5 4c-.28 0-.5-.22-.5-.5v-3c0-.28.22-.5.5-.5s.5.22.5.5v3c0 .28-.22.5-.5.5m7 0c-.28 0-.5-.22-.5-.5v-3c0-.28.22-.5.5-.5s.5.22.5.5v3c0 .28-.22.5-.5.5m4 2H.5C.22 6 0 5.78 0 5.5S.22 5 .5 5h15c.28 0 .5.22.5.5s-.22.5-.5.5" />
-                                            </svg> <input type="date" name="to" id="to"
-                                                class="border-0 focus:outline-none bg-ambe-100 w-full pl-3"
-                                                placeholder="Itahari" />
+                                            </svg> 
+                                            
+                                             <input type="text" name="date" id="nepali-datepicker"placeholder="Select Nepali Date"
+                                                class="border-0 focus:outline-none focus:ring-0  bg-ambe-100 w-full pl-3"
+                                                 />
                                         </div>
+                                         @error('date')
+                                        <div class="text-red-500">{{$message}}</div>
+                                    @enderror
                                     </div>
                                     <div>
-                                        <div class="py-2"> <label for="to" class="">Time</label></div>
+                                        <div class="py-2"> <label for="time" class="">Time</label></div>
                                         <div
-                                            class="border-1 border-gray-200 rounded-md bg-white py-2 px-4 flex flex-row justify-center items-center">
+                                            class="border-1 border-gray-200 rounded-md bg-white py-1 px-4 flex flex-row justify-center items-center">
                                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
                                                 viewBox="0 0 16 16">
                                                 <path fill="#000"
@@ -124,49 +143,59 @@
                                                 <path fill="#000"
                                                     d="M10 10.5c-.09 0-.18-.02-.26-.07l-2.5-1.5A.5.5 0 0 1 7 8.5v-4c0-.28.22-.5.5-.5s.5.22.5.5v3.72l2.26 1.35a.502.502 0 0 1-.26.93" />
                                             </svg>
-                                            <input type="text" name="to" id="to"
-                                                class="border-0 focus:outline-none bg-ambe-100 w-full pl-3"
-                                                placeholder="Itahari" />
+                                            <input type="time" name="time" id="time"
+                                                class="border-0 focus:outline-none focus:ring-0 bg-ambe-100 w-full pl-3"
+                                                placeholder="5:00 o'clock" />
                                         </div>
+                                         @error('time<: [
+                                         NMO]')
+                                        <div class="text-red-500">{{$message}}</div>
+                                    @enderror
                                     </div>
                                 </div>
                             </div>
 
+                            {{-- vehicle details --}}
                             <div>
-                                <div class="py-2"> <label for="to" class="font-semibold">Vechile
-                                        typez</label>
+                                <div class="py-2"> <label for="to" class="font-medium">Vechile
+                                        type</label>
                                 </div>
-                                <div class="grid grid-cols-12 gap-12">
+                                <div x-data = "{selected: null}" class="grid grid-cols-12 gap-12">
                                     <label class="inline-flex items-center col-span-3">
-                                        <input type="radio" name="vehicle" value="1" class="hidden" />
-                                        <div
-                                            class="bg-blue-700 p-4 text-white rounded-2xl justify-center items-center flex flex-col">
+                                        <input type="radio" name="vehicle" value="11" class="hidden" />
+                                        <div @click="selected = 1"
+                                            :class="selected === 1 ? 'bg-blue-500 text-white' : 'bg-white'"
+                                            class="p-4 rounded-2xl justify-center items-center flex flex-col">
                                             <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80"
                                                 viewBox="0 0 512 512">
                                                 <path fill="currentColor"
                                                     d="M135.2 117.4L109.1 192h293.8l-26.1-74.6c-4.5-12.8-16.6-21.4-30.2-21.4H165.4c-13.6 0-25.7 8.6-30.2 21.4m-95.6 79.4L74.8 96.3C88.3 57.8 124.6 32 165.4 32h181.2c40.8 0 77.1 25.8 90.6 64.3l35.2 100.5c23.2 9.6 39.6 32.5 39.6 59.2v192c0 17.7-14.3 32-32 32h-32c-17.7 0-32-14.3-32-32v-48H96v48c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32V256c0-26.7 16.4-49.6 39.6-59.2M128 288a32 32 0 1 0-64 0a32 32 0 1 0 64 0m288 32a32 32 0 1 0 0-64a32 32 0 1 0 0 64" />
                                             </svg>
                                             <p class="text-center font-bold">Sedan</p>
-                                            <p class="text-center">up to 4 people Rs850 to Rs 1050</p>
+                                            <p class="text-center py-1">up to 4 people</p>
+                                            <p class="text-center py-1">Rs850 to Rs 1050</p>
                                         </div>
                                     </label>
                                     <label class="inline-flex items-center col-span-3">
-                                        <input type="radio" name="vehicle" value="1" class="hidden" />
-                                        <div
-                                            class="bg-white p-4 text-black rounded-2xl justify-center items-center flex flex-col">
+                                        <input type="radio" name="vehicle" value="2" class="hidden" />
+                                        <div @click="selected = 2"
+                                            :class="selected === 2 ? 'bg-blue-500 text-white' : 'bg-white'"
+                                            class="p-4 rounded-2xl justify-center items-center flex flex-col">
                                             <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80"
                                                 viewBox="0 0 512 512">
                                                 <path fill="currentColor"
                                                     d="M165.4 96h181.2c13.6 0 25.7 8.6 30.2 21.4l26.1 74.6H109.1l26.1-74.6c4.5-12.8 16.6-21.4 30.2-21.4m-90.6.3L39.6 196.8C16.4 206.4 0 229.3 0 256v80c0 23.7 12.9 44.4 32 55.4V448c0 17.7 14.3 32 32 32h32c17.7 0 32-14.3 32-32v-48h256v48c0 17.7 14.3 32 32 32h32c17.7 0 32-14.3 32-32v-56.6c19.1-11.1 32-31.7 32-55.4v-80c0-26.7-16.4-49.6-39.6-59.2L437.2 96.3C423.7 57.8 387.4 32 346.6 32H165.4c-40.8 0-77.1 25.8-90.6 64.3M208 272h96c8.8 0 16 7.2 16 16v32c0 8.8-7.2 16-16 16h-96c-8.8 0-16-7.2-16-16v-32c0-8.8 7.2-16 16-16m-160 8c0-13.3 10.7-24 24-24h32c13.3 0 24 10.7 24 24s-10.7 24-24 24H72c-13.3 0-24-10.7-24-24m360-24h32c13.3 0 24 10.7 24 24s-10.7 24-24 24h-32c-13.3 0-24-10.7-24-24s10.7-24 24-24" />
                                             </svg>
                                             <p class="text-center font-bold">Sedan</p>
-                                            <p class="text-center">up to 4 people Rs850 to Rs 1050</p>
+                                            <p class="text-center py-1">up to 4 people</p>
+                                            <p class="text-center py-1">Rs850 to Rs 1050</p>
                                         </div>
                                     </label>
                                     <label class="inline-flex items-center col-span-3">
-                                        <input type="radio" name="vehicle" value="1" class="hidden" />
-                                        <div
-                                            class="bg-white p-4 text-black rounded-2xl justify-center items-center flex flex-col">
+                                        <input type="radio" name="vehicle" value="3" class="hidden" />
+                                        <div @click="selected = 3"
+                                            :class="selected === 3 ? 'bg-blue-500 text-white' : 'bg-white'"
+                                            class="p-4 rounded-2xl justify-center items-center flex flex-col">
                                             <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80"
                                                 viewBox="0 0 100 100">
                                                 <path fill="currentColor"
@@ -174,36 +203,43 @@
                                                     color="currentColor" />
                                             </svg>
                                             <p class="text-center font-bold">Luxury</p>
-                                            <p class="text-center">up to 4 people Rs850 to Rs 1050</p>
+                                            <p class="text-center py-1">up to 4 people</p>
+                                            <p class="text-center py-1">Rs850 to Rs 1050</p>
                                         </div>
                                     </label>
                                     <label class="inline-flex items-center col-span-3">
-                                        <input type="radio" name="vehicle" value="1" class="hidden" />
-                                        <div
-                                            class="bg-white p-4 text-black rounded-2xl justify-center items-center flex flex-col">
+                                        <input type="radio" name="vehicle" value="4" class="hidden" />
+                                        <div @click="selected = 4"
+                                            :class="selected === 4 ? 'bg-blue-500 text-white' : 'bg-white'"
+                                            class="p-4 rounded-2xl justify-center items-center flex flex-col">
                                             <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80"
                                                 viewBox="0 0 640 512">
                                                 <path fill="currentColor"
                                                     d="M64 104v88h96V96H72c-4.4 0-8 3.6-8 8m482 88l-80.9-96H384v96zm-226 0V96h-96v96zm272 192h-16c0 53-43 96-96 96s-96-43-96-96H256c0 53-43 96-96 96s-96-43-96-96H48c-26.5 0-48-21.5-48-48V104c0-39.8 32.2-72 72-72h393.1c18.9 0 36.8 8.3 49 22.8L625 186.5c9.7 11.5 15 26.1 15 41.2V336c0 26.5-21.5 48-48 48m-64 0a48 48 0 1 0-96 0a48 48 0 1 0 96 0m-368 48a48 48 0 1 0 0-96a48 48 0 1 0 0 96" />
                                             </svg>
                                             <p class="text-center font-bold">Van</p>
-                                            <p class="text-center">up to 4 people Rs850 to Rs 1050</p>
+                                            <p class="text-center py-1">up to 4 people</p>
+                                            <p class="text-center py-1">Rs850 to Rs 1050</p>
                                         </div>
                                     </label>
 
 
                                 </div>
                             </div>
+
+                            {{-- addtional requirments --}}
                             <div>
                                 <p class="font-semibold py-4">Additional requirements</p>
                                 <div class="flex justify-between">
                                     <div class="flex flex-col">
                                         <p class="py-4">Number of Passenger</p>
 
-                                        <div class="bg-white py-1 px-2 rounded-lg w-[130px] text-center">
-                                            <button id="increase"<i
-                                                class="fa-solid fa-plus bg-gray-200 p-2 rounded-lg"></i>
-                                            </button><input type="number" value="0" id="counter"
+                                        <div x-data="{ count: 0 }"
+                                            class="bg-white py-1 px-2 rounded-lg w-[130px] text-center">
+                                            <button @click.prevent ="count ++" id="increase"><i
+                                                    class="fa-solid fa-plus bg-gray-200 p-2 rounded-lg"></i>
+                                            </button><input type="number" x-model="count" id="counter"
+                                                name="no_of_passenger"
                                                 class="w-[40px] focus:ring-0 border-none focus:outline-none" /><button
                                                 id="decrease"><i
                                                     class="fa-solid fa-minus bg-gray-200 p-2 rounded-lg"></i></button>
@@ -213,7 +249,7 @@
                                     <div class="flex items-center  flex-col">
                                         <p class="py-4">Luggage/Bags</p>
                                         <div class="bg-white py-1 px-2 rounded-lg">
-                                            <button id="increase"<i
+                                            <button id="increase"><i
                                                 class="fa-solid fa-plus bg-gray-200 p-2 rounded-lg"></i>
                                             </button><input type="number" value="0" id="counter"
                                                 class="w-[40px] focus:ring-0 border-none focus:outline-none" /><button
@@ -224,10 +260,12 @@
                                 </div>
                             </div>
 
-
-                        </form>
+                            
+                        
                     </div>
                 </div>
+
+
                 <div class="col-span-4">
                     <div class="px-[100px]">
                         <div class="flex flex-col items-center">
@@ -287,7 +325,7 @@
                                 </div>
                                 {{-- End Experience Part --}}
 
-                             
+
                                 {{-- Loaction Part --}}
                                 <div class="flex justify-between items-center w-full">
                                     <div class="flex gap-2">
@@ -300,30 +338,100 @@
                                                     d="M12 2a9 9 0 0 1 9 9c0 3.074-1.676 5.59-3.442 7.395a20.4 20.4 0 0 1-2.876 2.416l-.426.29l-.2.133l-.377.24l-.336.205l-.416.242a1.87 1.87 0 0 1-1.854 0l-.416-.242l-.52-.32l-.192-.125l-.41-.273a20.6 20.6 0 0 1-3.093-2.566C4.676 16.589 3 14.074 3 11a9 9 0 0 1 9-9m0 2a7 7 0 0 0-7 7c0 2.322 1.272 4.36 2.871 5.996a18 18 0 0 0 2.222 1.91l.458.326q.222.155.427.288l.39.25l.343.209l.289.169l.455-.269l.367-.23q.293-.186.627-.417l.458-.326a18 18 0 0 0 2.222-1.91C17.728 15.361 19 13.322 19 11a7 7 0 0 0-7-7m0 3a4 4 0 1 1 0 8a4 4 0 0 1 0-8m0 2a2 2 0 1 0 0 4a2 2 0 0 0 0-4" />
                                             </g>
                                         </svg>
-                                        <p class="text-[12px] font-medium text-[#000000]">Itahari, Nepal</p>
+                                          <p class="text-[12px] font-medium text-[#000000]">Itahari, Nepal</p>
                                     </div>
                                 </div>
                                 {{-- End Location Part  --}}
 
 
-                               
+
                             </div>
                         </div>
                     </div>
-                    <div>
-                        <p class="font-bold text-xl p-10">Price Estimate</p>
+
+                    
+                    {{-- price estimate --}}
+                    <div class="pl-10">
+                        {{-- <p class="font-bold text-xl py-4">Price Estimate</p>
+                        <div class="bg-white">
+                            <div class="border-b-2 border-gray-200 ">
+                                <div class="flex justify-between p-3">
+                                    <p>Distance</p>
+                                    <div>200 KM</div>
+                                </div>
+                                <div class="flex justify-between p-3">
+                                    <p>Estimate time</p>
+                                    <div>24 HR</div>
+                                </div>
+                            </div>
+                            <div class="border-b-2 border-gray-200">
+                                <div class="flex justify-between p-3">
+                                    <p>Car rent fee</p>
+                                    <div>Rs 200</div>
+                                </div>
+                                <div class="flex justify-between p-3">
+                                    <p>Driver fee</p>
+                                    <div>Rs 400</div>
+                                </div>
+                                <div class="flex justify-between p-3">
+                                    <p>Service fee</p>
+                                    <div>Rs 200</div>
+                                </div>
+
+                            </div>
+
+                            <div class="flex justify-between p-3">
+                                <p>Total</p>
+                                <div>Rs 950</div>
+                            </div>
+                        </div> --}}
+                        <div class="pl-2">
+                            {{-- payment methods --}}
+                            <p class="py-4 font-medium">Payment method</p>
+
+                            <div x-data = "{payment: null}">
+                                <label class="">
+                                    <input type="radio" name="payment" value="cash" class="hidden" />
+                                    <div @click="payment = 5"
+                                        :class="payment === 5 ? 'bg-blue-500 text-white' : 'bg-white'"
+                                        class="my-2 border border-gray-200 rounded-md p-6"> <i
+                                            class="fa-regular fa-money-bill-1 mr-2"></i> Cash
+                                    </div>
+                                </label>
+                                <label class="">
+                                    <input type="radio" name="payment" value="online" class="hidden" />
+                                    <div @click="payment = 6"
+                                        :class="payment === 6 ? 'bg-blue-500 text-white' : 'bg-white'"
+                                        class="my-2 border border-gray-200 rounded-md p-6 flex"><svg
+                                            xmlns="http://www.w3.org/2000/svg" class="mr-2" width="24"
+                                            height="24" viewBox="0 0 24 24">
+                                            <path fill="currentColor"
+                                                d="M7.616 22q-.667 0-1.141-.475T6 20.386V3.615q0-.69.463-1.152T7.616 2h8.846q.666 0 1.14.475t.475 1.14v3.216q.373.04.648.31q.275.269.275.648v1.769q0 .379-.275.648t-.648.31v9.869q0 .666-.475 1.14t-1.14.475zm0-1h8.846q.269 0 .442-.173t.173-.442V3.615q0-.269-.173-.442T16.462 3H7.616q-.27 0-.443.173T7 3.616v16.769q0 .269.173.442t.443.173M7 21V3zm2.463-5.616h5.083q.36 0 .6-.243q.239-.243.239-.603v-1.433q0-.107-.071-.192q-.072-.086-.197-.117q-.257-.083-.418-.293t-.16-.502t.16-.503t.418-.294q.131-.031.2-.117t.068-.192V9.461q0-.359-.244-.602t-.603-.244H9.454q-.36 0-.6.244q-.238.243-.238.603v1.433q0 .107.07.193q.072.085.197.116q.257.084.418.293q.16.21.16.502t-.16.506t-.42.299q-.129.042-.197.127q-.069.085-.069.191v1.423q0 .36.244.6q.243.24.603.24M12 14.115q-.18 0-.302-.12q-.121-.122-.121-.303t.121-.301t.302-.122t.302.122t.121.301t-.121.302q-.121.122-.302.122m0-1.693q-.18 0-.302-.121q-.121-.121-.121-.302t.121-.302t.302-.121t.302.121t.121.302t-.121.302t-.302.121m0-1.692q-.18 0-.302-.121q-.121-.121-.121-.302t.121-.302t.302-.121t.302.12t.121.303t-.121.302q-.121.12-.302.12" />
+                                        </svg> Online
+                                    </div>
+                                </label>
+                                @error('payment')
+                                    <div class="text-red-500">payment invalid !!</div>
+                                @enderror
+                            </div>
+                            
+                            
+                            <button type="submit"
+                                class="mt-5 mb-10 w-full bg-primary text-white rounded-[10px] px-[12px] py-[8px]  font-normal text-[16px]  transition duration-150 ease-in-out gap-2 text-[#FFFFFF]']) }}">
+                                Reserve Driver
+                            </button>
+                            </form>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-    <script>
-        const input = document.getElementById('counter');
-        document.getElementById('increase').onclick = (event) => {
-            event.preventDefault();
-
-            input.stepUp();
-        }
-        document.getElementById('decrease').onclick = () => input.stepDown();
-    </script>
+<script src="/assets/js/nepali_date.js" type="text/javascript"></script>
+<script type="text/javascript">
+ window.onload = function() {
+ var mainInput = document.getElementById("nepali-datepicker");
+ mainInput.NepaliDatePicker();
+ };
+ </script>
 </x-frontend-layout>

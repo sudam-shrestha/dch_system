@@ -14,7 +14,7 @@
             <a href="#">Home</a>
             <a href="#">List of vehicles</a>
             <a href="#" class="text-primary">List of Drivers</a>
-            <a href="#">Reservation</a>
+            <a href="/reservation">Reservation</a>
             <a href="#">How it works</a>
         </div>
         <div class="col-span-1 relative hidden  md:flex justify-end items-center md:pl-14 gap-1 md:gap-4">
