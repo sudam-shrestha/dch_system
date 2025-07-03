@@ -5,7 +5,7 @@ namespace App\Filament\Resources;
 use App\Filament\Resources\CarOwnerResource\Pages;
 use App\Filament\Resources\CarOwnerResource\RelationManagers;
 use App\Filament\Resources\CarOwnerResource\RelationManagers\CarBookingsRelationManager;
-use App\Models\CarOwner;
+use App\Models\CarOwner;    
 use Filament\Forms;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Section;
