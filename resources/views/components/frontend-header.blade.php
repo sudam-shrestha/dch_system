@@ -11,10 +11,10 @@
         </div>
         <div
             class="hidden navigation-menu md:flex overflow-x-auto scrollbar-hide md:items-center  whitespace-nowrap gap-[29px] col-span-2 ">
-            <a href="#">Home</a>
+            <a href="{{ route('home') }}" class="{{ Route::is('home') ? 'text-primary' : '' }}">Home</a>
             <a href="#">List of vehicles</a>
-            <a href="#" class="text-primary">List of Drivers</a>
-            <a href="/reservation">Reservation</a>
+            <a href="#" >List of Drivers</a>
+            <a href="{{ route('reservation') }}" class="{{ Route::is('reservation') ? 'text-primary' : '' }}">Reservation</a>
             <a href="#">How it works</a>
         </div>
         <div class="col-span-1 relative hidden  md:flex justify-end items-center md:pl-14 gap-1 md:gap-4">
