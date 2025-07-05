@@ -17,6 +17,7 @@ use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
 
+
 class VehicleTypeResource extends Resource
 {
     protected static ?string $model = VehicleType::class;
@@ -38,7 +39,7 @@ class VehicleTypeResource extends Resource
                 Section::make('Vehicle Type Details')
                     ->columns(2)
                     ->schema(
-                      self::getVehicleTypeFormSchema()
+                        self::getVehicleTypeFormSchema()
                     )
             ]);
     }
@@ -48,6 +49,35 @@ class VehicleTypeResource extends Resource
             Forms\Components\TextInput::make('name')
                 ->required()
                 ->maxLength(255),
+            Forms\Components\Textarea::make('svg_icon')
+                ->required(),
+            Forms\Components\TextInput::make('estimated_price')
+                ->required()
+                ->maxLength(255),
+            Forms\Components\Select::make('capacity')
+                ->required()
+                ->options([
+                    '1' => '1',
+                    '2' => '2',
+                    '3' => '3',
+                    '4' => '4',
+                    '5' => '5',
+                    '6' => '6',
+                    '7' => '7',
+                    '8' => '8',
+                    '9' => '9',
+                    '10' => '10',
+                    '11' => '11',
+                    '12' => '12',
+                    '13' => '13',
+                    '14' => '14',
+                    '15' => '15',
+                    '16' => '16',
+                    '17' => '17',
+                    '18' => '18',
+                    '19' => '19',
+                    '20' => '20',
+                ]),
         ];
     }
 
@@ -57,6 +87,13 @@ class VehicleTypeResource extends Resource
             ->columns([
                 Tables\Columns\TextColumn::make('name')
                     ->searchable(),
+                Tables\Columns\TextColumn::make('estimated_price')
+                    ->searchable(),
+                Tables\Columns\TextColumn::make('capacity')
+                    ->searchable(),
+
+                Tables\Columns\TextColumn::make('svg_icon_html')
+                    ->label('Icon'),
                 Tables\Columns\TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()

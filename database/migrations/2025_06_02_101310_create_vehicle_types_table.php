@@ -14,6 +14,9 @@ return new class extends Migration
         Schema::create('vehicle_types', function (Blueprint $table) {
             $table->id();
             $table->string('name');
+            $table->text('svg_icon')->nullable();
+            $table->string('estimated_price')->nullable();
+            $table->string('capacity')->nullable();
             $table->timestamps();
         });
     }
