@@ -15,6 +15,7 @@
 
 </head>
 <body >
+    @include('sweetalert::alert')
     <x-frontend-header> </x-frontend-header>
     <main>{{ $slot }}</main>
     <x-frontend-footer> </x-frontend-footer>

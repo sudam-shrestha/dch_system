@@ -112,11 +112,11 @@ class PassengerResource extends Resource
             ->searchable()
             ->sortable()
             ->badge()
-            ->icon(fn(string $state): string => match ($state) {
-                'car' => 'heroicon-o-car',
-                'driver' => 'heroicon-o-user',
-                default => 'heroicon-o-question-mark-circle',
-            })
+            // ->icon(fn(string $state): string => match ($state) {
+            //     'car' => 'heroicon-o-car',
+            //     'driver' => 'heroicon-o-user',
+            //     default => 'heroicon-o-question-mark-circle',
+            // })
             ->color(fn(string $state): string => match ($state) {
                 'car' => 'success',
                 'driver' => 'warning',
