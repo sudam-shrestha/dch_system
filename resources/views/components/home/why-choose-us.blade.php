@@ -3,7 +3,7 @@
     <div class="grid grid-cols-1 lg:grid-cols-3">
 
         <div class="flex justify-center lg:justify-start">
-            <img src="{{ asset('images/pngwing.com (22) 1.png') }}" alt="Taxi illustration">
+            <img src="{{ asset('images/front-car2.png') }}" alt="Taxi illustration">
         </div>
 
 
@@ -23,10 +23,10 @@
 
 
         <div
-            class="grid grid-cols-1 md:grid-cols-2 gap-8 px-6 lg:px-[205px] lg:gap-y-3 lg:gap-x-3 lg:absolute lg:-top-[30px] lg:right-[140px]">
+            class="grid grid-cols-1 md:grid-cols-2 gap-10 px-6 lg:px-[205px] lg:gap-y-3 lg:gap-x-7 lg:absolute lg:-top-[30px] lg:right-[100px]">
 
             <!-- Feature 1: 24 Hour Support -->
-            <div class="flex items-start gap-4 lg:w-[452px]">
+            <div class="flex items-start gap-4 lg:w-[452px] lg:pr-14">
                 <div
                     class="flex-shrink-0 flex items-center justify-center p-2 w-10 h-10 bg-primary rounded-md shadow-sm">
                     {{-- <svg class="block fill-white" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
@@ -37,9 +37,9 @@
                     <i class="fa-solid fa-phone text-lg text-white"></i>
                     {{-- <img src="{{ asset('icons/phone.png') }}" alt="phone-icon"> --}}
                 </div>
-                <div>
+                <div >
                     <h3 class="font-semibold text-lg text-[#000000]">24 Hour Support</h3>
-                    <p class="text-sm text-gray-600 mt-1">
+                    <p class="text-sm text-gray-600 mt-1 whitespace-wrap ">
                         We are dedicated to providing you with the best service,
                         where customer satisfaction is our top priority.
                     </p>
@@ -47,7 +47,7 @@
             </div>
 
             <!-- Feature 2: Affordable Fares -->
-            <div class="flex items-start gap-4 lg:w-[452px]">
+            <div class="flex items-start gap-4 lg:w-[452px] lg:h-[69px] lg:pl-10 ">
                 <div
                     class="flex-shrink-0 flex items-center justify-center p-2 w-10 h-10 bg-primary rounded-md shadow-sm">
                     {{-- <svg class="block fill-white" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
@@ -69,7 +69,7 @@
             </div>
 
             <!-- Feature 3: Verified Drivers -->
-            <div class="flex items-start gap-4 lg:w-[452px]">
+            <div class="flex items-start gap-4 lg:w-[452px] lg:pr-14">
                 <div
                     class="flex-shrink-0 flex items-center justify-center p-2 w-10 h-10 bg-primary rounded-md shadow-sm">
                     <img src="{{ asset('icons/driver3.png') }}" alt="driver-icon">
@@ -85,7 +85,7 @@
             </div>
 
             <!-- Feature 4: Free Cancellation -->
-            <div class="flex items-start gap-4 lg:w-[452px]">
+            <div class="flex items-start gap-4 lg:w-[452px] lg:pl-10">
                 <div
                     class="flex-shrink-0 flex items-center justify-center p-2 w-10 h-10 bg-primary rounded-md shadow-sm">
                     <i class="fa-solid fa-xmark text-lg text-white font-bold"></i>
@@ -104,7 +104,7 @@
 
         <div
             class="flex justify-center mt-12 lg:mt-0 lg:justify-end lg:absolute lg:top-[45px] lg:right-0 overflow-x-hidden">
-            <img class="max-w-full h-auto" src="{{ asset('images/pngwing.com (20) 1.png') }}" alt="Car illustration">
+            <img class="max-w-full h-auto" src="{{ asset('images/front-car1.png') }}" alt="Car illustration">
         </div>
 
     </div>

@@ -161,3 +161,40 @@ input[type=number] {
 .navigation-menu a.active::after {
     transform: scaleX(1);
 }
+
+
+/* Footer bg image */
+/*
+  This CSS creates a layer behind your footer content specifically for the background image.
+*/
+.footer-with-bg::before {
+    content: ''; /* Pseudo-elements must have a content property */
+    position: absolute;
+    
+    /* Make the pseudo-element cover the entire section */
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    /* Apply the background image styling here */
+    background-image: url('/images/front-car1.png'); /* Use the public path */
+    background-repeat: no-repeat;
+    background-size: contain;
+    
+    /* 
+      1. This is how you move the car "more down".
+         'bottom -50px' pushes it 50px below the bottom edge.
+         You can change -50px to -30px, -80px, etc., to get the perfect position.
+    */
+    background-position: right bottom -50px;
+
+    /*
+      2. This is how you decrease the opacity of the background ONLY.
+         0.2 is 20% opacity. You can use any value from 0.0 to 1.0.
+    */
+    opacity: 0.2;
+
+    /* Push this pseudo-element behind the main content */
+    z-index: -1; 
+}
