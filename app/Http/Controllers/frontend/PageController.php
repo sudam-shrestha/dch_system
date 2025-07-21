@@ -28,4 +28,5 @@ class PageController extends Controller
     public function about_us(){
         return view('frontend.about-us');
     }
+
 }
