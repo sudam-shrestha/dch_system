@@ -16,4 +16,6 @@ class PageController extends Controller
         $faqs = Faq::where('is_active',1)->get();
         return view('welcome',compact('featured_rides','featured_drivers','faqs'));
     }
+
+    
 }

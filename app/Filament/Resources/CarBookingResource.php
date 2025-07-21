@@ -26,7 +26,7 @@ class CarBookingResource extends Resource
     protected static ?string $navigationGroup = 'Booking Management';
     public static function getNavigationBadge(): ?string
     {
-        return static::getModel()::where('status', 'booked')->count();
+        return static::getModel()::where('status', 'pending')->count();
     }
 
     public static function form(Form $form): Form
@@ -140,26 +140,7 @@ class CarBookingResource extends Resource
         Tables\Columns\TextColumn::make('to')
             ->searchable()
             ->icon('heroicon-o-flag'),
-        Tables\Columns\TextColumn::make('estimated_amount')
-            ->numeric()
-            ->sortable()
-            ->icon('heroicon-o-currency-rupee'),
-        Tables\Columns\TextColumn::make('vehicle_type.name')
-            ->searchable()
-            ->sortable()
-            ->icon('heroicon-o-truck'),
-        Tables\Columns\TextColumn::make('passenger_count')
-            ->numeric()
-            ->sortable()
-            ->icon('heroicon-o-user-group'),
-        Tables\Columns\TextColumn::make('bag_luggage_count')
-            ->numeric()
-            ->sortable()
-            ->icon('heroicon-o-briefcase'),
-        Tables\Columns\TextColumn::make('final_amount')
-            ->numeric()
-            ->sortable()
-            ->icon('heroicon-o-currency-rupee'),
+       
         Tables\Columns\TextColumn::make('payment_type')
             ->searchable()
             ->icon(fn (string $state): string => match ($state) {
