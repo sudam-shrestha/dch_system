@@ -1,11 +1,11 @@
 <section class="mt-10 md:mt-[129px]  selection:bg-[var(--primary)] selection:text-white">
     <div class="hero-section grid md:grid-cols-2 ">
-        <div class="ml-14  order-last md:order-first flex justify-center flex-col">
+        <div class="ml-16  order-last md:order-first flex justify-center flex-col">
             <p class="font-bold text-[32px] sm:text-[38px] md:text-[48px]  whitespace-wrap  ">Find <span
                     class="text-primary">Cars,Drivers and
                     Passenger</span> at same place</p>
-            <p class="mt-4 whitespace-wrap font-medium ">We offer wide range of cars and drivers that suits your needs. </p>
-            <p class="mb-4 whitespace-wrap font-medium ">Best fit for weekends , business ends or eventure</p>
+            <p class="mt-4 whitespace-wrap font-normal text-[18px] ">We offer wide range of cars and drivers that suits your needs. </p>
+            <p class="mb-4 whitespace-wrap font-normal text-[18px] ">Best fit for weekends , business ends or eventure</p>
             <div class="text-white py-10 flex flex-row gap-2">
                 @auth
                 <x-main-button class=" !h-[47px]">
