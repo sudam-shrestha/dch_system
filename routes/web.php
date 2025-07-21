@@ -18,7 +18,11 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
+
 require __DIR__.'/auth.php';
 
+Route::get('/terms-conditions', [PageController::class, 'terms_conditions'])->name('terms');
+Route::get('/privacy-policy', [PageController::class, 'privacy_policy'])->name('privacy-policy');
+Route::get('/about-us',[PageController::class,'about_us'])->name('about-us');
 Route::get('/reservation/{id?}', [ReserveController::class, 'book'])->name('reservation');
 Route::post('/reservation/reserve', [ReserveController::class, 'reserve'])->name('reserve');

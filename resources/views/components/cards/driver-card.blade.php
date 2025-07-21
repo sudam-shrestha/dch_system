@@ -7,7 +7,7 @@
 
     <div class="flex flex-col justify-between w-full p-[10px] gap-[20px] bg-[#FFFFFF] rounded-b-xl">
         <div class="flex justify-between w-full">
-            <h2 class="font-semibold text-[24px]">{{ $driver->name }}</h2>
+            <h2 class="font-semibold text-[24px]">{{ Str::limit($driver->name, 15) }}</h2>
             @if($driver->status == "active")
             <div
                 class="inline-flex self-start items-center bg-[#0BBB2B] p-[5px] text-[12px] font-medium text-[#FFFFFF]  rounded-md leading-none tracking-tight mt-2 ">

@@ -11,6 +11,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{asset('nepali_date/nepali.date.css')}}">
     <script src="{{asset('assets/js/jquery.js')}}"></script>
+    <script src="{{ asset('js/script.js') }}"></script>
 
 
 </head>

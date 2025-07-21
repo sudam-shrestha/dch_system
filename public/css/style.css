@@ -90,8 +90,10 @@ input[type=number] {
 
 @media (max-width:1450px){
     .container {
-        width: 90%;
+        width: 95%;
+        max-width: 1106px;
         margin: auto;
+
     }
 
 }
@@ -161,3 +163,5 @@ input[type=number] {
 .navigation-menu a.active::after {
     transform: scaleX(1);
 }
+
+

@@ -7,10 +7,10 @@ use Illuminate\Database\Eloquent\Model;
 class Vehicle extends Model
 {
     //
-protected $casts = [
+     protected $casts = [
     'pictures' => 'array',
     'location_range'=>'array'
-];
+    ];
             protected $fillable = [
                 'car_owner_id',
                 'vehicle_type_id',

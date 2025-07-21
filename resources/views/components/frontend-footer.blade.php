@@ -1,5 +1,12 @@
-<section class="bg-primary-footer text-white">
-    <div class="container mx-auto px-6 py-16">
+<section class="bg-primary-footer text-white relative overflow-hidden "
+ 
+>
+
+ <img src="{{ asset('images/front-car1.png') }}"
+         alt="Car"
+        
+         class="absolute  bottom-[-90px] right-[0px] w-auto max-w-none opacity-20 pointer-events-none select-none pt-3" />
+    <div class="container mx-auto px-6 py-16 ">
         <div class="grid grid-cols-1 gap-y-12 md:grid-cols-5 md:gap-x-8">
             
             <div class="text-center md:col-span-2 md:text-left">
@@ -55,7 +62,7 @@
     </div>
     
     <div class="container mx-auto px-6">
-        <hr class="border-t border-gray-600">
+        <hr class="border-t border-gray-100">
     </div>
 
     <div class="container mx-auto px-6 py-6 text-sm text-gray-200">
@@ -68,4 +75,7 @@
             </div>
         </div>
     </div>
+  <div class="absolute w-64 h-64 rounded-full border-[20px] border-white -bottom-40 -left-40"></div>
+
+
 </section>

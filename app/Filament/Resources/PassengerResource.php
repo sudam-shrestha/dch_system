@@ -11,6 +11,7 @@ use App\Models\Passenger;
 use Filament\Forms;
 use Filament\Forms\Components\Section;
 use Filament\Forms\Form;
+use Filament\Notifications\Notification;
 use Filament\Resources\Resource;
 use Filament\Support\Enums\MaxWidth;
 use Filament\Tables;
@@ -112,11 +113,11 @@ class PassengerResource extends Resource
             ->searchable()
             ->sortable()
             ->badge()
-            // ->icon(fn(string $state): string => match ($state) {
-            //     'car' => 'heroicon-o-car',
-            //     'driver' => 'heroicon-o-user',
-            //     default => 'heroicon-o-question-mark-circle',
-            // })
+            ->icon(fn(string $state): string => match ($state) {
+                'car' => 'heroicon-o-truck',
+                'driver' => 'heroicon-o-user',
+                default => 'heroicon-o-question-mark-circle',
+            })
             ->color(fn(string $state): string => match ($state) {
                 'car' => 'success',
                 'driver' => 'warning',
@@ -151,6 +152,12 @@ class PassengerResource extends Resource
         Tables\Columns\TextColumn::make('email')
             ->searchable()
             ->icon('heroicon-o-envelope'),
+        Tables\Columns\SelectColumn::make('status')
+            ->searchable()
+            ->options([
+                'request' => 'Request',
+                'rejected' => 'Rejected',
+            ]),
         Tables\Columns\TextColumn::make('created_at')
             ->dateTime()
             ->sortable()
@@ -214,6 +221,12 @@ class PassengerResource extends Resource
             ->actions([
                 Tables\Actions\ViewAction::make(),
                 Tables\Actions\EditAction::make(),
+                Tables\Actions\DeleteAction::make()
+                    ->successNotification(
+                        Notification::make()
+                            ->success()
+                            ->title('Passenger deleted successfully'),
+                    ),
             ])
             ->bulkActions([
                 Tables\Actions\BulkActionGroup::make([
