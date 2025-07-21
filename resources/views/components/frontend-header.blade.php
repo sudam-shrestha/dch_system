@@ -17,7 +17,7 @@
             <a href="{{ route('reservation') }}" class="{{ Route::is('reservation') ? 'text-primary' : '' }}">Reservation</a>
             <a href="{{ route('about-us') }}" class="{{ Route::is('about-us') ? 'text-primary' : '' }}">How it works</a>
             <a href="{{ route('terms') }}" class="{{ Route::is('terms') ? 'text-primary' : '' }}">Terms and Conditions</a>
-            <a href="{{ route('privacy-policy') }}" class="{{ Route::is('privacy-policy') ? 'text-primary' : '' }}" >Privacy Policy</a>
+            <a href="{{ route('privacy-policy') }}" class="{{ Route::is('privacy-policy') ? 'text-primary' : '' }}" >Privacy Policy Here</a>
 
         </div>
         <div class="col-span-1 relative hidden  md:flex justify-end items-center md:pl-14 gap-1 md:gap-4">
