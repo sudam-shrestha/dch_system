@@ -6,9 +6,9 @@
 >
     <nav>
     <div class="container w-full flex justify-between md:grid grid-cols-4 h-[81px] py-5 gap-2 items-center">
-        <div class="col-span-1 text-[1.3rem] font-bold  md:text-2xl text-primary whitespace-nowrap">
+        <a href="{{ route('home') }}" class="col-span-1 text-[1.3rem] font-bold  md:text-2xl text-primary whitespace-nowrap">
             Cab Hiring System
-        </div>
+        </a>
         <div
             class="hidden navigation-menu md:flex overflow-x-auto scrollbar-hide md:items-center  whitespace-nowrap gap-[29px] col-span-2 ">
             <a href="{{ route('home') }}" class="{{ Route::is('home') ? 'text-primary' : '' }}">Home</a>
@@ -17,7 +17,7 @@
             <a href="{{ route('reservation') }}" class="{{ Route::is('reservation') ? 'text-primary' : '' }}">Reservation</a>
             <a href="{{ route('about-us') }}" class="{{ Route::is('about-us') ? 'text-primary' : '' }}">How it works</a>
             <a href="{{ route('terms') }}" class="{{ Route::is('terms') ? 'text-primary' : '' }}">Terms and Conditions</a>
-            <a href="{{ route('privacy-policy') }}" class="{{ Route::is('privacy-policy') ? 'text-primary' : '' }}" >Privacy Policy Here</a>
+            <a href="{{ route('privacy-policy') }}" class="{{ Route::is('privacy-policy') ? 'text-primary' : '' }}" >Privacy Policy</a>
 
         </div>
         <div class="col-span-1 relative hidden  md:flex justify-end items-center md:pl-14 gap-1 md:gap-4">

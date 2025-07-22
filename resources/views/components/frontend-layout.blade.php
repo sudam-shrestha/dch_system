@@ -19,5 +19,6 @@
     <x-frontend-header> </x-frontend-header>
     <main>{{ $slot }}</main>
     <x-frontend-footer> </x-frontend-footer>
+    <x-flash-message postion="top-right" />
 </body>
 </html>

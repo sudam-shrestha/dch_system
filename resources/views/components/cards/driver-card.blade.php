@@ -1,8 +1,10 @@
 @props(['driver'])
 <div class="flex flex-col items-center">
-    <div class=" bg-gray-600 aspect-[5/3] rounded-t-3xl">
-        <img class="w-full  h-full object-cover rounded-t-3xl" src="{{ asset(Storage::url($driver->profile_picture)) }}"
-            alt="driver-image">
+       <div class="relative overflow-hidden bg-gray-600 aspect-[5/3] rounded-t-3xl w-full">
+        <!-- Changes: Added `absolute inset-0` and removed `rounded-t-3xl` -->
+        <img class="absolute inset-0 w-full h-full object-cover"
+             src="{{ asset(Storage::url($driver->profile_picture)) }}"
+             alt="driver-image">
     </div>
 
     <div class="flex flex-col justify-between w-full p-[10px] gap-[20px] bg-[#FFFFFF] rounded-b-xl">

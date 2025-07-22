@@ -26,7 +26,7 @@
                         <a href="#" class="hover:text-white">Find Cars</a>
                         <a href="#" class="hover:text-white">Find Drivers</a>
                         <a href="#" class="hover:text-white">Book a Ride</a>
-                        <a href="#" class="hover:text-white">How It Works</a>
+                        <a href="{{ route('about-us') }}" class="hover:text-white">How It Works</a>
                     </div>
                 </div>
 
@@ -34,7 +34,7 @@
                     <h3 class="font-bold text-lg tracking-wider uppercase">Company</h3>
                     <div class="flex flex-col gap-3 mt-4 text-gray-200">
                         <a href="#" class="hover:text-white">FAQ's</a>
-                        <a href="#" class="hover:text-white">About Us</a>
+                        <a href="{{ route('about-us') }}" class="hover:text-white">About Us</a>
                         <a href="#" class="hover:text-white">Careers</a>
                         <a href="#" class="hover:text-white">Contact Us</a>
                     </div>
