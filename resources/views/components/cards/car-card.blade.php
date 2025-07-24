@@ -107,7 +107,7 @@
         {{-- Button  Part --}}
         <div class="flex justify-between items-center w-full">
             <div class="flex gap-4 w-[281px] h-[40px]">
-                 <x-main-button >Reserve Now</x-main-button>
+                 <x-main-button href="{{route('reservation', $vehicle->id)}}">Reserve Now</x-main-button>
                 </a>
                 <a class="flex items-center self-start mt-1 bg-[#EBEBEB] rounded-[5px] px-[12px] py-[8px] w-[40px] h-[33px]"
                     href="#">

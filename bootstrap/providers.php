@@ -6,4 +6,5 @@ return [
     App\Providers\GithubServiceProvider::class,
     App\Providers\GoogleServiceProvider::class,
     App\Providers\MailServiceProvider::class,
+    RealRashid\SweetAlert\SweetAlertServiceProvider::class,
 ];

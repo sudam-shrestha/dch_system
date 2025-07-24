@@ -25,8 +25,6 @@ Route::middleware('auth')->group(function () {
 
 require __DIR__.'/auth.php';
 
-Route::get('/reservation', [ReserveController::class, 'book'])->name('reservation');
-Route::post('/reservation/reserve', [ReserveController::class, 'reserve'])->name('reserve');
 Route::get('/terms-conditions', [PageController::class, 'terms_conditions'])->name('terms');
 Route::get('/privacy-policy', [PageController::class, 'privacy_policy'])->name('privacy-policy');
 Route::get('/about-us',[PageController::class,'about_us'])->name('about-us');
@@ -38,3 +36,5 @@ Route::get('/auth/google/redirect',[SocialController::class,'googleRedirect'])->
 Route::get('/auth/google/callback',[SocialController::class,'googleCallback'])->name('google.callback');
 Route::get('/auth/github/redirect',[SocialController::class,'githubRedirect'])->name('github.login');
 Route::get('/auth/github/callback',[SocialController::class,'githubCallback'])->name('github.callback');
+Route::get('/reservation/{id?}', [ReserveController::class, 'book'])->name('reservation');
+Route::post('/reservation/reserve', [ReserveController::class, 'reserve'])->name('reserve');
