@@ -27,6 +27,10 @@ class TermPolicyResource extends Resource
     {
         return 'primary';
     }
+      public static function canCreate(): bool
+    {
+        return static::getModel()::count() < 1;
+    }
     public static function form(Form $form): Form
     {
         return $form
@@ -44,6 +48,21 @@ class TermPolicyResource extends Resource
     {
         return $table
             ->columns([
+                Tables\Columns\TextColumn::make('privacy_policy')
+                    ->label('Privacy Policy')
+                    ->limit(50)
+                    ->wrap()
+                    ->html(),
+                Tables\Columns\TextColumn::make('cookies_policy')
+                    ->label('Cookies Policy')
+                    ->limit(50)
+                    ->wrap()
+                    ->html(),
+                Tables\Columns\TextColumn::make('terms_and_conditions')
+                    ->label('terms and conditions')
+                    ->limit(50)
+                    ->wrap()
+                    ->html(),
                 Tables\Columns\TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()
