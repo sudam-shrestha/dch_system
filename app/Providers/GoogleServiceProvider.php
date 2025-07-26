@@ -1,0 +1,33 @@
+<?php
+
+namespace App\Providers;
+
+use App\Models\GoogleSetting;
+use Illuminate\Support\Facades\Config;
+use Illuminate\Support\ServiceProvider;
+
+class GoogleServiceProvider extends ServiceProvider
+{
+    /**
+     * Register services.
+     */
+    public function register(): void
+    {
+        //
+    }
+
+    /**
+     * Bootstrap services.
+     */
+    public function boot(): void
+    {
+        //
+        $googleConfig = GoogleSetting::first();
+
+        if($googleConfig) {
+            Config::set('services.google.client_id', $googleConfig->google_client_id);
+            Config::set('services.google.client_secret', $googleConfig->google_client_secret);
+            Config::set('services.google.redirect', $googleConfig->google_redirect_url);
+        }
+    }
+}

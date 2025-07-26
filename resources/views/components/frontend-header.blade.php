@@ -6,9 +6,9 @@
 >
     <nav>
     <div class="container w-full flex justify-between md:grid grid-cols-4 h-[81px] py-5 gap-2 items-center">
-        <div class="col-span-1 text-[1.3rem] font-bold  md:text-2xl text-primary whitespace-nowrap">
+        <a href="{{ route('home') }}" class="col-span-1 text-[1.3rem] font-bold  md:text-2xl text-primary whitespace-nowrap">
             Cab Hiring System
-        </div>
+        </a>
         <div
             class="hidden navigation-menu md:flex overflow-x-auto scrollbar-hide md:items-center  whitespace-nowrap gap-[29px] col-span-2 ">
             <a href="{{ route('home') }}" class="{{ Route::is('home') ? 'text-primary' : '' }}">Home</a>

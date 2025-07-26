@@ -10,7 +10,9 @@ class Driver extends Model
     use HasFactory;
     protected $casts = [
     'language' => 'array',
+    'driving_licences' => 'array',
 ];
+
 
    
     protected $fillable=[
@@ -19,12 +21,13 @@ class Driver extends Model
        'email',
        'phone',
        'address',
-       'driving_licence',
+       'driving_licences',
        'profile_picture',
        'experience',
        'age',
        'status',
-       'due'
+       'due',
+       'language'
     ];
     public function user()
     {

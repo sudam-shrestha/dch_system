@@ -19,6 +19,8 @@ return new class extends Migration
             $table->string('role')->default('passenger');
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
+            $table->string('two_factor_code')->nullable();
+            $table->dateTime('two_factor_expires_at')->nullable();
             $table->rememberToken();
             $table->timestamps();
         });

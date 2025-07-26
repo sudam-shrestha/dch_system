@@ -21,7 +21,7 @@ export default {
     plugins: [
         forms,
         require('tailwind-scrollbar-hide'),
-        // require('@tailwindcss/aspect-ratio'),
+        require('@tailwindcss/aspect-ratio'),
     ]
     ,
 };

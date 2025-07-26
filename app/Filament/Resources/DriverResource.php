@@ -71,9 +71,10 @@ class DriverResource extends Resource
             Forms\Components\TextInput::make('address')
                 ->required()
                 ->maxLength(255),
-            Forms\Components\FileUpload::make('driving_licence')
+            Forms\Components\FileUpload::make('driving_licences')
                 ->required()
                 ->image()
+                ->multiple()
                 ->maxSize(1024)
                 ->directory('drivers-licences'),
             Forms\Components\FileUpload::make('profile_picture')
@@ -120,10 +121,11 @@ class DriverResource extends Resource
     {
         return $table
            ->columns([
-        Tables\Columns\ImageColumn::make('driving_licence')
+        Tables\Columns\ImageColumn::make('driving_licences.0')
             ->width(100)
             ->height(100)
-            ->extraAttributes(['class' => 'rounded-lg']),
+            ->extraAttributes(['class' => 'rounded-lg'])
+            ,
         Tables\Columns\ImageColumn::make('profile_picture')
             ->circular(),
         Tables\Columns\TextColumn::make('name')
@@ -148,27 +150,32 @@ class DriverResource extends Resource
             ->searchable()
             ->sortable()
             ->icon('heroicon-o-calendar'),
-        Tables\Columns\TextColumn::make('status')
-            ->badge()
-            ->icon(fn(string $state): string => match ($state) {
-                'active' => 'heroicon-o-check-circle',
-                'inactive' => 'heroicon-o-x-circle',
-                'on_leave' => 'heroicon-o-clock',
-                default => 'heroicon-o-question-mark-circle',
-            })
-            ->color(fn(string $state): string => match ($state) {
-                'active' => 'success',
-                'inactive' => 'danger',
-                'on_leave' => 'warning',
-                default => 'gray',
-            })
-            ->formatStateUsing(fn(string $state): string => match ($state) {
-                'active' => 'Active',
-                'inactive' => 'Inactive',
-                'on_leave' => 'On Leave',
-                default => ucfirst(str_replace('_', ' ', $state)),
-            })
-            ->searchable(),
+        Tables\Columns\SelectColumn::make('status')->options([
+            'active' => 'Active',
+            'inactive' => 'Inactive',
+            'on_leave' => 'On Leave',
+        ])->searchable()->sortable(),
+        // Tables\Columns\TextColumn::make('status')
+        //     ->badge()
+        //     ->icon(fn(string $state): string => match ($state) {
+        //         'active' => 'heroicon-o-check-circle',
+        //         'inactive' => 'heroicon-o-x-circle',
+        //         'on_leave' => 'heroicon-o-clock',
+        //         default => 'heroicon-o-question-mark-circle',
+        //     })
+        //     ->color(fn(string $state): string => match ($state) {
+        //         'active' => 'success',
+        //         'inactive' => 'danger',
+        //         'on_leave' => 'warning',
+        //         default => 'gray',
+        //     })
+        //     ->formatStateUsing(fn(string $state): string => match ($state) {
+        //         'active' => 'Active',
+        //         'inactive' => 'Inactive',
+        //         'on_leave' => 'On Leave',
+        //         default => ucfirst(str_replace('_', ' ', $state)),
+        //     })
+        //     ->searchable(),
         Tables\Columns\ToggleColumn::make('due')
             ->onIcon('heroicon-o-check-circle') 
             ->offIcon('heroicon-o-x-circle')

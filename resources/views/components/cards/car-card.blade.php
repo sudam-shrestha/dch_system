@@ -1,9 +1,10 @@
 @props(['vehicle'])
 <div class="flex flex-col items-center ">
-    <div class=" bg-gray-600 aspect-[5/3] rounded-t-3xl">
-        <img class="w-full  h-full object-cover rounded-t-3xl"
+    <div class="relative overflow-hidden bg-gray-600 aspect-[5/3] rounded-t-3xl w-full">
+        <img class="absolute inset-0 w-full h-full object-cover"
             src="{{ asset(Storage::url($vehicle->pictures[0])) }}" alt="car-image">
     </div>
+  
 
     <div class="flex flex-col justify-between w-full p-[10px] gap-[20px] bg-[#FFFFFF] rounded-b-xl">
         <div class="flex justify-between w-full">
