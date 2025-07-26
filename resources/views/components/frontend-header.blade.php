@@ -13,7 +13,7 @@
             class="hidden navigation-menu md:flex overflow-x-auto scrollbar-hide md:items-center  whitespace-nowrap gap-[29px] col-span-2 ">
             <a href="{{ route('home') }}" class="{{ Route::is('home') ? 'text-primary' : '' }}">Home</a>
             <a href="#">List of vehicles</a>
-            <a href="#" >List of Drivers</a>
+            <a href="{{route('drivers.index')}}" >List of Drivers</a>
             <a href="{{ route('reservation') }}" class="{{ Route::is('reservation') ? 'text-primary' : '' }}">Reservation</a>
             <a href="{{ route('about-us') }}" class="{{ Route::is('about-us') ? 'text-primary' : '' }}">How it works</a>
             <a href="{{ route('terms') }}" class="{{ Route::is('terms') ? 'text-primary' : '' }}">Terms and Conditions</a>

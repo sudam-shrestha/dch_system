@@ -1,6 +1,6 @@
 @props(['driver'])
 <div class="flex flex-col items-center">
-    <div class=" bg-gray-600 aspect-[5/3] rounded-t-3xl">
+    <div class=" bg-gray-600 aspect-[5/3] rounded-t-3xl w-full">
         <img class="w-full  h-full object-cover rounded-t-3xl" src="{{ asset(Storage::url($driver->profile_picture)) }}"
             alt="driver-image">
     </div>

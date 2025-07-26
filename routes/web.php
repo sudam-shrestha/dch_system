@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\frontend\DriverListController;
 use App\Http\Controllers\frontend\PageController;
 use App\Http\Controllers\frontend\ReserveController;
 use App\Http\Controllers\ProfileController;
@@ -26,3 +27,5 @@ Route::get('/privacy-policy', [PageController::class, 'privacy_policy'])->name('
 Route::get('/about-us',[PageController::class,'about_us'])->name('about-us');
 Route::get('/reservation/{id?}', [ReserveController::class, 'book'])->name('reservation');
 Route::post('/reservation/reserve', [ReserveController::class, 'reserve'])->name('reserve');
+Route::get('/drivers', [DriverListController::class, 'index'])->name('drivers.index');
+Route::get('/drivers/filter', [DriverListController::class, 'filter'])->name('drivers.filter');

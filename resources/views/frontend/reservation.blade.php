@@ -6,7 +6,7 @@
                 <h1 class="text-[32px] font-bold">Reserve a Ride</h1>
                 <p class="py-4">Fill in your ride detail and we’ll connect you with the perfect owner.</p>
             </div>
-            <div class="grid grid-cols-12">
+            <div class="md:grid grid-cols-12">
 
                 <div class="col-span-8">
 
@@ -105,7 +105,7 @@
                                             </g>
                                         </svg>
                                         <input type="text" name="destination" id="destination"
-                                            class="border-0 focus:outline-none focus:ring-0 bg-ambe-100 w-full pl-3"
+                                            class="border-0 focus:outline-none focus:ring-0 w-full pl-3"
                                             placeholder="Itahari" />
                                     </div>
                                     @error('destination')
