@@ -141,6 +141,13 @@ class CarBookingResource extends Resource
         Tables\Columns\TextColumn::make('to')
             ->searchable()
             ->icon('heroicon-o-flag'),
+        Tables\Columns\SelectColumn::make('status')
+            ->options([
+                
+                'pending' => 'Pending',
+                'booked' => 'Booked',
+                'rejected' => 'Rejected'
+            ]),
         Tables\Columns\TextColumn::make('estimated_amount')
             ->numeric()
             ->sortable()
@@ -178,28 +185,28 @@ class CarBookingResource extends Resource
                 'cash' => 'Cash',
                 default => ucfirst(str_replace('_', ' ', $state)),
             }),
-        Tables\Columns\TextColumn::make('status')
-            ->sortable()
-            ->searchable()
-            ->badge()
-            ->icon(fn (string $state): string => match ($state) {
-                'pending' => 'heroicon-o-clock',
-                'booked' => 'heroicon-o-check-circle',
-                'rejected' => 'heroicon-o-x-circle',
-                default => 'heroicon-o-question-mark-circle',
-            })
-            ->color(fn (string $state): string => match ($state) {
-                'pending' => 'warning',
-                'booked' => 'success',
-                'rejected' => 'danger',
-                default => 'gray',
-            })
-            ->formatStateUsing(fn (string $state): string => match ($state) {
-                'pending' => 'Pending',
-                'booked' => 'Booked',
-                'rejected' => 'Rejected',
-                default => ucfirst(str_replace('_', ' ', $state)),
-            }),
+        // Tables\Columns\TextColumn::make('status')
+        //     ->sortable()
+        //     ->searchable()
+        //     ->badge()
+        //     ->icon(fn (string $state): string => match ($state) {
+        //         'pending' => 'heroicon-o-clock',
+        //         'booked' => 'heroicon-o-check-circle',
+        //         'rejected' => 'heroicon-o-x-circle',
+        //         default => 'heroicon-o-question-mark-circle',
+        //     })
+        //     ->color(fn (string $state): string => match ($state) {
+        //         'pending' => 'warning',
+        //         'booked' => 'success',
+        //         'rejected' => 'danger',
+        //         default => 'gray',
+        //     })
+        //     ->formatStateUsing(fn (string $state): string => match ($state) {
+        //         'pending' => 'Pending',
+        //         'booked' => 'Booked',
+        //         'rejected' => 'Rejected',
+        //         default => ucfirst(str_replace('_', ' ', $state)),
+        //     }),
         Tables\Columns\TextColumn::make('created_at')
             ->dateTime()
             ->sortable()

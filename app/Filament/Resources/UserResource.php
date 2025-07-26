@@ -55,6 +55,10 @@ class UserResource extends Resource
                     ->tel()
                     ->maxLength(255)
                     ->default(null),
+                Forms\Components\FileUpload::make('profile_picture')
+                    ->required()
+                    ->directory('profile-pictures'),
+
                 Forms\Components\DateTimePicker::make('email_verified_at'),
                 Forms\Components\TextInput::make('password')
                     ->password()

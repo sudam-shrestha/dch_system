@@ -58,7 +58,8 @@ class MailSettingResource extends Resource
                 ->required(),
             Forms\Components\TextInput::make('mail_password')
                 ->required()
-                ->password(),
+                ->password()
+                 ->revealable(),
             
             Forms\Components\TextInput::make('mail_from_address')
                 ->required(),

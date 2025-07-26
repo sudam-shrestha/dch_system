@@ -7,6 +7,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class CarBooking extends Model
 {
+       protected $casts = [
+        'date' => 'date', // Or 'datetime' if it includes time
+    ];
     public function passenger(): BelongsTo
     {   
         return $this->belongsTo(Passenger::class);

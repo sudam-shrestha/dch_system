@@ -238,6 +238,17 @@ input[type=number] {
     border-left-color: #6b7280 !important;
     color: #374151 !important;
 }
+.error{
+    color: red;
+}
+
+.thumbnail-image.active-thumbnail {
+    border: 1px solid var(--primary);
+    box-shadow: 0 0 5px rgba(59, 130, 246, 0.5);
+    padding: 1px;
+}
+
+
 
 
 

@@ -16,17 +16,17 @@ return new class extends Migration
             $table->foreignId('passenger_id')->constrained('passengers');
             $table->foreignId('car_owner_id')->constrained('car_owners');
             $table->foreignId('vehicle_id')->constrained('vehicles');
-            $table->date('date');
+            $table->date('date')->nullable();
             $table->time('departure_time');
             $table->string('from');
             $table->string('to');
             $table->foreignId('vehicle_type_id')->constrained('vehicle_types');
             $table->integer('passenger_count');
-            $table->integer('bag_luggage_count');
+            $table->integer('bag_luggage_count')->nullable();
             $table->integer('estimated_amount')->nullable();
             $table->integer('final_amount')->nullable();
-            $table->string('payment_type');
-            $table->string('status');
+            $table->string('payment_type')->nullable();
+            $table->string('status')->default('pending');
             $table->timestamps();
         });
     }

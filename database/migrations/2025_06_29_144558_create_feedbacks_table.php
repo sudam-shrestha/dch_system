@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('feedbacks', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->nullable()->constrained('users')->cascadeOnDelete();
+            $table->foreignId('driver_or_car_owner_id')->nullable()->constrained('users')->cascadeOnDelete();
             $table->string('feedback_from');
             $table->text('message');
             $table->float('rating');

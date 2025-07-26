@@ -6,10 +6,12 @@ use App\Http\Controllers\frontend\ReserveController;
 use App\Http\Controllers\frontend\SocialController;
 use App\Http\Controllers\frontend\TwoFactorCodeController;
 use App\Http\Controllers\ProfileController;
+use Filament\Pages\Page;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/',[PageController::class,'home'])
 ->name('home');
+Route::fallback([PageController::class,'notFound'])->name('not.found');
 
 
 Route::get('/dashboard', function () {
@@ -38,3 +40,6 @@ Route::get('/auth/google/redirect',[SocialController::class,'googleRedirect'])->
 Route::get('/auth/google/callback',[SocialController::class,'googleCallback'])->name('google.callback');
 Route::get('/auth/github/redirect',[SocialController::class,'githubRedirect'])->name('github.login');
 Route::get('/auth/github/callback',[SocialController::class,'githubCallback'])->name('github.callback');
+Route::get('/vehicle-details/{vehicle:slug}',[PageController::class,'vehicle_details'])->name('vehicle.details');
+Route::post('/inquiry/store',[ReserveController::class,'inquiry_store'])->name('inquiry.store');
+Route::post('/check-date-availability', [ReserveController::class, 'checkDateAvailability'])->name('check.date.availability');

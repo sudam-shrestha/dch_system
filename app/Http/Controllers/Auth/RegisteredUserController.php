@@ -167,7 +167,7 @@ public function processStep1(Request $request): JsonResponse
         // Generate 2FA code only during registration
         $user->timestamps = false;
         do {
-            $twoFactorCode =rand(100000,999999);
+            $twoFactorCode = rand(100000,999999);
         } while (User::where('two_factor_code', $twoFactorCode)->where('id', '!=', $user->id)->exists());
 
         $user->two_factor_code = $twoFactorCode;

@@ -11,15 +11,20 @@ class CreateVehicle extends CreateRecord
 {
     protected static string $resource = VehicleResource::class;
     protected function getRedirectUrl(): string
-{
-    return $this->getResource()::getUrl('index');
-}
+    {
+        return $this->getResource()::getUrl('index');
+    }
 
-   protected function getCreatedNotification(): ?Notification
-{
-    return Notification::make()
-        ->success()
-        ->title('Vehicle created successfully');
-       
-}
+    protected function getCreatedNotification(): ?Notification
+    {
+        return Notification::make()
+            ->success()
+            ->title('Vehicle created successfully');
+    }
+    protected function getSavedNotification(): ?Notification
+    {
+        return Notification::make()
+            ->success()
+            ->title('Vehicle updated successfully');
+    }
 }

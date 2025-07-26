@@ -42,6 +42,8 @@
         <!-- Client-side toasts will be dynamically added here -->
     </div>
 
+     <x-flash-message postion="top-right" />
+
 
 
 
