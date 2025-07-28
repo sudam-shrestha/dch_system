@@ -20,9 +20,12 @@
     <script src="{{asset('assets/js/jquery.js')}}"></script>
     <link rel="stylesheet" href="{{ asset('assets/css/flatpicker.css') }}" />
     <script src="{{ asset('assets/js/scroll-page.js') }}"></script>
+    
      <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
     
     <script src="{{ asset('js/script.js') }}"></script>
+
+    @stack('styles')
 
   {{-- <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script> --}}
 

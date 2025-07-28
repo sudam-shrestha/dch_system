@@ -13,9 +13,10 @@ return new class extends Migration
     {
         Schema::create('car_bookings', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('passenger_id')->constrained('passengers');
-            $table->foreignId('car_owner_id')->constrained('car_owners');
-            $table->foreignId('vehicle_id')->constrained('vehicles');
+            $table->string('booking_full_name')->nullable();
+            $table->foreignId('passenger_id')->nullable()->constrained('passengers');
+            $table->foreignId('car_owner_id')->nullable()->constrained('car_owners');
+            $table->foreignId('vehicle_id')->nullable()->constrained('vehicles');
             $table->date('date')->nullable();
             $table->time('departure_time');
             $table->string('from');
@@ -27,6 +28,7 @@ return new class extends Migration
             $table->integer('final_amount')->nullable();
             $table->string('payment_type')->nullable();
             $table->string('status')->default('pending');
+            $table->text('message')->nullable();
             $table->timestamps();
         });
     }

@@ -248,6 +248,80 @@ input[type=number] {
     padding: 1px;
 }
 
+ .slick-arrow.custom-slick-arrow {
+                position: absolute;
+                top: 50%;
+                transform: translateY(-50%);
+                z-index: 10;
+                background-color: white;
+                border-radius: 9999px;
+                padding: 0.5rem;
+                box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+                border: 1px solid #e5e7eb;
+            }
+            .slick-arrow.custom-slick-arrow:hover {
+                background-color: #f3f4f6;
+            }
+            .slick-prev.custom-slick-arrow { left: -25px; }
+            .slick-next.custom-slick-arrow { right: -25px; }
+
+
+.vehicle-description {
+   & h2{
+
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+    }
+    & p{
+        font-size: 1rem;
+        font-weight: 400;
+        margin-bottom: 0.5rem;
+    }
+    & h3{
+        font-size: 1.3rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+    }
+}
+
+.privacy-policy {
+   & h2{
+
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+    }
+    & p{
+        font-size: 1rem;
+        font-weight: 400;
+        margin-bottom: 0.5rem;
+    }
+    & h3{
+        font-size: 1.3rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+    }
+}
+.my-term-policy{
+    & h2{
+
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+    }
+    & p{
+        font-size: 1rem;
+        font-weight: 400;
+        margin-bottom: 0.5rem;
+    }
+    & h3{
+        font-size: 1.3rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+    }
+}
+
 
 
 

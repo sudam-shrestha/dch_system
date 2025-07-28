@@ -170,27 +170,7 @@ class DriverResource extends Resource
             'inactive' => 'Inactive',
             'on_leave' => 'On Leave',
         ])->searchable()->sortable(),
-        // Tables\Columns\TextColumn::make('status')
-        //     ->badge()
-        //     ->icon(fn(string $state): string => match ($state) {
-        //         'active' => 'heroicon-o-check-circle',
-        //         'inactive' => 'heroicon-o-x-circle',
-        //         'on_leave' => 'heroicon-o-clock',
-        //         default => 'heroicon-o-question-mark-circle',
-        //     })
-        //     ->color(fn(string $state): string => match ($state) {
-        //         'active' => 'success',
-        //         'inactive' => 'danger',
-        //         'on_leave' => 'warning',
-        //         default => 'gray',
-        //     })
-        //     ->formatStateUsing(fn(string $state): string => match ($state) {
-        //         'active' => 'Active',
-        //         'inactive' => 'Inactive',
-        //         'on_leave' => 'On Leave',
-        //         default => ucfirst(str_replace('_', ' ', $state)),
-        //     })
-        //     ->searchable(),
+       
         Tables\Columns\ToggleColumn::make('due')
             ->onIcon('heroicon-o-check-circle') 
             ->offIcon('heroicon-o-x-circle')

@@ -5,17 +5,20 @@ namespace App\Http\Controllers\frontend;
 use App\Http\Controllers\Controller;
 use App\Models\CarBooking;
 use App\Models\Driver;
+use App\Models\DriverBooking;
 use App\Models\Faq;
+use App\Models\Passenger;
 use App\Models\TermPolicy;
 use App\Models\Vehicle;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class PageController extends Controller
 {
     public function home()
     {
-        $featured_rides = Vehicle::orderBy('created_at', 'desc')->with('car_bookings')->limit(6)->get();
-        $featured_drivers = Driver::orderBy('created_at', 'desc')->where('status', '!=', 'inactive')->with('driver_bookings')->limit(6)->get();
+        $featured_rides = Vehicle::orderBy('created_at', 'desc')->with(['car_bookings'=>function($query){$query->where('status','completed');}])->limit(6)->get();
+        $featured_drivers = Driver::orderBy('created_at', 'desc')->where('status', '!=', 'inactive')->with(['driver_bookings'=>function($query){$query->where('status','completed');}])->limit(6)->get();
         $faqs = Faq::where('is_active', 1)->get();
         return view('welcome', compact('featured_rides', 'featured_drivers', 'faqs'));
     }
@@ -55,20 +58,47 @@ class PageController extends Controller
                 return $date->format('Y-m-d');
             })
             ->all();
+        
+   $passenger=Passenger::where('user_id', Auth::user()->id)->first();
 
 
         return view('frontend.vehicle-details', [
             'vehicle' => $vehicle,
             'bookedDates' => $bookedDates,
             'meta_keywords' => $meta_keywords,
-            'meta_description' => $meta_description
+            'meta_description' => $meta_description,
+            'passenger'=>$passenger
+           
+        ]);
+    }
+    public function driver_details(Driver $driver)
+    {
+
+        if(!$driver){
+            return redirect()->route('home')->with('error', 'Driver not found!');
+        }
+        $passenger = Passenger::where('user_id', Auth::user()->id)->first();
+        
+         // Fetch all dates for this driver that are already booked
+        $bookedDates = DriverBooking::where('driver_id', $driver->id)
+            ->where('status', 'booked')
+            ->pluck('date')
+            ->map(function ($date) {
+                return $date->format('Y-m-d');
+            })
+            ->all();
+
+        $meta_keywords = implode(', ', json_decode($driver->meta_keywords) ?? []);
+        $meta_description = $driver->meta_description;
+        return view('frontend.driver-details', [
+            'driver' => $driver,
+            'bookedDates' => $bookedDates,
+            'meta_keywords' => $meta_keywords,
+            'meta_description' => $meta_description,
+            'passenger'=>$passenger
         ]);
     }
 
-     public function notFound()
-    {
-        // Return the 404 error view and set the correct HTTP status code.
-        return view('frontend.errors.404');
-    }
+ 
 
 }

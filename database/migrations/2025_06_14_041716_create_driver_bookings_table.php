@@ -22,7 +22,8 @@ return new class extends Migration
             $table->string('to');
             $table->string('payment_type');
             $table->string('booking_type');
-            $table->integer('amount');
+             $table->integer('estimated_amount')->nullable();
+            $table->integer('amount')->nullable();
             $table->string('status');
             $table->timestamps();
         });

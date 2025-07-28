@@ -27,8 +27,9 @@
                 @auth
                 <i class="fa-regular fa-bell text-md md:text-xl"></i>
                 <div class="w-[2px] h-9 bg-primary  "></div>
-                <button class="flex items-center gap-2 w-full whitespace-nowrap" @click="showProfileMenu = !showProfileMenu">
-                    <img width="40px" class="rounded-full"
+                <button class="flex items-center gap-2 w-full whitespace-nowrap"
+                    @click="showProfileMenu = !showProfileMenu">
+                    <img class="w-[40px] h-[40px] rounded-full" 
                         src="{{ auth()->user()->profile_picture ? asset(Storage::url(auth()->user()->profile_picture)) : asset('images/user2.jpg') }}"
                         alt="user-image">
 
@@ -71,11 +72,28 @@
                         class="absolute -right-16 top-3 mt-2 w-40 rounded-md shadow-lg py-1 bg-white"
                         style="display: none;">
                         @auth
-                        <a href="{{ route('dashboard') }}"
+                        <a href="{{ route('my-dashboard.main') }}"
                             class="flex gap-3 px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" role="menuitem">
                             <div class="flex gap-2 justify-center items-center">
-                                <i class="fa-solid fa-house block text-center text-primary"></i>
+                                <!-- Dashboard Icon -->
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor" stroke-width="1.5">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+                                </svg>
                                 <h4 class="font-semibold"> Dashboard</h4>
+                            </div>
+                        </a>
+                        <a href="{{ route('profile.edit') }}"
+                            class="flex gap-3 px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" role="menuitem">
+                            <div class="flex gap-2 justify-center items-center">
+                                <!-- Profile Icon -->
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor" stroke-width="1.5">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+                                </svg>
+                                <h4 class="font-semibold"> My Profile</h4>
                             </div>
                         </a>
 
@@ -86,7 +104,12 @@
                             onclick="event.preventDefault(); document.querySelector('#user-logout-form').submit();"
                             class="flex px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" role="menuitem">
                             <div class="flex gap-2 justify-center items-center">
-                                <i class="fa-solid fa-right-from-bracket  text-center block text-primary"></i>
+                                <!-- Logout Icon -->
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor" stroke-width="1.5">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9" />
+                                </svg>
                                 <h3 class="font-semibold">Logout</h3>
                             </div>
                         </a>
@@ -132,7 +155,7 @@
 
                     <nav class="p-4 space-y-2">
                         <!-- Dashboard -->
-                        <a href="#"
+                        <a href="{{ route('my-dashboard.main') }}"
                             class="block px-2 py-3 text-base hover:bg-blue-50 rounded font-semibold">Dashboard</a>
 
                         <!-- Book a Ride with Submenu -->
@@ -213,10 +236,6 @@
 
         </div>
     </nav>
-    <div
-    x-cloak
-    x-show="scrollPos.scrollPercent > 0"
-    :style="{ width: `${scrollPos.scrollPercent}%` }"
-    class="fixed inset-x-0 top-0 h-[1.5px] bg-primary transition-all"
-  ></div>
+    <div x-cloak x-show="scrollPos.scrollPercent > 0" :style="{ width: `${scrollPos.scrollPercent}%` }"
+        class="fixed inset-x-0 top-0 h-[1.5px] bg-primary transition-all"></div>
 </header>

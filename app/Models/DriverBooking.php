@@ -7,6 +7,9 @@ use Illuminate\Database\Eloquent\Model;
 class DriverBooking extends Model
 {
     //
+    protected $casts=[
+        'date'=>'date'
+    ];
     public function driver()
     {
         return $this->belongsTo(Driver::class);

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Auth\RegisteredUserController;
+use App\Http\Controllers\frontend\MyDashboardController;
 use App\Http\Controllers\frontend\PageController;
 use App\Http\Controllers\frontend\ReserveController;
 use App\Http\Controllers\frontend\SocialController;
@@ -11,18 +12,12 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/',[PageController::class,'home'])
 ->name('home');
-Route::fallback([PageController::class,'notFound'])->name('not.found');
 
 
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
 
-Route::middleware('auth')->group(function () {
-    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
-    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
-    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
-});
+
+
+
 
 
 require __DIR__.'/auth.php';
@@ -41,5 +36,11 @@ Route::get('/auth/google/callback',[SocialController::class,'googleCallback'])->
 Route::get('/auth/github/redirect',[SocialController::class,'githubRedirect'])->name('github.login');
 Route::get('/auth/github/callback',[SocialController::class,'githubCallback'])->name('github.callback');
 Route::get('/vehicle-details/{vehicle:slug}',[PageController::class,'vehicle_details'])->name('vehicle.details');
-Route::post('/inquiry/store',[ReserveController::class,'inquiry_store'])->name('inquiry.store');
-Route::post('/check-date-availability', [ReserveController::class, 'checkDateAvailability'])->name('check.date.availability');
+Route::post('/vehicle-booking/store',[ReserveController::class,'vehicle_booking_store'])->name('vehicle-booking.store');
+Route::post('/driver-booking/store',[ReserveController::class,'driver_booking_store'])->name('driver-booking.store');
+Route::get('driver-details/{driver:slug}',[PageController::class,'driver_details'])->name('driver.details');
+
+Route::get('/my-dashboard',[MyDashboardController::class,'dashboard'])->name('my-dashboard.main');
+
+Route::post('/my-bookings/car/{booking}/cancel', [MyDashboardController::class, 'cancelCarBooking'])->name('car-booking.cancel');
+Route::post('/my-bookings/driver/{booking}/cancel', [MyDashboardController::class, 'cancelDriverBooking'])->name('driver-booking.cancel');

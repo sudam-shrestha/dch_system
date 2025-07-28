@@ -106,7 +106,7 @@
         {{-- Start Button Part --}}
         <div class="flex justify-between items-center w-full">
             <div class="flex gap-4 w-[281px] h-[40px]">
-                <x-main-button>Hire Now</x-main-button>
+                <x-main-button href="{{ route('driver.details',$driver->slug) }}" >Hire Now</x-main-button>
                 <a class="flex items-center self-start mt-1 bg-[#EBEBEB] rounded-[5px] px-[12px] py-[8px] w-[40px] h-[33px]"
                     href="#">
                     <svg class="block fill-[#000000]" xmlns="http://www.w3.org/2000/svg" width="20" height="18"

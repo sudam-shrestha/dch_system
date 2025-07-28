@@ -1,64 +1,57 @@
 <x-frontend-layout :meta_keywords="$meta_keywords" :meta_description="$meta_description">
-    
+
     <section class="container mx-auto   py-8">
 
         <!-- Image Gallery -->
         <!-- Responsive Image Gallery -->
 
-      <!-- Responsive Image Gallery -->
-<div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
 
-    <!-- Main Image Container -->
-    <div class="w-full aspect-[600/317] lg:aspect-auto rounded-lg shadow-md overflow-hidden">
-        <!-- 
-            CHANGE 1: Added an ID to the main image so we can easily select it with jQuery.
-        -->
-        <img src="{{ asset(Storage::url($vehicle->pictures[0])) }}" alt="{{ $vehicle->name }}"
-            id="main-vehicle-image"
-            class="w-full h-full object-cover">
-    </div>
+            <!-- Main Image Container -->
+            <div class="w-full aspect-[600/317] lg:aspect-auto rounded-lg shadow-md overflow-hidden">
+        
+                <img src="{{ asset(Storage::url($vehicle->pictures[0])) }}" alt="{{ $vehicle->name }}"
+                    id="main-vehicle-image" class="w-full h-full object-cover">
+            </div>
 
-    <!-- Thumbnail Grid Container -->
-    <div class="grid grid-cols-2 grid-rows-2 gap-4">
+            <!-- Thumbnail Grid Container -->
+            <div class="grid grid-cols-2 grid-rows-2 gap-4">
 
-        @if(isset($vehicle->pictures[1]))
-        <!-- Thumbnail 1 -->
-        <div class="w-full aspect-[4/2] rounded-lg shadow-md overflow-hidden">
-            <!-- 
-                CHANGE 2: Added a common class 'thumbnail-image' to all thumbnails
-                and 'cursor-pointer' for better user experience.
-            -->
-            <img src="{{ asset(Storage::url($vehicle->pictures[1])) }}" alt="{{ '1'.$vehicle->name }}"
-                class="w-full h-full object-cover thumbnail-image cursor-pointer">
+                @if(isset($vehicle->pictures[1]))
+                <!-- Thumbnail 1 -->
+                <div class="w-full aspect-[4/2] rounded-lg shadow-md overflow-hidden">
+                
+                    <img src="{{ asset(Storage::url($vehicle->pictures[1])) }}" alt="{{ '1'.$vehicle->name }}"
+                        class="w-full h-full object-cover thumbnail-image cursor-pointer">
+                </div>
+                @endif
+
+                @if(isset($vehicle->pictures[2]))
+                <!-- Thumbnail 2 -->
+                <div class="w-full aspect-[4/2] rounded-lg shadow-md overflow-hidden">
+                    <img src="{{ asset(Storage::url($vehicle->pictures[2])) }}" alt="{{ '2'.$vehicle->name }}"
+                        class="w-full h-full object-cover thumbnail-image cursor-pointer">
+                </div>
+                @endif
+
+                @if(isset($vehicle->pictures[3]))
+                <!-- Thumbnail 3 -->
+                <div class="w-full aspect-[4/2] rounded-lg shadow-md overflow-hidden">
+                    <img src="{{ asset(Storage::url($vehicle->pictures[3])) }}" alt="{{ '3'.$vehicle->name }}"
+                        class="w-full h-full object-cover thumbnail-image cursor-pointer">
+                </div>
+                @endif
+
+                @if(isset($vehicle->pictures[4]))
+                <!-- Thumbnail 4 -->
+                <div class="w-full aspect-[4/2] rounded-lg shadow-md overflow-hidden">
+                    <img src="{{ asset(Storage::url($vehicle->pictures[4])) }}" alt="{{ '4'.$vehicle->name }}"
+                        class="w-full h-full object-cover thumbnail-image cursor-pointer">
+                </div>
+                @endif
+
+            </div>
         </div>
-        @endif
-
-        @if(isset($vehicle->pictures[2]))
-        <!-- Thumbnail 2 -->
-        <div class="w-full aspect-[4/2] rounded-lg shadow-md overflow-hidden">
-            <img src="{{ asset(Storage::url($vehicle->pictures[2])) }}" alt="{{ '2'.$vehicle->name }}"
-                class="w-full h-full object-cover thumbnail-image cursor-pointer">
-        </div>
-        @endif
-
-        @if(isset($vehicle->pictures[3]))
-        <!-- Thumbnail 3 -->
-        <div class="w-full aspect-[4/2] rounded-lg shadow-md overflow-hidden">
-            <img src="{{ asset(Storage::url($vehicle->pictures[3])) }}" alt="{{ '3'.$vehicle->name }}"
-                class="w-full h-full object-cover thumbnail-image cursor-pointer">
-        </div>
-        @endif
-
-        @if(isset($vehicle->pictures[4]))
-        <!-- Thumbnail 4 -->
-        <div class="w-full aspect-[4/2] rounded-lg shadow-md overflow-hidden">
-            <img src="{{ asset(Storage::url($vehicle->pictures[4])) }}" alt="{{ '4'.$vehicle->name }}"
-                class="w-full h-full object-cover thumbnail-image cursor-pointer">
-        </div>
-        @endif
-
-    </div>
-</div>
 
         <!-- Details and Form Section -->
         <div class="mt-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -80,7 +73,7 @@
                     <p class="text-sm text-[#8F8F8F] mt-1">{{ collect($vehicle->tags)->implode(' | ') }}
                     </p>
 
-                    <div class="prose text-justify max-w-none text-gray-700 mt-4">
+                    <div class="vehicle-description prose text-justify max-w-none text-gray-700 mt-4">
                         {!! $vehicle->description !!}
                     </div>
                 </div>
@@ -216,68 +209,95 @@
                 </div>
 
                 <!-- Inquiry Form -->
+                <!-- Success Alert -->
+                @if(Session::has('success-session'))
+                <div x-data="{ show: true }" x-show="show"
+                    class="relative bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4">
+                    <span>{{ Session::get('success-session') }}</span>
+                    <button @click="show = false"
+                        class="absolute top-0 right-2 mt-2 ml-3 mb-2  mr-3 text-green-700 hover:text-green-900 text-lg font-bold">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                            class="bi bi-x-lg" viewBox="0 0 16 16">
+                            <path
+                                d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z" />
+                        </svg>
+                    </button>
+                </div>
+                @endif
+
+                <!-- Error Alert -->
+                @if(Session::has('error-session'))
+                <div x-data="{ show: true }" x-show="show"
+                    class="relative bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
+                    <span>{{ Session::get('error-session') }}</span>
+                    <button @click="show = false"
+                        class="absolute top-0 -right-2 mt-2 mb-2  ml-3 mr-3 text-red-700 hover:text-red-900 text-lg font-bold">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                            class="bi bi-x-lg" viewBox="0 0 16 16">
+                            <path
+                                d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z" />
+                        </svg>
+                    </button>
+                </div>
+                @endif
+
                 <div class="bg-white rounded-xl shadow-lg border border-gray-200 overflow-hidden">
                     <div class="bg-primary text-white text-center py-4">
-                        <h2 class="text-xl font-bold">Inquiry Form</h2>
+                        <h2 class="text-xl font-bold">Booking Form</h2>
+
                     </div>
 
 
-                    <form id="inquiry-form" method="POST" action="{{ route('inquiry.store') }}" class="p-6 space-y-4 text-gray-700">
+
+                    <form id="vehicle-booking-form" method="POST" action="{{ route('vehicle-booking.store') }}"
+                        class="p-6 space-y-4 text-gray-700">
                         @csrf
+
                         <input type="hidden" name="vehicle_id" value="{{ $vehicle->id }}">
-                        <input type="hidden" name="user_id" value="{{ Auth::user()->id  }}">
+                        <input type="hidden" name="passenger_id" value="{{ $passenger->id ?? "" }}">
                         <input type="hidden" name="car_owner_id" value="{{ $vehicle->carOwner->id }}">
                         <input type="hidden" name="vehicle_type_id" value="{{ $vehicle->vehicleType->id  }}">
                         <div>
-                            <label for="full-name" class="text-sm font-medium text-gray-700">Full Name</label>
-                            <input type="text" name="name" value="{{ old('name', Auth::user()->name ?? '') }}" id="full-name"
+                            <label for="full-name" class="text-sm font-medium text-gray-700">Full Name <span
+                                    class="text-red-500">*</span> </label>
+                            <input type="text" name="name" value="{{ old('name', Auth::user()->name ?? '') }}"
+                                id="full-name"
                                 class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-primary focus:border-primary">
-                                    @error('name')
-                                    <span class="text-red-500 text-sm mt-1">{{ $message }}</span>
-                                @enderror
+                            @error('name')
+                            <span class="text-red-500 text-sm mt-1">{{ $message }}</span>
+                            @enderror
                         </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label for="passengers" class="text-sm font-medium text-gray-700">No. of
+                                    Passenger <span class="text-red-500">*</span> </label>
+                                <input type="number" id="passengers" value="{{ old('passengers') }}" name="passengers"
+                                    class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-primary focus:border-primary">
+                                @error('passengers')
+                                <span class="text-red-500 text-sm mt-1">{{ $message }}</span>
+                                @enderror
+
+                            </div>
+                            <div>
+                                <label for="luggages" class="text-sm font-medium text-gray-700">No. of luggages <span
+                                        class="text-red-500">*</span> </label>
+                                <input type="number" id="luggages" value="{{ old('luggages') }}" name="luggages"
+                                    class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-primary focus:border-primary">
+                                @error('luggages')
+                                <span class="text-red-500 text-sm mt-1">{{ $message }}</span>
+                                @enderror
+
+                            </div>
+                        </div>
+
 
                         <div>
-                            <label for="phone-number" class="text-sm font-medium text-gray-700">Phone Number</label>
-                            <input type="tel" id="phone-number" name="phone"  value="{{ old('phone') }}"
-                                class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-primary focus:border-primary">
-                                    @error('phone')
-                                    <span class="text-red-500 text-sm mt-1">{{ $message }}</span>
-                                @enderror
-                        </div>
+                            <label for="date-picker" class="text-sm font-medium text-gray-700">Select Date <span
+                                    class="text-red-500">*</span> </label>
 
-                        <div>
-                            <label for="email" class="text-sm font-medium text-gray-700">Email Address</label>
-                            <input type="email" id="email" name="email"
-                            value="{{ old('email', Auth::user()->email ?? '') }}"
-                                class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-primary focus:border-primary">
-                                    @error('email')
-                                    <span class="text-red-500 text-sm mt-1">{{ $message }}</span>
-                                @enderror
-                        </div>
 
-                        <div>
-                            <label for="passengers" class="text-sm font-medium text-gray-700">No. of Passenger</label>
-                            <input type="number" id="passengers" value="{{ old('passengers') }}" name="passengers"
-                                class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-primary focus:border-primary">
-                                    @error('passengers')
-                                    <span class="text-red-500 text-sm mt-1">{{ $message }}</span>
-                                @enderror
-                        </div>
-
-                        <!-- ===== CORRECTED FLATICKR DATEPICKER FIELD ===== -->
-                        <!-- This now has a standard structure: a div, a label, and the input container -->
-                   <!-- Inside your form -->
-<div>
-    <label for="date-picker" class="text-sm font-medium text-gray-700">Select Date</label>
-    
-    <!-- 
-      The x-data directive now gets the PHP array of booked dates and encodes it as a JSON string
-      that JavaScript can understand.
-    -->
-    <div 
-        x-data="{ bookedDates: {{ json_encode($bookedDates) }} }" 
-        x-init="
+                            <div x-data="{ bookedDates: {{ json_encode($bookedDates) }} }" x-init="
             flatpickr($refs.dateInput, { 
                 altInput: true, 
                 altFormat: 'F j, Y',
@@ -288,73 +308,72 @@
                 // It takes an array of dates or a function. We will pass our array.
                 disable: bookedDates 
             })
-        " 
-        class="relative"
-    >
-        <input 
-            name="date" 
-            x-ref="dateInput" 
-            id="date-picker" 
-            value="{{ old('date', date('Y-m-d')) }}" 
-            type="text" 
-            placeholder="Select a date"
-            class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-primary focus:border-primary cursor-pointer"
-        >
-         @error('date')
-            <span class="text-red-500 text-sm mt-1">{{ $message }}</span>
-        @enderror
-      
-        <div class="absolute inset-y-0 right-0 top-1 flex items-center px-3 pointer-events-none">
-            <svg class="h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-            </svg>
-        </div>
-    </div>
-</div>
+        " class="relative">
+                                <input name="date" x-ref="dateInput" id="date-picker"
+                                    value="{{ old('date', date('Y-m-d')) }}" type="text" placeholder="Select a date"
+                                    class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-primary focus:border-primary cursor-pointer">
+                                @error('date')
+                                <span class="text-red-500 text-sm mt-1">{{ $message }}</span>
+                                @enderror
+
+                                <div
+                                    class="absolute inset-y-0 right-0 top-1 flex items-center px-3 pointer-events-none">
+                                    <svg class="h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24"
+                                        stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
                         <!-- ===== END OF DATEPICKER FIELD ===== -->
 
                         <div class="grid grid-cols-2 gap-4">
                             <div>
-                                <label for="from"  class="text-sm font-medium text-gray-700">From</label>
+                                <label for="from" class="text-sm font-medium text-gray-700">From <span
+                                        class="text-red-500">*</span> </label>
                                 <input type="text" name="from" value="{{ old('from') }}" id="from"
                                     class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-primary focus:border-primary">
-                                        @error('from')
-                                    <span class="text-red-500 text-sm mt-1">{{ $message }}</span>
+                                @error('from')
+                                <span class="text-red-500 text-sm mt-1">{{ $message }}</span>
                                 @enderror
                             </div>
                             <div>
-                                <label for="to" class="text-sm font-medium text-gray-700">To</label>
+                                <label for="to" class="text-sm font-medium text-gray-700">To <span
+                                        class="text-red-500">*</span> </label>
                                 <input type="text" name="to" value="{{ old('to') }}" id="to"
                                     class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-primary focus:border-primary">
-                                        @error('to')
-                                    <span class="text-red-500 text-sm mt-1">{{ $message }}</span>
+                                @error('to')
+                                <span class="text-red-500 text-sm mt-1">{{ $message }}</span>
                                 @enderror
                             </div>
                         </div>
 
                         <div>
-                            <label for="departure-time" class="text-sm font-medium text-gray-700">Departure time</label>
-                            <input type="time" name="departure_time" value="{{ old('departure_time') }}" id="departure-time"
+                            <label for="departure-time" class="text-sm font-medium text-gray-700">Departure time <span
+                                    class="text-red-500">*</span> </label>
+                            <input type="text" placeholder="HH:MM" id="flatpickr-time" name="departure_time"
+                                value="{{ old('departure_time') }}" id="departure-time"
                                 class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-primary focus:border-primary">
-                                @error('departure_time')
-                                    <span class="text-red-500 text-sm mt-1">{{ $message }}</span>
-                                @enderror
+                            @error('departure_time')
+                            <span class="text-red-500 text-sm mt-1">{{ $message }}</span>
+                            @enderror
                         </div>
 
                         <div>
-                            <label for="message"  class="text-sm font-medium text-gray-700">Message</label>
+                            <label for="message" class="text-sm font-medium text-gray-700">Message</label>
                             <textarea id="message" name="message" rows="4"
                                 class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-primary focus:border-primary">{{ old('message') }}</textarea>
-                                @error('message')
-                                    <span class="text-red-500 text-sm mt-1">{{ $message }}</span>
-                                    
-                                @enderror
+                            @error('message')
+                            <span class="text-red-500 text-sm mt-1">{{ $message }}</span>
+
+                            @enderror
                         </div>
 
 
                         <button type="submit"
                             class="w-full bg-primary text-white py-3 px-4 rounded-lg font-semibold hover:bg-primary transition">Submit
-                            Inquiry</button>
+                            Book now</button>
                     </form>
                 </div>
             </div>
@@ -365,7 +384,7 @@
         <section class="py-16 px-10 relative">
             <h2 class="text-3xl font-bold text-center text-gray-800">Recent <span class="text-primary">Reviews</span>
             </h2>
-            <div class="review-slider mt-8">
+            <div class=" relative review-slider mt-8">
                 <!-- Review Card 1 -->
                 <div class="px-2 py-4">
                     <div class="bg-white rounded-lg shadow-md p-6 text-center border border-gray-100">
@@ -460,10 +479,26 @@
     </section>
     @push('scripts')
 
+ 
+   
     <script src="{{ asset('assets/js/custom/vehicle-details.js') }}"></script>
+
+    <script>
+        window.addEventListener('load', function () {
+    // Time
+    flatpickr('#flatpickr-time', {
+      enableTime: true,
+      noCalendar: true,
+    altInput: true, 
+    altFormat: "h:i K", 
+    dateFormat: "H:i:S",
+     
+    })
+  })
+    </script>
     @endpush
 
 
-   
-   
+
+
 </x-frontend-layout>

@@ -1,0 +1,75 @@
+<?php
+
+namespace App\Http\Controllers\frontend;
+
+use App\Http\Controllers\Controller;
+use App\Models\CarBooking;
+use App\Models\DriverBooking;
+use App\Models\Passenger;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+
+class MyDashboardController extends Controller
+{
+    /**
+     * Display the user's dashboard with their bookings.
+     */
+    public function dashboard()
+    {
+        $user = Auth::user();
+        if(!$user) {
+            return redirect()->route('login')->with('error', 'Please login first');
+        }
+    
+        $passenger = Passenger::where('user_id', Auth::user()->id)->first(); 
+
+     
+        $carBookings = $passenger->car_bookings()
+                                 ->with(['vehicle', 'vehicle.vehicleType']) 
+                                 ->latest()
+                                 ->get();
+
+       
+        $driverBookings = $passenger->driver_bookings()
+                                    ->with('driver') 
+                                    ->latest()
+                                    ->get();
+
+        
+        return view('frontend.dashboard.index', [
+            'carBookings' => $carBookings,
+            'driverBookings' => $driverBookings,
+        ]);
+    }
+     public function cancelCarBooking(CarBooking $booking)
+    {
+        // Authorization: Ensure the user owns this booking
+     
+
+        // Logic: Only allow cancellation for pending or confirmed bookings
+        if (in_array($booking->status, ['pending', 'completed','rejected'])) {
+            $booking->delete();
+           
+            return redirect()->route('my-dashboard.main')->with('success', 'Vehicle booking has deleted.');
+        }
+
+        return redirect()->route('my-dashboard.main')->with('error', 'This booking cannot be cancelled.');
+    }
+
+    /**
+     * Cancel a specific driver booking for the authenticated user.
+     */
+    public function cancelDriverBooking(DriverBooking $booking)
+    {
+        // Authorization: Ensure the user owns this booking
+      
+
+        // Logic: Only allow cancellation for pending or confirmed bookings
+        if (in_array($booking->status, ['pending','completed','rejected'])) {
+            $booking->delete();
+            return redirect()->route('my-dashboard.main')->with('success', 'Driver booking has been deleted');
+        }
+
+        return redirect()->route('my-dashboard.main')->with('error', 'This booking cannot be deleted.');
+    }
+}

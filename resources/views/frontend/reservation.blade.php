@@ -124,7 +124,7 @@
                                                     d="M4.5 4c-.28 0-.5-.22-.5-.5v-3c0-.28.22-.5.5-.5s.5.22.5.5v3c0 .28-.22.5-.5.5m7 0c-.28 0-.5-.22-.5-.5v-3c0-.28.22-.5.5-.5s.5.22.5.5v3c0 .28-.22.5-.5.5m4 2H.5C.22 6 0 5.78 0 5.5S.22 5 .5 5h15c.28 0 .5.22.5.5s-.22.5-.5.5" />
                                             </svg> 
                                             
-                                             <input type="text" name="date" id="nepali-datepicker"placeholder="Select Nepali Date"
+                                             <input type="text" name="date" id="nepali-datepicker" placeholder="Select Nepali Date"
                                                 class="border-0 focus:outline-none focus:ring-0  bg-ambe-100 w-full pl-3"
                                                  />
                                         </div>
