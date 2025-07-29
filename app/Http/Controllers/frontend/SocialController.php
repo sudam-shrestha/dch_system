@@ -5,19 +5,24 @@ namespace App\Http\Controllers\frontend;
 use App\Http\Controllers\Controller;
 use App\Models\Passenger;
 use App\Models\User;
+use App\Traits\FileUploadTrait;
 use Carbon\Carbon;
-use Faker\Core\File;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Http;
-use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Log;
 use Laravel\Socialite\Facades\Socialite;
-use Illuminate\Support\Str;
 
 class SocialController extends Controller
 {
-    //
+    use FileUploadTrait;
+
+    /**
+     * Redirect to Google for authentication.
+     *
+     * @return \Illuminate\Http\RedirectResponse
+     */
     public function googleRedirect()
     {
         $clientId = config('services.google.client_id');
@@ -30,45 +35,62 @@ class SocialController extends Controller
 
         return Socialite::driver('google')->redirect();
     }
+
+    /**
+     * Handle Google callback and user creation/login.
+     *
+     * @return \Illuminate\Http\RedirectResponse
+     */
     public function googleCallback()
     {
+        try {
+            $googleUser = Socialite::driver('google')->user();
 
-        $googleUser = Socialite::driver('google')->user();
+            $user = User::where('email', $googleUser->email)->first();
+            if ($user) {
+                Auth::login($user);
+                return redirect()->route('home')->with('success', 'Login successfully!');
+            }
 
-        $user = User::where('email', $googleUser->email)->first();
-        if ($user) {
-            Auth::login($user);
-            return redirect()->route('home')->with('success', 'Login successfully!');
-        }
-        if ($user == null) {
+            // Create new user
             $user = new User();
             $user->name = $googleUser->name;
             $user->email = $googleUser->email;
-             // Fetch the image content from the Google avatar URL
+
+            // Fetch and store profile picture
             $imageContents = Http::get($googleUser->avatar)->body();
+            $folder = 'profile_pictures';
+            $path = $this->uploadFile($imageContents, $folder, null, 'public', 'jpg');
 
-            // Generate a unique filename
-            $filename = 'profile_' . Str::random(15) . '.jpg';
+            if ($path) {
+                $user->profile_picture = $path;
+            }
 
-            // Save to storage/app/public/profile_pictures
-            Storage::disk('public')->put('profile_pictures/' . $filename, $imageContents);
-
-            // Save path to the user's profile_picture column
-            $user->profile_picture = 'profile_pictures/' . $filename;
             $user->password = Hash::make('password');
             $user->role = 'passenger';
             $user->email_verified_at = Carbon::now();
             $user->save();
 
+            // Create passenger record
             $passenger = new Passenger();
             $passenger->user_id = $user->id;
             $passenger->name = $googleUser->name;
             $passenger->email = $googleUser->email;
             $passenger->save();
+
             Auth::login($user);
             return redirect()->route('home')->with('success', 'Login successfully!');
+        } catch (\Exception $e) {
+            Log::error('Google login failed', ['error' => $e->getMessage()]);
+            return redirect()->route('home')->with('error', 'Failed to login with Google. Please try again.');
         }
     }
+
+    /**
+     * Redirect to GitHub for authentication.
+     *
+     * @return \Illuminate\Http\RedirectResponse
+     */
     public function githubRedirect()
     {
         $clientId = config('services.github.client_id');
@@ -76,49 +98,59 @@ class SocialController extends Controller
         $redirectUrl = config('services.github.redirect');
 
         if (!$clientId || !$clientSecret || !$redirectUrl) {
-            return redirect()->back()->with('error', 'Github login is not configured. Please contact admin.');
+            return redirect()->back()->with('error', 'GitHub login is not configured. Please contact admin.');
         }
+
         return Socialite::driver('github')->redirect();
     }
+
+    /**
+     * Handle GitHub callback and user creation/login.
+     *
+     * @return \Illuminate\Http\RedirectResponse
+     */
     public function githubCallback()
     {
+        try {
+            $githubUser = Socialite::driver('github')->user();
 
-        $githubUser = Socialite::driver('github')->user();
-        $user = User::where('email', $githubUser->email)->first();
-        if ($user) {
-            Auth::login($user);
-            return redirect()->route('home')->with('success', 'Login successfully!');
-        }
-        if ($user == null) {
+            $user = User::where('email', $githubUser->email)->first();
+            if ($user) {
+                Auth::login($user);
+                return redirect()->route('home')->with('success', 'Login successfully!');
+            }
+
+            // Create new user
             $user = new User();
-            $user->name =  $githubUser->name || $githubUser->nickname;
+            $user->name = $githubUser->name ?? $githubUser->nickname;
             $user->email = $githubUser->email;
 
-            // Fetch the image content from the GitHub avatar URL
+            // Fetch and store profile picture
             $imageContents = Http::get($githubUser->avatar)->body();
+            $folder = 'profile_pictures';
+            $path = $this->uploadFile($imageContents, $folder, null, 'public', 'jpg');
 
-            // Generate a unique filename
-            $filename = 'profile_' . Str::random(15) . '.jpg';
-
-            // Save to storage/app/public/profile_pictures
-            Storage::disk('public')->put('profile_pictures/' . $filename, $imageContents);
-
-            // Save path to the user's profile_picture column
-            $user->profile_picture = 'profile_pictures/' . $filename;
-
+            if ($path) {
+                $user->profile_picture = $path;
+            }
 
             $user->password = Hash::make('password');
             $user->role = 'passenger';
             $user->email_verified_at = Carbon::now();
             $user->save();
 
+            // Create passenger record
             $passenger = new Passenger();
             $passenger->user_id = $user->id;
-            $passenger->name = $githubUser->name;
+            $passenger->name = $githubUser->name ?? $githubUser->nickname;
             $passenger->email = $githubUser->email;
             $passenger->save();
+
             Auth::login($user);
             return redirect()->route('home')->with('success', 'Login successfully!');
+        } catch (\Exception $e) {
+            Log::error('GitHub login failed', ['error' => $e->getMessage()]);
+            return redirect()->route('home')->with('error', 'Failed to login with GitHub. Please try again.');
         }
     }
 }

@@ -12,8 +12,8 @@
     <link rel="stylesheet" href="{{ asset('fontawesome/css/all.min.css') }}">
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-     <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css"/>
-    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css"/>
+     {{-- <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css"/>
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css"/> --}}
     <link rel="stylesheet" href="{{asset('nepali_date/nepali.date.css')}}">
     <script src="{{ asset('assets/js/nepali_date.js') }}" type="text/javascript"></script>
 
@@ -21,14 +21,16 @@
     <link rel="stylesheet" href="{{ asset('assets/css/flatpicker.css') }}" />
     <script src="{{ asset('assets/js/scroll-page.js') }}"></script>
     
-     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
-    
+
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.css"/>
+<link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick-theme.min.css"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.js"></script>
     <script src="{{ asset('js/script.js') }}"></script>
 
     @stack('styles')
 
   {{-- <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script> --}}
- <script src="https://www.google.com/recaptcha/api.js"></script>
+ 
 
 
 </head>
@@ -45,14 +47,8 @@
 
     @stack('scripts')
      <script src="{{ asset('assets/js/flatpicker.js') }}"><script/>
-     
-     <script src="{{ asset('assets/js/jquery-validation/dist/jquery.validate.min.js') }}"></script>
-<script src="{{ asset('assets/js/jquery-validation/dist/additional-methods.min.js') }}"></script>
- <script>
-   function onSubmit(token) {
-     document.getElementById("demo-form").submit();
-   }
- </script>
+   
+
 
 </body>
 </html>

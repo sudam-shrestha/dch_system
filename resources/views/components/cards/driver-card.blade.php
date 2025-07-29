@@ -1,10 +1,9 @@
 @props(['driver'])
 <div class="flex flex-col items-center">
-       <div class="relative overflow-hidden bg-gray-600 aspect-[5/3] rounded-t-3xl w-full">
+    <div class="relative overflow-hidden bg-gray-600 aspect-[5/3] rounded-t-3xl w-full">
         <!-- Changes: Added `absolute inset-0` and removed `rounded-t-3xl` -->
         <img class="absolute inset-0 w-full h-full object-cover"
-             src="{{ asset(Storage::url($driver->profile_picture)) }}"
-             alt="driver-image">
+            src="{{ asset(Storage::url($driver->profile_picture)) }}" alt="driver-image">
     </div>
 
     <div class="flex flex-col justify-between w-full p-[10px] gap-[20px] bg-[#FFFFFF] rounded-b-xl">
@@ -14,14 +13,14 @@
             <div
                 class="inline-flex self-start items-center bg-[#0BBB2B] p-[5px] text-[12px] font-medium text-[#FFFFFF]  rounded-md leading-none tracking-tight mt-2 ">
                 <span>
-                   Available
+                    Available
                 </span>
             </div>
             @else
             <div
                 class="inline-flex self-start items-center bg-[#bb0b20] p-[5px] text-[12px] font-medium text-[#FFFFFF]  rounded-md leading-none tracking-tight mt-2 ">
                 <span>
-                   Unavailable
+                    Unavailable
                 </span>
             </div>
 
@@ -32,17 +31,44 @@
             {{-- Svg Stars --}}
             <div class="flex gap-[6px]">
 
-                @for ($i = 0; $i < floor($driver->rating); $i++)
+                @php
+                $fullStars = floor($driver->rating ?? 0);
+                $hasHalfStar = ($driver->rating ?? 0) - $fullStars >= 0.5;
+                @endphp
+                @for ($i = 1; $i <= 5; $i++) @if ($i <=$fullStars) <!-- Full Star -->
                     <svg class="block fill-[#F6A926]" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
-                        fill="currentColor" class="bi bi-star-fill" viewBox="0 0 16 16">
+                        fill="currentColor" viewBox="0 0 16 16">
                         <path
                             d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z" />
                     </svg>
+                    @elseif ($hasHalfStar && $i == $fullStars + 1)
+                    <!-- Half Star -->
+                    <span class="relative">
+                        <svg class="block fill-[#F6A926] absolute" xmlns="http://www.w3.org/2000/svg" width="16"
+                            height="16" fill="currentColor" viewBox="0 0 16 16" style="clip-path: inset(0 50% 0 0);">
+                            <path
+                                d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z" />
+                        </svg>
+                        <svg class="block fill-none stroke-[#D1D5DB]" xmlns="http://www.w3.org/2000/svg" width="16"
+                            height="16" viewBox="0 0 16 16">
+                            <path
+                                d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z" />
+                        </svg>
+                    </span>
+                    @else
+                    <!-- Empty Star -->
+                    <svg class="block fill-none stroke-[#D1D5DB]" xmlns="http://www.w3.org/2000/svg" width="16"
+                        height="16" viewBox="0 0 16 16">
+                        <path
+                            d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z" />
+                    </svg>
+                    @endif
                     @endfor
-                    {{-- End Svg Stars --}}
+                    
                     <div class="flex gap-[6px]">
                         <p class="text-[12px] font-medium text-[#000000]">{{ $driver->rating }}</p>
-                        <p class="text-[12px] font-medium text-[#000000]">({{ $driver->driver_bookings->count() }} trips)</p>
+                        <p class="text-[12px] font-medium text-[#000000]">({{ $driver->driver_bookings->count() }}
+                            trips)</p>
                     </div>
             </div>
         </div>
@@ -77,10 +103,10 @@
                         <path d="M5 9c0 2.144 2.952 3.908 6.7 4m.3 7l4-9l4 9m-.9-2h-6.2" />
                     </g>
                 </svg>
-             
+
 
                 <p class="text-[12px] font-medium text-black">
-                      {{ collect($driver->language)->implode(', ') ?? 'No Language' }}
+                    {{ collect($driver->language)->implode(', ') ?? 'No Language' }}
                 </p>
 
             </div>
@@ -106,7 +132,7 @@
         {{-- Start Button Part --}}
         <div class="flex justify-between items-center w-full">
             <div class="flex gap-4 w-[281px] h-[40px]">
-                <x-main-button href="{{ route('driver.details',$driver->slug) }}" >Hire Now</x-main-button>
+                <x-main-button href="{{ route('driver.details',$driver->slug) }}">Hire Now</x-main-button>
                 <a class="flex items-center self-start mt-1 bg-[#EBEBEB] rounded-[5px] px-[12px] py-[8px] w-[40px] h-[33px]"
                     href="#">
                     <svg class="block fill-[#000000]" xmlns="http://www.w3.org/2000/svg" width="20" height="18"

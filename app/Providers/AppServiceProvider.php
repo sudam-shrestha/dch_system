@@ -2,13 +2,20 @@
 
 namespace App\Providers;
 
+use App\Models\AboutPage;
+use App\Models\AboutService;
+use App\Models\AboutTeamMember;
 use App\Models\CarBooking;
 use App\Models\Company;
 use App\Models\Driver;
+use App\Models\User;
 use App\Models\Vehicle;
+use App\Observers\AboutPageObserver;
+use App\Observers\AboutTeamMemberObserver;
 use App\Observers\BookingObserver;
 use App\Observers\CompanyObserver;
 use App\Observers\DriverObserver;
+use App\Observers\UserObserver;
 use App\Observers\VehicleObserver;
 use Filament\Facades\Filament;
 use Filament\Navigation\NavigationGroup;
@@ -35,6 +42,9 @@ class AppServiceProvider extends ServiceProvider
         Vehicle::observe(VehicleObserver::class);
         Company::observe(CompanyObserver::class);
         Driver::observe(DriverObserver::class);
+        User::observe(UserObserver::class);
+        AboutPage::observe(AboutPageObserver::class);
+        AboutTeamMember::observe(AboutTeamMemberObserver::class);
 
         Filament::registerNavigationGroups([
             NavigationGroup::make('User Management')->icon('heroicon-o-users'),
@@ -42,6 +52,9 @@ class AppServiceProvider extends ServiceProvider
             NavigationGroup::make('Driver Management')->icon('heroicon-o-user-group'),
             NavigationGroup::make('Vehicle Management')->icon('heroicon-o-truck'),
             NavigationGroup::make('Booking Management')->icon('heroicon-o-calendar'),
+           
+            NavigationGroup::make('Page Management')->icon('heroicon-o-document'),
+            NavigationGroup::make('Media Management')->icon('heroicon-o-shield-check'),
             NavigationGroup::make('Settings')->icon('heroicon-o-cog'),
         ]);
     }

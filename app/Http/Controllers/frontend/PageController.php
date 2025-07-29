@@ -7,9 +7,12 @@ use App\Models\CarBooking;
 use App\Models\Driver;
 use App\Models\DriverBooking;
 use App\Models\Faq;
+use App\Models\Feedback;
 use App\Models\Passenger;
 use App\Models\TermPolicy;
+use App\Models\User;
 use App\Models\Vehicle;
+use App\Models\VehicleReview;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -17,8 +20,12 @@ class PageController extends Controller
 {
     public function home()
     {
-        $featured_rides = Vehicle::orderBy('created_at', 'desc')->with(['car_bookings'=>function($query){$query->where('status','completed');}])->limit(6)->get();
-        $featured_drivers = Driver::orderBy('created_at', 'desc')->where('status', '!=', 'inactive')->with(['driver_bookings'=>function($query){$query->where('status','completed');}])->limit(6)->get();
+        $featured_rides = Vehicle::orderBy('created_at', 'desc')->with(['car_bookings' => function ($query) {
+            $query->where('status', 'completed');
+        }])->limit(6)->get();
+        $featured_drivers = Driver::orderBy('created_at', 'desc')->where('status', '!=', 'inactive')->with(['driver_bookings' => function ($query) {
+            $query->where('status', 'completed');
+        }])->limit(6)->get();
         $faqs = Faq::where('is_active', 1)->get();
         return view('welcome', compact('featured_rides', 'featured_drivers', 'faqs'));
     }
@@ -44,7 +51,7 @@ class PageController extends Controller
     }
     public function vehicle_details(Vehicle $vehicle)
     {
-        if(!$vehicle){
+        if (!$vehicle) {
             return redirect()->route('home')->with('error', 'Vehicle not found!');
         }
         $meta_keywords = implode(', ', json_decode($vehicle->meta_keywords) ?? []);
@@ -58,28 +65,29 @@ class PageController extends Controller
                 return $date->format('Y-m-d');
             })
             ->all();
-        
-   $passenger=Passenger::where('user_id', Auth::user()->id)->first();
 
+        $passenger = Auth::check() ? Passenger::where('user_id', Auth::user()->id)->first() : null;
+        $vehicle_reviews = VehicleReview::where('vehicle_id', $vehicle->id)->where('status', 1)->get();
 
         return view('frontend.vehicle-details', [
             'vehicle' => $vehicle,
             'bookedDates' => $bookedDates,
             'meta_keywords' => $meta_keywords,
             'meta_description' => $meta_description,
-            'passenger'=>$passenger
-           
+            'passenger' => $passenger,
+            'vehicle_reviews' => $vehicle_reviews
+
         ]);
     }
     public function driver_details(Driver $driver)
     {
 
-        if(!$driver){
+        if (!$driver) {
             return redirect()->route('home')->with('error', 'Driver not found!');
         }
-        $passenger = Passenger::where('user_id', Auth::user()->id)->first();
-        
-         // Fetch all dates for this driver that are already booked
+        $passenger = Auth::check() ? Passenger::where('user_id', Auth::user()->id)->first() : null;
+
+        // Fetch all dates for this driver that are already booked
         $bookedDates = DriverBooking::where('driver_id', $driver->id)
             ->where('status', 'booked')
             ->pluck('date')
@@ -90,15 +98,15 @@ class PageController extends Controller
 
         $meta_keywords = implode(', ', json_decode($driver->meta_keywords) ?? []);
         $meta_description = $driver->meta_description;
+        $user = User::where('id', $driver->user_id)->first();
+        $driver_feedbacks = Feedback::where('driver_or_car_owner_id', $user->id)->where('status', 1)->get();
         return view('frontend.driver-details', [
             'driver' => $driver,
             'bookedDates' => $bookedDates,
             'meta_keywords' => $meta_keywords,
             'meta_description' => $meta_description,
-            'passenger'=>$passenger
+            'passenger' => $passenger,
+            'driver_feedbacks' => $driver_feedbacks
         ]);
     }
-
- 
-
 }

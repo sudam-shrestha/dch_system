@@ -9,7 +9,7 @@
 
             <!-- Main Image Container -->
             <div class="w-full aspect-[600/317] lg:aspect-auto rounded-lg shadow-md overflow-hidden">
-        
+
                 <img src="{{ asset(Storage::url($vehicle->pictures[0])) }}" alt="{{ $vehicle->name }}"
                     id="main-vehicle-image" class="w-full h-full object-cover">
             </div>
@@ -20,7 +20,7 @@
                 @if(isset($vehicle->pictures[1]))
                 <!-- Thumbnail 1 -->
                 <div class="w-full aspect-[4/2] rounded-lg shadow-md overflow-hidden">
-                
+
                     <img src="{{ asset(Storage::url($vehicle->pictures[1])) }}" alt="{{ '1'.$vehicle->name }}"
                         class="w-full h-full object-cover thumbnail-image cursor-pointer">
                 </div>
@@ -254,7 +254,8 @@
                         @csrf
 
                         <input type="hidden" name="vehicle_id" value="{{ $vehicle->id }}">
-                        <input type="hidden" name="passenger_id" value="{{ $passenger->id ?? "" }}">
+                        <input type="hidden" name="passenger_id"
+                            value="{{ isset($passenger) && $passenger ? $passenger->id : '' }}">
                         <input type="hidden" name="car_owner_id" value="{{ $vehicle->carOwner->id }}">
                         <input type="hidden" name="vehicle_type_id" value="{{ $vehicle->vehicleType->id  }}">
                         <div>
@@ -384,103 +385,45 @@
         <section class="py-16 px-10 relative">
             <h2 class="text-3xl font-bold text-center text-gray-800">Recent <span class="text-primary">Reviews</span>
             </h2>
-            <div class=" relative review-slider mt-8">
+            <div class="relative review-slider mt-8">
                 <!-- Review Card 1 -->
+                @forelse($vehicle_reviews as $key => $review)
                 <div class="px-2 py-4">
                     <div class="bg-white rounded-lg shadow-md p-6 text-center border border-gray-100">
                         <div class="inline-block p-1 bg-blue-200 rounded-full mb-4">
-                            <img class="h-16 w-16 rounded-full" src="https://i.pravatar.cc/80?u=samir1"
-                                alt="Samir Adhikari">
+                            <img class="h-16 w-16 rounded-full object-cover"
+                                src="{{ $review->passenger->user->profile_picture ? Storage::url($review->passenger->user->profile_picture) : 'https://i.pravatar.cc/80?u=' . $review->passenger->id }}"
+                                alt="{{ $review->passenger->name }}">
                         </div>
-                        <h3 class="text-lg font-semibold text-gray-800">Samir Adhikari</h3>
+                        <h3 class="text-lg font-semibold text-gray-800">{{ $review->passenger->name }}</h3>
                         <div class="flex justify-center my-2">
-                            <span class="text-yellow-400">★★★★★</span>
+                            <span class="text-yellow-400 text-lg">
+                                @php
+                                $fullStars = floor($review->rating); // Integer part (e.g., 4 for 4.5)
+                                $hasHalfStar = $review->rating - $fullStars >= 0.5; // True if decimal >= 0.5
+                                @endphp
+                                @for ($i = 1; $i <= 5; $i++) @if ($i <=$fullStars) ★ @elseif ($hasHalfStar &&
+                                    $i==$fullStars + 1) ⯪ @else ☆ @endif @endfor </span>
                         </div>
                         <p class="text-gray-600 text-sm">
-                            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
-                            labore et dolore magna aliqua. Ut enim ad minim veniam.
+                            "{{ $review->message }}"
                         </p>
                     </div>
                 </div>
+                @empty
+                <p class="text-center text-gray-500 text-lg">No reviews yet for this driver.</p>
+                @endforelse
 
-                <!-- Review Card 2 -->
-                <div class="px-2 py-4">
-                    <div class="bg-white rounded-lg shadow-md p-6 text-center border border-gray-100">
-                        <div class="inline-block p-1 bg-blue-200 rounded-full mb-4">
-                            <img class="h-16 w-16 rounded-full" src="https://i.pravatar.cc/80?u=samir2"
-                                alt="Samir Adhikari">
-                        </div>
-                        <h3 class="text-lg font-semibold text-gray-800">Samir Adhikari</h3>
-                        <div class="flex justify-center my-2">
-                            <span class="text-yellow-400">★★★★★</span>
-                        </div>
-                        <p class="text-gray-600 text-sm">
-                            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
-                            labore et dolore magna aliqua. Ut enim ad minim veniam.
-                        </p>
-                    </div>
-                </div>
 
-                <!-- Review Card 3 -->
-                <div class="px-2 py-4">
-                    <div class="bg-white rounded-lg shadow-md p-6 text-center border border-gray-100">
-                        <div class="inline-block p-1 bg-blue-200 rounded-full mb-4">
-                            <img class="h-16 w-16 rounded-full" src="https://i.pravatar.cc/80?u=samir3"
-                                alt="Samir Adhikari">
-                        </div>
-                        <h3 class="text-lg font-semibold text-gray-800">Samir Adhikari</h3>
-                        <div class="flex justify-center my-2">
-                            <span class="text-yellow-400">★★★★★</span>
-                        </div>
-                        <p class="text-gray-600 text-sm">
-                            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
-                            labore et dolore magna aliqua. Ut enim ad minim veniam.
-                        </p>
-                    </div>
-                </div>
 
-                <!-- Review Card 4 -->
-                <div class="px-2 py-4">
-                    <div class="bg-white rounded-lg shadow-md p-6 text-center border border-gray-100">
-                        <div class="inline-block p-1 bg-blue-200 rounded-full mb-4">
-                            <img class="h-16 w-16 rounded-full" src="https://i.pravatar.cc/80?u=samir4"
-                                alt="Samir Adhikari">
-                        </div>
-                        <h3 class="text-lg font-semibold text-gray-800">Samir Adhikari</h3>
-                        <div class="flex justify-center my-2">
-                            <span class="text-yellow-400">★★★★★</span>
-                        </div>
-                        <p class="text-gray-600 text-sm">
-                            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
-                            labore et dolore magna aliqua. Ut enim ad minim veniam.
-                        </p>
-                    </div>
-                </div>
 
-                <!-- Review Card 5 (for slider) -->
-                <div class="px-2 py-4">
-                    <div class="bg-white rounded-lg shadow-md p-6 text-center border border-gray-100">
-                        <div class="inline-block p-1 bg-blue-200 rounded-full mb-4">
-                            <img class="h-16 w-16 rounded-full" src="https://i.pravatar.cc/80?u=samir5"
-                                alt="Samir Adhikari">
-                        </div>
-                        <h3 class="text-lg font-semibold text-gray-800">Samir Adhikari</h3>
-                        <div class="flex justify-center my-2">
-                            <span class="text-yellow-400">★★★★★</span>
-                        </div>
-                        <p class="text-gray-600 text-sm">
-                            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
-                            labore et dolore magna aliqua. Ut enim ad minim veniam.
-                        </p>
-                    </div>
-                </div>
             </div>
         </section>
     </section>
     @push('scripts')
 
- 
-   
+
+
     <script src="{{ asset('assets/js/custom/vehicle-details.js') }}"></script>
 
     <script>

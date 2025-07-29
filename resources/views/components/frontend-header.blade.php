@@ -30,7 +30,7 @@
                 <button class="flex items-center gap-2 w-full whitespace-nowrap"
                     @click="showProfileMenu = !showProfileMenu">
                     <img class="w-[40px] h-[40px] rounded-full" 
-                        src="{{ auth()->user()->profile_picture ? asset(Storage::url(auth()->user()->profile_picture)) : asset('images/user2.jpg') }}"
+                        src="{{ auth()->user()->profile_picture ? Storage::url(auth()->user()->profile_picture) : asset('images/default-avatar.webp') }}"
                         alt="user-image">
 
                     <h2 class="font-normal text-[16px]">{{ auth()->user()->name }}</h2>
@@ -72,7 +72,8 @@
                         class="absolute -right-16 top-3 mt-2 w-40 rounded-md shadow-lg py-1 bg-white"
                         style="display: none;">
                         @auth
-                        <a href="{{ route('my-dashboard.main') }}"
+                        @if(Auth::user()->role != 'driver' && Auth::user()->role != 'car_owner')
+                            <a href="{{ route('my-dashboard.main') }}"
                             class="flex gap-3 px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" role="menuitem">
                             <div class="flex gap-2 justify-center items-center">
                                 <!-- Dashboard Icon -->
@@ -96,6 +97,7 @@
                                 <h4 class="font-semibold"> My Profile</h4>
                             </div>
                         </a>
+                        @endif
 
                         <form id="user-logout-form" action="{{ route('logout') }}" method="POST" class="hidden">
                             @csrf

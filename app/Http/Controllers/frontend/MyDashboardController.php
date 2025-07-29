@@ -20,6 +20,9 @@ class MyDashboardController extends Controller
         if(!$user) {
             return redirect()->route('login')->with('error', 'Please login first');
         }
+        if ($user->role == 'driver' || $user->role == 'car_owner') {
+            return redirect()->back()->with('warning', 'You are not allowed to view your dashboard.');
+        }
     
         $passenger = Passenger::where('user_id', Auth::user()->id)->first(); 
 
@@ -47,7 +50,7 @@ class MyDashboardController extends Controller
      
 
         // Logic: Only allow cancellation for pending or confirmed bookings
-        if (in_array($booking->status, ['pending', 'completed','rejected'])) {
+        if (in_array($booking->status, ['pending','rejected','booked'])) {
             $booking->delete();
            
             return redirect()->route('my-dashboard.main')->with('success', 'Vehicle booking has deleted.');
@@ -65,10 +68,11 @@ class MyDashboardController extends Controller
       
 
         // Logic: Only allow cancellation for pending or confirmed bookings
-        if (in_array($booking->status, ['pending','completed','rejected'])) {
+        if (in_array($booking->status, ['pending','booked','rejected'])) {
             $booking->delete();
             return redirect()->route('my-dashboard.main')->with('success', 'Driver booking has been deleted');
         }
+
 
         return redirect()->route('my-dashboard.main')->with('error', 'This booking cannot be deleted.');
     }

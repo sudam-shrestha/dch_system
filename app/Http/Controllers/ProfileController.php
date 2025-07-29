@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\ProfileUpdateRequest;
 use App\Models\User;
+use App\Traits\FileUploadTrait;
 use Exception;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -17,11 +18,16 @@ use Illuminate\Support\Str;
 
 class ProfileController extends Controller
 {
+    use FileUploadTrait;
     /**
      * Display the user's profile form.
      */
-    public function edit(Request $request): View
+    public function edit(Request $request)
     {
+        $user = Auth::user();
+          if ($user->role == 'driver' || $user->role == 'car_owner') {
+            return redirect()->back()->with('warning', 'You are not allowed to view your profile.');
+        }
         return view('profile.edit', [
             'user' => $request->user(),
         ]);
@@ -33,41 +39,30 @@ class ProfileController extends Controller
 public function update(ProfileUpdateRequest $request): RedirectResponse
 {
     $user = $request->user();
-    $user->fill($request->validated());
+    // $user->fill($request->validated());
+    $validated = $request->validated();
 
-    if ($request->hasFile('profile_picture')) {
-        // Delete old picture
-        if ($user->profile_picture) {
-            Log::info('Attempting to delete old profile picture: ' . $user->profile_picture);
-            // Check if the path is valid (not a temporary path)
-            if (!str_contains($user->profile_picture, 'AppData\Local\Temp')) {
-                try {
-                    Storage::disk('public')->delete($user->profile_picture);
-                    Log::info('Successfully deleted old profile picture: ' . $user->profile_picture);
-                } catch (\Exception $e) {
-                    Log::error('Failed to delete old profile picture: ' . $user->profile_picture . ' | Error: ' . $e->getMessage());
-                }
-            } else {
-                Log::warning('Skipping deletion of invalid profile picture path: ' . $user->profile_picture);
+   if ($request->hasFile('profile_picture')) {
+            // Upload the new profile picture using the trait
+            $filePath = $this->uploadFile(
+                $request->file('profile_picture'),
+                'profile_pictures',
+                $user->profile_picture // Pass existing file path for deletion
+            );
+
+            if ($filePath) {
+                $validated['profile_picture'] = $filePath; // Store the relative path
             }
         }
 
-        // Upload new picture
-        $file = $request->file('profile_picture');
-        $extension = $file->getClientOriginalExtension();
-        $filename = time() . '_' . Str::random(8) . '.' . $extension;
-        $directory = 'profile_pictures';
+        $user->fill($validated);
 
-        $newPath = $file->storeAs($directory, $filename, 'public');
-        Log::info('Saving new profile picture path: ' . $newPath);
-        $user->profile_picture = $newPath;
-    }
+        if ($user->isDirty('email')) {
+            $user->email_verified_at = null;
+        }
 
-    if ($user->isDirty('email')) {
-        $user->email_verified_at = null;
-    }
-
-    $user->save();
+        $user->save();
+  
 
     return redirect()->route('profile.edit')->with('success', 'Profile updated successfully!');
 }

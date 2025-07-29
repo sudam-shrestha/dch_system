@@ -24,23 +24,40 @@
         {{-- Trips Part --}}
         <div class="flex justify-between w-full">
             {{-- Svg Stars --}}
-            <div class="flex gap-[6px]">
-                @php
-                    $vehicle->rating = round($vehicle->rating);
-                @endphp
-                @for ($i = 0; $i < $vehicle->rating; $i++)
-                    <svg class="block fill-[#F6A926]" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
-                        fill="currentColor" class="bi bi-star-fill" viewBox="0 0 16 16">
-                        <path
-                            d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z" />
-                    </svg>
-                @endfor
-                {{-- End Svg Stars --}}
-                <div class="flex gap-[6px]">
-                    <p class="text-[12px] font-medium text-[#000000]">{{ $vehicle->rating ?? 0 }}</p>
-                    <p class="text-[12px] font-medium text-[#000000]">({{ $vehicle->car_bookings->count() }} trips)</p>
-                </div>
-            </div>
+           <div class="flex gap-[6px]">
+    @php
+        $fullStars = floor($vehicle->rating ?? 0);
+        $hasHalfStar = ($vehicle->rating ?? 0) - $fullStars >= 0.5;
+    @endphp
+    @for ($i = 1; $i <= 5; $i++)
+        @if ($i <= $fullStars)
+            <!-- Full Star -->
+            <svg class="block fill-[#F6A926]" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                <path d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z" />
+            </svg>
+        @elseif ($hasHalfStar && $i == $fullStars + 1)
+            <!-- Half Star -->
+            <span class="relative">
+                <svg class="block fill-[#F6A926] absolute" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" style="clip-path: inset(0 50% 0 0);">
+                    <path d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z" />
+                </svg>
+                <svg class="block fill-none stroke-[#D1D5DB]" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+                    <path d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z" />
+                </svg>
+            </span>
+        @else
+            <!-- Empty Star -->
+            <svg class="block fill-none stroke-[#D1D5DB]" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+                <path d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z" />
+            </svg>
+        @endif
+    @endfor
+    <!-- Rating and Trips -->
+    <div class="flex gap-[6px]">
+        <p class="text-[12px] font-medium text-[#000000]">{{ number_format($vehicle->rating ?? 0, 1) }}</p>
+        <p class="text-[12px] font-medium text-[#000000]">({{ $vehicle->car_bookings->count() }} trips)</p>
+    </div>
+</div>
         </div>
         {{-- End Trips Part --}}
         {{-- Seater and Wheel Drive Part --}}

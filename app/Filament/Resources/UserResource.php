@@ -55,15 +55,22 @@ class UserResource extends Resource
                     ->tel()
                     ->maxLength(255)
                     ->default(null),
+                Forms\Components\Select::make('role')
+                    ->options([
+                        'passenger' => 'Passenger',
+                        'driver' => 'Driver',
+                        'car_owner' => 'Car Owner',
+                    ])
+                    ->required(),
                 Forms\Components\FileUpload::make('profile_picture')
-                    ->required()
+                    
                     ->directory('profile-pictures'),
 
                 Forms\Components\DateTimePicker::make('email_verified_at'),
                 Forms\Components\TextInput::make('password')
                     ->password()
                     ->revealable()
-                    ->required()
+             
                     ->maxLength(255),
         ];
     }
@@ -77,6 +84,8 @@ class UserResource extends Resource
                 Tables\Columns\TextColumn::make('email')
                     ->searchable(),
                 Tables\Columns\TextColumn::make('phone')
+                    ->searchable(),
+                Tables\Columns\TextColumn::make('role')
                     ->searchable(),
                 Tables\Columns\TextColumn::make('email_verified_at')
                     ->dateTime()

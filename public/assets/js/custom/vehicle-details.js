@@ -42,8 +42,7 @@
                 autoplaySpeed: 3000,
                 dots: true,
                
-                prevArrow: '<button type="button" class="absolute top-1/2 -translate-y-1/2 left-[-15px] sm:left-0 z-10 bg-white rounded-full shadow-lg w-10 h-10 flex items-center justify-center hover:bg-gray-100 focus:outline-none"><svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg></button>',
-                nextArrow: '<button type="button" class="absolute top-1/2 -translate-y-1/2 right-[-15px] sm:right-10 z-10 bg-white rounded-full shadow-lg w-10 h-10 flex items-center justify-center hover:bg-gray-100 focus:outline-none"><svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg></button>',
+               
                 responsive: [
                     {
                         breakpoint: 1280,

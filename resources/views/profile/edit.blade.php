@@ -1,18 +1,13 @@
-{{-- File: resources/views/profile/edit.blade.php --}}
-
 <x-frontend-layout>
     <div class="py-12">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             <h1 class="text-3xl font-bold text-gray-800 mb-8 px-4 sm:px-0">Account Settings</h1>
 
             <div x-data="{ 
-                    // Use a UNIQUE key for this page's session storage
-                    activeTab: window.location.hash.substring(1) || sessionStorage.getItem('profileActiveTab') || 'profile',
+                    activeTab: sessionStorage.getItem('profileActiveTab') || 'profile',
                     setActiveTab(tab) {
                         this.activeTab = tab;
-                        // Use the SAME unique key here
                         sessionStorage.setItem('profileActiveTab', tab);
-                        window.location.hash = tab;
                     }
                  }"
                  x-init="() => {
@@ -49,8 +44,7 @@
                 <div class="lg:col-span-3">
                     <div class="space-y-6">
                         <div x-show="activeTab === 'profile'" x-cloak class="p-4 sm:p-8 bg-white shadow sm:rounded-lg"><div class="max-w-xl">@include('profile.partials.update-profile-information-form')</div></div>
-                        <div x-show="activeTab === 'password'" x-cloak class="p-4 sm:p-8 bg-w
-hite shadow sm:rounded-lg"><div class="max-w-xl">@include('profile.partials.update-password-form')</div></div>
+                        <div x-show="activeTab === 'password'" x-cloak class="p-4 sm:p-8 bg-white shadow sm:rounded-lg"><div class="max-w-xl">@include('profile.partials.update-password-form')</div></div>
                         <div x-show="activeTab === 'delete'" x-cloak class="p-4 sm:p-8 bg-white shadow sm:rounded-lg"><div class="max-w-xl">@include('profile.partials.delete-user-form')</div></div>
                     </div>
                 </div>

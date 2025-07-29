@@ -52,15 +52,35 @@
                         class="mt-4 flex flex-wrap items-center justify-between   text-sm text-gray-600 border-b border-gray-200 pb-5">
                         <div class="flex items-center gap-x-6 gap-y-2">
                             <div class="flex items-center gap-1.5">
-                                <div class="flex items-center">
-                                    @for ($i = 1; $i <= 5; $i++) <svg
-                                        class="w-5 h-5 {{ $i <= floor($driver->rating) ? 'text-yellow-400' : 'text-gray-300' }}"
-                                        fill="currentColor" viewBox="0 0 20 20">
-                                        <path
-                                            d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
-                                        </svg>
-                                        @endfor
-                                </div>
+                               <div class="flex items-center">
+    @php
+        $fullStars = floor($driver->rating);
+        $hasHalfStar = $driver->rating - $fullStars >= 0.5;
+    @endphp
+    @for ($i = 1; $i <= 5; $i++)
+        @if ($i <= $fullStars)
+            <!-- Full Star -->
+            <svg class="w-5 h-5 text-yellow-500" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
+            </svg>
+        @elseif ($hasHalfStar && $i == $fullStars + 1)
+            <!-- Half Star -->
+            <span class="relative">
+                <svg class="w-5 h-5 text-yellow-500 absolute" fill="currentColor" viewBox="0 0 20 20" style="clip-path: inset(0 50% 0 0);">
+                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
+                </svg>
+                <svg class="w-5 h-5 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 20 20">
+                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
+                </svg>
+            </span>
+        @else
+            <!-- Empty Star -->
+            <svg class="w-5 h-5 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 20 20">
+                <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
+            </svg>
+        @endif
+    @endfor
+</div>
                                 <span class="font-bold text-base text-gray-700">{{ number_format($driver->rating, 1)
                                     }}</span>
                                 <span class="text-gray-500">Rating</span>
@@ -393,29 +413,44 @@
         </div>
 
         <!-- Customer Review Slider Section -->
-        <div class="mt-16">
-            <h2 class="text-3xl font-bold text-center text-gray-800 mb-8">Customer <span
-                    class="text-primary">Reviews</span></h2>
-            <div class="relative px-8">
-                <!-- Unique ID for the driver review slider -->
-                <div id="driver-review-slider">
-                    {{-- CORRECTED: The controller now loads 'reviews.passenger' so this works --}}
-                    {{-- @forelse ($driver->reviews as $review)
-                    <div class="px-3">
-                        <div class="bg-white rounded-lg shadow-md p-6 h-full flex flex-col">
-                            <p class="text-gray-600 text-sm flex-grow">"{{ $review->comment }}"</p>
-                            <div class="mt-4 pt-4 border-t border-gray-200">
-                                <h3 class="font-semibold text-gray-800">{{ $review->passenger->name }}</h3>
-                                <p class="text-xs text-gray-500">{{ $review->created_at->format('M d, Y') }}</p>
-                            </div>
-                        </div>
-                    </div>
-                    @empty
-                    <p class="text-center text-gray-500">No reviews yet for this driver.</p>
-                    @endforelse --}}
+   <section class="py-16 px-4 sm:px-10 bg-gray-50 relative">
+    <h2 class="text-3xl font-bold text-center text-gray-800 mb-8">Recent <span class="text-blue-600">Reviews</span></h2>
+    <div id="driver-review-slider" class="review-slider mt-8">
+        @forelse ($driver_feedbacks as $review)
+        <div class="px-2 py-4">
+            <div class="bg-white rounded-lg shadow-md p-6 text-center border border-gray-100 hover:shadow-lg transition-shadow duration-300">
+                <div class="inline-block p-2 bg-blue-100 rounded-full mb-4">
+                   <img class="h-16 w-16 rounded-full object-cover" 
+                         src="{{ $review->passenger->user->profile_picture ? Storage::url($review->passenger->user->profile_picture) : 'https://i.pravatar.cc/80?u=' . $review->passenger->id }}" 
+                         alt="{{ $review->passenger->name }}">
                 </div>
+                <h3 class="text-lg font-semibold text-gray-800">{{ $review->passenger->name }}</h3>
+                <div class="flex justify-center my-3">
+                    <span class="text-yellow-400 text-lg">
+    @php
+        $fullStars = floor($review->rating); // Integer part (e.g., 4 for 4.5)
+        $hasHalfStar = $review->rating - $fullStars >= 0.5; // True if decimal >= 0.5
+    @endphp
+    @for ($i = 1; $i <= 5; $i++)
+        @if ($i <= $fullStars)
+            ★
+        @elseif ($hasHalfStar && $i == $fullStars + 1)
+            ⯪
+        @else
+            ☆
+        @endif
+    @endfor
+</span>
+                </div>
+                <p class="text-gray-600 text-sm leading-relaxed">"{{ $review->message }}"</p>
+                <p class="text-xs text-gray-500 mt-4">{{ $review->created_at->format('M d, Y') }}</p>
             </div>
         </div>
+        @empty
+        <p class="text-center text-gray-500 text-lg">No reviews yet for this driver.</p>
+        @endforelse
+    </div>
+</section>
 
     </section>
 
@@ -423,7 +458,36 @@
     @push('scripts')
    
    
-
+<script>
+$(document).ready(function(){
+    $('#driver-review-slider').slick({
+        slidesToShow: 3,
+        slidesToScroll: 1,
+        autoplay: true,
+        autoplaySpeed: 3000,
+        arrows: true,
+        dots: true,
+        infinite: true,
+        pauseOnHover: true,
+        responsive: [
+            {
+                breakpoint: 1024,
+                settings: {
+                    slidesToShow: 2,
+                    slidesToScroll: 1
+                }
+            },
+            {
+                breakpoint: 640,
+                settings: {
+                    slidesToShow: 1,
+                    slidesToScroll: 1
+                }
+            }
+        ]
+    });
+});
+</script>
  
 
     <script>

@@ -19,7 +19,9 @@ class RecaptchaResource extends Resource
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
 
-    protected static ?string $navigationGroup = 'Settings';
+    protected static ?string $navigationGroup = 'Media Management';
+
+    protected static ?string $navigationLabel = 'Recaptcha Configuration';
     
     public static function getNavigationBadge(): ?string
     {

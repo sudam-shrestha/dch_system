@@ -248,22 +248,39 @@ input[type=number] {
     padding: 1px;
 }
 
- .slick-arrow.custom-slick-arrow {
-                position: absolute;
-                top: 50%;
-                transform: translateY(-50%);
-                z-index: 10;
-                background-color: white;
-                border-radius: 9999px;
-                padding: 0.5rem;
-                box-shadow: 0 2px 5px rgba(0,0,0,0.15);
-                border: 1px solid #e5e7eb;
-            }
-            .slick-arrow.custom-slick-arrow:hover {
-                background-color: #f3f4f6;
-            }
-            .slick-prev.custom-slick-arrow { left: -25px; }
-            .slick-next.custom-slick-arrow { right: -25px; }
+/* Custom styles for Slick Slider arrows and dots */
+.slick-prev, .slick-next {
+    z-index: 10;
+    width: 40px;
+    height: 40px;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 50%;
+}
+.slick-prev:before, .slick-next:before {
+    font-size: 24px;
+    color: #ffffff;
+}
+.slick-prev {
+    left: -50px;
+}
+.slick-next {
+    right: -50px;
+}
+.slick-dots li button:before {
+    font-size: 12px;
+    color: #ccc;
+}
+.slick-dots li.slick-active button:before {
+    color: #2563eb;
+}
+@media (max-width: 640px) {
+    .slick-prev {
+        left: 10px;
+    }
+    .slick-next {
+        right: 10px;
+    }
+}
 
 
 .vehicle-description {

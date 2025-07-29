@@ -21,7 +21,9 @@ class MailSettingResource extends Resource
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
 
-    protected static ?string $navigationGroup = 'Settings';
+    protected static ?string $navigationGroup = 'Media Management';
+
+    protected static ?string $navigationLabel = 'Mail Configuration';
     public static function getNavigationBadge(): ?string
     {
         return static::getModel()::count();
