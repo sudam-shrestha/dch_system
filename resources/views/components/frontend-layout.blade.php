@@ -28,6 +28,7 @@
     @stack('styles')
 
   {{-- <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script> --}}
+ <script src="https://www.google.com/recaptcha/api.js"></script>
 
 
 </head>
@@ -47,5 +48,11 @@
      
      <script src="{{ asset('assets/js/jquery-validation/dist/jquery.validate.min.js') }}"></script>
 <script src="{{ asset('assets/js/jquery-validation/dist/additional-methods.min.js') }}"></script>
+ <script>
+   function onSubmit(token) {
+     document.getElementById("demo-form").submit();
+   }
+ </script>
+
 </body>
 </html>
