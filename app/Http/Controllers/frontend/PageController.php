@@ -11,6 +11,7 @@ use App\Models\Feedback;
 use App\Models\HomePage;
 use App\Models\Passenger;
 use App\Models\TermPolicy;
+use App\Models\Testimonial;
 use App\Models\User;
 use App\Models\Vehicle;
 use App\Models\VehicleReview;
@@ -30,7 +31,8 @@ class PageController extends Controller
         }])->limit(6)->get();
         $home_page = HomePage::with('whyUs')->first();
         $faqs = Faq::where('is_active', 1)->get();
-        return view('welcome', compact('featured_rides', 'featured_drivers', 'faqs', 'home_page'));
+        $testimonials = Testimonial::all();
+        return view('welcome', compact('featured_rides', 'featured_drivers', 'faqs', 'home_page', 'testimonials'));
     }
     public function terms_conditions()
     {

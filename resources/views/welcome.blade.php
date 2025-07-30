@@ -1,13 +1,13 @@
 <x-frontend-layout>
 
-   <x-home.hero-section />
+   <x-home.hero-section :home_page="$home_page" />
 
 {{-- Features Rides Start --}}
  <x-home.featured-rides :featured_rides="$featured_rides"/> 
 {{-- Features Rides End --}}
 
     {{-- Why choose Us start --}}
-    <x-home.why-choose-us /> 
+    <x-home.why-choose-us  :home_page="$home_page"/> 
  {{-- Why choose Us End --}}
 
  {{-- Featured drivers --}}
@@ -15,11 +15,11 @@
  {{-- End featured Drivers --}}
 
  {{-- Start Testimonials --}}
-<x-home.testimonials />
+<x-home.testimonials :testimonials="$testimonials" />
  {{-- End Testimonials --}}
 
  {{-- Register CTA Start --}}
-    <x-home.register-cta />
+    <x-home.register-cta :home_page="$home_page" />
  {{-- Register CTA End --}}
 
  {{-- Start Faq --}}

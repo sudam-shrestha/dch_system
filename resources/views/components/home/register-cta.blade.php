@@ -1,4 +1,4 @@
-  
+  @props(['home_page'])
     <section class="py-10 selection:bg-[var(--primary)] selection:text-white">
         <div class="container mx-auto px-6">
             <div class="border-2 border-primary rounded-2xl p-2">
@@ -6,9 +6,9 @@
                     <div class="flex flex-col lg:flex-row items-center justify-between">
                         <!-- Text Content -->
                         <div class="lg:w-1/2 text-white text-center lg:text-left mb-8 lg:mb-0 z-10">
-                            <h2 class="text-4xl font-bold mb-4">Register Today & Start Earning!</h2>
+                            <h2 class="text-4xl font-bold mb-4">{{ $home_page->register_cta_title ?? 'Register Now' }}</h2>
                             <p class="mb-8 opacity-90">
-                                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam.
+                                {!! $home_page->register_cta_description ?? 'We offer wide range of cars and drivers that suits your needs.' !!}
                             </p>
                             <div class="flex justify-center lg:justify-start space-x-4">
                                 <a href="#" class="bg-white text-primary font-bold py-3 px-8 rounded-lg shadow-md hover:bg-gray-100 transition duration-300">Contact Us</a>
@@ -18,7 +18,7 @@
 
                         <!-- Car Image -->
                         <div class="lg:w-1/2 flex justify-center lg:justify-end z-10">
-                            <img src="{{ asset('images/register-cta.png') }}" alt="White Pickup Truck" class="w-full max-w-lg">
+                            <img src="{{ Storage::url($home_page->register_cta_image) }}" alt="White Pickup Truck" class="w-full max-w-lg">
                         </div>
                     </div>
                     

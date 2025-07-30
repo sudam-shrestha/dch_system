@@ -75,8 +75,11 @@ class TestimonialResource extends Resource
                 Tables\Columns\TextColumn::make('rating')
                     ->numeric()
                     ->sortable(),
-                Tables\Columns\ToggleColumn::make('status')
-                    ->boolean(),
+                 Tables\Columns\ToggleColumn::make('status')
+                    ->onIcon('heroicon-o-check-circle')
+                    ->offIcon('heroicon-o-x-circle')
+                    ->onColor('primary')
+                    ->offColor('gray'),
                 Tables\Columns\TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()
