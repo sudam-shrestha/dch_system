@@ -1,4 +1,4 @@
-<section class="py-5 lg:pb-[268px] selection:bg-[var(--primary)] selection:text-white  ">
+<section class="py-5 lg:pb-[268px] bg-white selection:bg-[var(--primary)] selection:text-white  ">
 
     <div class="grid grid-cols-1 lg:grid-cols-3">
 
@@ -28,13 +28,13 @@
             <!-- Feature 1: 24 Hour Support -->
             <div class="flex items-start gap-4 lg:w-[452px] lg:pr-14">
                 <div
-                    class="flex-shrink-0 flex items-center justify-center p-2 w-10 h-10 bg-primary rounded-md shadow-sm">
+                    class="flex-shrink-0 text-lg text-white flex items-center justify-center p-2 w-10 h-10 bg-primary rounded-md shadow-sm">
                     {{-- <svg class="block fill-white" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
                         fill="currentColor" class="bi bi-telephone-fill" viewBox="0 0 16 16">
                         <path fill-rule="evenodd"
                             d="M1.885.511a1.745 1.745 0 0 1 2.61.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.68.68 0 0 0 .178.643l2.457 2.457a.68.68 0 0 0 .644.178l2.189-.547a1.75 1.75 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.6 18.6 0 0 1-7.01-4.42 18.6 18.6 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877z" />
                     </svg> --}}
-                    <i class="fa-solid fa-phone text-lg text-white"></i>
+                    <i class="fa-solid fa-phone "></i>
                     {{-- <img src="{{ asset('icons/phone.png') }}" alt="phone-icon"> --}}
                 </div>
                 <div >

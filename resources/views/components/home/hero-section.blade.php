@@ -1,11 +1,14 @@
-<section class="mt-10 md:mt-[129px]  selection:bg-[var(--primary)] selection:text-white">
-    <div class="hero-section grid md:grid-cols-2 ">
-        <div class="ml-16  order-last md:order-first flex justify-center flex-col">
-            <p class="font-bold text-[32px] sm:text-[38px] md:text-[48px]  whitespace-wrap  ">Find <span
+<section class="mt-10 md:mt-[60px] selection:bg-[var(--primary)] selection:text-white">
+    <div class="hero-section grid md:grid-cols-2 items-center">
+        <!-- Left Column: Text Content (Unchanged) -->
+        <div class="ml-4 md:ml-16 order-last md:order-first flex justify-center flex-col">
+            <p class="font-bold text-[32px] sm:text-[38px] md:text-[48px] whitespace-wrap">Find <span
                     class="text-primary">Cars,Drivers and
                     Passenger</span> at same place</p>
-            <p class="mt-4 whitespace-wrap font-normal text-[18px] ">We offer wide range of cars and drivers that suits your needs. </p>
-            <p class="mb-4 whitespace-wrap font-normal text-[18px] ">Best fit for weekends , business ends or eventure</p>
+            <p class="mt-4 whitespace-wrap font-normal text-[18px]">We offer wide range of cars and drivers that suits
+                your needs. </p>
+            <p class="mb-4 whitespace-wrap font-normal text-[18px]">Best fit for weekends , business ends or eventure
+            </p>
             <div class="text-white py-10 flex flex-row gap-2">
                 @auth
                 <x-main-button class=" !h-[47px]">
@@ -40,9 +43,31 @@
                 @endauth
             </div>
         </div>
-        <div class="order-first md:order-last  ">
-            <img class="w-full h-auto " src="{{ asset('images/header_car.png') }}" alt="{{ __('Hero Image') }}">
-        </div>
 
+        <!-- Right Column: Image Slider - FINAL STABLE VERSION -->
+        <div class="order-first md:order-last overflow-hidden">
+            <div class="hero-image-slider md:-mr-32">
+                
+              
+                
+                <!-- Slide 2 -->
+                <div>
+                    <div class="aspect-w-4 aspect-h-3">
+                        <img class="w-full h-full object-cover" 
+                             src="{{ asset('images/header_car.png') }}" alt="Sedan Car">
+                    </div>
+                </div>
+                  <!-- Slide 1 -->
+                <div>
+                    <div class="aspect-w-4 aspect-h-3">
+                        <img class="w-full h-full object-cover" 
+                             src="{{ asset('images/front-car1.png') }}" alt="Mahindra Scorpio SUV">
+                    </div>
+                </div>
+               
+                
+
+            </div>
+        </div>
     </div>
 </section>

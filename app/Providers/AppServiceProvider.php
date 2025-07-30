@@ -8,6 +8,8 @@ use App\Models\AboutTeamMember;
 use App\Models\CarBooking;
 use App\Models\Company;
 use App\Models\Driver;
+use App\Models\HomePage;
+use App\Models\Testimonial;
 use App\Models\User;
 use App\Models\Vehicle;
 use App\Observers\AboutPageObserver;
@@ -15,6 +17,8 @@ use App\Observers\AboutTeamMemberObserver;
 use App\Observers\BookingObserver;
 use App\Observers\CompanyObserver;
 use App\Observers\DriverObserver;
+use App\Observers\HomePageObserver;
+use App\Observers\TestimonialObserver;
 use App\Observers\UserObserver;
 use App\Observers\VehicleObserver;
 use Filament\Facades\Filament;
@@ -44,7 +48,8 @@ class AppServiceProvider extends ServiceProvider
         Driver::observe(DriverObserver::class);
         User::observe(UserObserver::class);
         AboutPage::observe(AboutPageObserver::class);
-        AboutTeamMember::observe(AboutTeamMemberObserver::class);
+        HomePage::observe(HomePageObserver::class);
+        Testimonial::observe(TestimonialObserver::class);
 
         Filament::registerNavigationGroups([
             NavigationGroup::make('User Management')->icon('heroicon-o-users'),

@@ -8,6 +8,7 @@ use App\Models\Driver;
 use App\Models\DriverBooking;
 use App\Models\Faq;
 use App\Models\Feedback;
+use App\Models\HomePage;
 use App\Models\Passenger;
 use App\Models\TermPolicy;
 use App\Models\User;
@@ -20,14 +21,16 @@ class PageController extends Controller
 {
     public function home()
     {
+
         $featured_rides = Vehicle::orderBy('created_at', 'desc')->with(['car_bookings' => function ($query) {
             $query->where('status', 'completed');
         }])->limit(6)->get();
         $featured_drivers = Driver::orderBy('created_at', 'desc')->where('status', '!=', 'inactive')->with(['driver_bookings' => function ($query) {
             $query->where('status', 'completed');
         }])->limit(6)->get();
+        $home_page = HomePage::with('whyUs')->first();
         $faqs = Faq::where('is_active', 1)->get();
-        return view('welcome', compact('featured_rides', 'featured_drivers', 'faqs'));
+        return view('welcome', compact('featured_rides', 'featured_drivers', 'faqs', 'home_page'));
     }
     public function terms_conditions()
     {

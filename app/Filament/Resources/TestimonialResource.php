@@ -2,9 +2,9 @@
 
 namespace App\Filament\Resources;
 
-use App\Filament\Resources\AboutTeamMemberResource\Pages;
-use App\Filament\Resources\AboutTeamMemberResource\RelationManagers;
-use App\Models\AboutTeamMember;
+use App\Filament\Resources\TestimonialResource\Pages;
+use App\Filament\Resources\TestimonialResource\RelationManagers;
+use App\Models\Testimonial;
 use Filament\Forms;
 use Filament\Forms\Components\Section;
 use Filament\Forms\Form;
@@ -14,12 +14,15 @@ use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
 
-class AboutTeamMemberResource extends Resource
+class TestimonialResource extends Resource
 {
-    protected static ?string $model = AboutTeamMember::class;
+    protected static ?string $model = Testimonial::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
-     protected static ?string $navigationGroup = 'Page Management';
+
+    protected static ?string $navigationGroup = 'Settings';
+
+  
     public static function getNavigationBadge(): ?string
     {
         return static::getModel()::count();
@@ -28,34 +31,37 @@ class AboutTeamMemberResource extends Resource
     {
         return 'primary';
     }
+
     public static function form(Form $form): Form
     {
         return $form
             ->schema([
-                Section::make('About Team Member Details')
-                    ->columns(2)
-                    ->schema(self::getAboutTeamMemberFormSchema())
-
-
+               Section::make('Testimonial Details')
+               ->columns(2)
+               ->schema(self::getTestimonialFormSchema())
             ]);
     }
-    public static function getAboutTeamMemberFormSchema()
+    public static function getTestimonialFormSchema()
     {
         return [
-            // Forms\Components\TextInput::make('about_page_id')
-            //         ->numeric()
-            //         ->default(null),
-            Forms\Components\TextInput::make('name')
+            
+                    Forms\Components\TextInput::make('name')
                     ->maxLength(255)
                     ->default(null),
-                Forms\Components\TextInput::make('position')
-                    ->maxLength(255)
+                    Forms\Components\TextInput::make('rating')
+                    ->numeric()
                     ->default(null),
                 Forms\Components\FileUpload::make('image')
-                    ->image()
-                    ->directory('team-member-images')
+                    
+                    ->columnSpanFull()
+                    ->directory('testimonials'),
+              
+                Forms\Components\Textarea::make('message')
                     ->columnSpanFull(),
-                
+                Forms\Components\Toggle::make('status')
+                    ->required()
+                    ->default(true),
+               
         ];
     }
 
@@ -63,14 +69,14 @@ class AboutTeamMemberResource extends Resource
     {
         return $table
             ->columns([
-                Tables\Columns\TextColumn::make('about_page_id')
-                    ->numeric()
-                    ->sortable(),
-                Tables\Columns\ImageColumn::make('image'),
                 Tables\Columns\TextColumn::make('name')
                     ->searchable(),
-                Tables\Columns\TextColumn::make('position')
-                    ->searchable(),
+                Tables\Columns\ImageColumn::make('image'),
+                Tables\Columns\TextColumn::make('rating')
+                    ->numeric()
+                    ->sortable(),
+                Tables\Columns\ToggleColumn::make('status')
+                    ->boolean(),
                 Tables\Columns\TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()
@@ -103,9 +109,9 @@ class AboutTeamMemberResource extends Resource
     public static function getPages(): array
     {
         return [
-            'index' => Pages\ListAboutTeamMembers::route('/'),
-            'create' => Pages\CreateAboutTeamMember::route('/create'),
-            'edit' => Pages\EditAboutTeamMember::route('/{record}/edit'),
+            'index' => Pages\ListTestimonials::route('/'),
+            'create' => Pages\CreateTestimonial::route('/create'),
+            'edit' => Pages\EditTestimonial::route('/{record}/edit'),
         ];
     }
 }

@@ -92,6 +92,7 @@ class AboutPageResource extends Resource
            
             Repeater::make('services')
                 ->relationship('services')
+                ->grid(2)
                 ->label('Services')
                 ->schema([
                     Forms\Components\TextInput::make('title')
@@ -101,6 +102,22 @@ class AboutPageResource extends Resource
                     Forms\Components\Textarea::make('svg')
                         ->maxLength(255)
                         ->default(null),
+                ])->columnSpanFull(),
+                Forms\Components\Repeater::make('team_members')
+                ->relationship('teamMembers')
+                ->grid(2)
+                ->label('Team Members')
+                ->schema([
+                     Forms\Components\TextInput::make('name')
+                    ->maxLength(255)
+                    ->default(null),
+                Forms\Components\TextInput::make('position')
+                    ->maxLength(255)
+                    ->default(null),
+                Forms\Components\FileUpload::make('image')
+                    
+                    ->directory('team-member-images')
+                    ->columnSpanFull(),
                 ])->columnSpanFull(),
         ];
     }

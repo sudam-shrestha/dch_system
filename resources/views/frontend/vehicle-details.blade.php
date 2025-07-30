@@ -243,7 +243,7 @@
 
                 <div class="bg-white rounded-xl shadow-lg border border-gray-200 overflow-hidden">
                     <div class="bg-primary text-white text-center py-4">
-                        <h2 class="text-xl font-bold">Booking Form</h2>
+                        <h2 class="text-xl font-bold">Vehicle Booking Form</h2>
 
                     </div>
 
