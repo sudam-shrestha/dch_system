@@ -25,7 +25,10 @@
  {{-- Start Faq --}}
     <x-home.faq-section :faqs="$faqs"/>
  {{-- End Faq --}}
-     
+
+ {{-- Start Contact --}}
+    <x-home.contact />
+     {{-- End Contact --}}
 @push('scripts')
 
 <script>

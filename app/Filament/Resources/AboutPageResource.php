@@ -55,6 +55,8 @@ class AboutPageResource extends Resource
                 ->default(null),
             Forms\Components\RichEditor::make('description')
                 ->columnSpanFull(),
+            Forms\Components\FileUpload::make('image')
+               ->directory('about-image'),
             Forms\Components\TextInput::make('vision_title')
                 ->maxLength(255)
                 ->default(null),
@@ -100,7 +102,7 @@ class AboutPageResource extends Resource
                     Forms\Components\Textarea::make('description')
                         ->columnSpanFull(),
                     Forms\Components\Textarea::make('svg')
-                        ->maxLength(255)
+                    ->label('Icon')
                         ->default(null),
                 ])->columnSpanFull(),
                 Forms\Components\Repeater::make('team_members')
@@ -151,13 +153,8 @@ class AboutPageResource extends Resource
                     ->searchable(),
                 Tables\Columns\TextColumn::make('CEO_title')
                     ->searchable(),
-                Tables\Columns\ImageColumn::make('team_member_image'),
-                Tables\Columns\TextColumn::make('team_member_name')
-                    ->searchable(),
-                Tables\Columns\TextColumn::make('team_member_position')
-                    ->searchable(),
-                Tables\Columns\TextColumn::make('service_svg')
-                    ->searchable(),
+             
+               
                 Tables\Columns\TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()
@@ -171,10 +168,12 @@ class AboutPageResource extends Resource
                 //
             ])
             ->actions([
+                Tables\Actions\ViewAction::make(),
                 Tables\Actions\EditAction::make(),
             ])
             ->bulkActions([
                 Tables\Actions\BulkActionGroup::make([
+                 
                     Tables\Actions\DeleteBulkAction::make(),
                 ]),
             ]);

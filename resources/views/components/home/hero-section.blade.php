@@ -1,5 +1,5 @@
 @props(['home_page'])
-<section class="mt-10 md:mt-[100px] selection:bg-[var(--primary)] selection:text-white">
+<section class="mt-10 md:mt-[60px] selection:bg-[var(--primary)] selection:text-white">
     <div class="hero-section grid md:grid-cols-2 items-center">
         <!-- Left Column: Text Content (Unchanged) -->
         <div class="ml-4 md:ml-16 order-last md:order-first flex justify-center flex-col">

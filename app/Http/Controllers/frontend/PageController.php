@@ -3,7 +3,12 @@
 namespace App\Http\Controllers\frontend;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\ContactRequest;
+use App\Mail\ContactMail;
+use App\Models\AboutPage;
+use App\Models\Admin;
 use App\Models\CarBooking;
+use App\Models\Contact;
 use App\Models\Driver;
 use App\Models\DriverBooking;
 use App\Models\Faq;
@@ -17,6 +22,7 @@ use App\Models\Vehicle;
 use App\Models\VehicleReview;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Mail;
 
 class PageController extends Controller
 {
@@ -52,7 +58,8 @@ class PageController extends Controller
     }
     public function about_us()
     {
-        return view('frontend.about-us');
+        $about = AboutPage::with('services', 'teamMembers')->first();
+        return view('frontend.about-us', compact('about'));
     }
     public function vehicle_details(Vehicle $vehicle)
     {
@@ -113,5 +120,27 @@ class PageController extends Controller
             'passenger' => $passenger,
             'driver_feedbacks' => $driver_feedbacks
         ]);
+    }
+    public function contact_us(ContactRequest $request)
+    {
+        $validated = $request->validated();
+        $contact = new Contact();
+        $contact->first_name = $validated['first_name'];
+        $contact->last_name = $validated['last_name'];
+        $contact->email = $validated['email'];
+        $contact->message = $validated['message'];
+        $contact->save();
+        $mailData = [
+            'first_name' => $validated['first_name'],
+            'last_name' => $validated['last_name'],
+            'email' => $validated['email'],
+            'message' => $validated['message'],
+        ];
+        foreach (Admin::all() as $admin) {
+            Mail::to($admin->email)->send(new ContactMail($mailData));
+        }
+       
+        return redirect()->route('home')->with('success', 'Your message has been sent successfully!');
+        
     }
 }

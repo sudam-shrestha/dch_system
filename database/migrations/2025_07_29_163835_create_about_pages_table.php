@@ -16,6 +16,7 @@ return new class extends Migration
             $table->string('title')->nullable();
             $table->string('sub_title')->nullable();
             $table->longText('description')->nullable();
+            $table->string('image')->nullable();
             $table->string('vision_title')->nullable();
             $table->longText('vision_description')->nullable();
             $table->integer('years_of_services')->nullable();

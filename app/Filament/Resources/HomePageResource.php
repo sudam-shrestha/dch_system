@@ -101,6 +101,7 @@ class HomePageResource extends Resource
             Textarea::make('description')
             ->required(),
             Textarea::make('svg')
+            ->label('Icon')
             ->required()
                     ])->columnSpanFull()
         ];
@@ -118,7 +119,7 @@ class HomePageResource extends Resource
                     ->searchable(),
                 Tables\Columns\TextColumn::make('register_cta_title')
                     ->searchable(),
-                Tables\Columns\ImageColumn::make('rehgister_cta_image'),
+                Tables\Columns\ImageColumn::make('register_cta_image'),
                 Tables\Columns\TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()
@@ -132,6 +133,7 @@ class HomePageResource extends Resource
                 //
             ])
             ->actions([
+                Tables\Actions\ViewAction::make(),
                 Tables\Actions\EditAction::make(),
             ])
             ->bulkActions([

@@ -39,8 +39,7 @@ Route::get('/vehicle-details/{vehicle:slug}',[PageController::class,'vehicle_det
 Route::post('/vehicle-booking/store',[ReserveController::class,'vehicle_booking_store'])->name('vehicle-booking.store');
 Route::post('/driver-booking/store',[ReserveController::class,'driver_booking_store'])->name('driver-booking.store');
 Route::get('driver-details/{driver:slug}',[PageController::class,'driver_details'])->name('driver.details');
-
 Route::get('/my-dashboard',[MyDashboardController::class,'dashboard'])->name('my-dashboard.main');
-
 Route::post('/my-bookings/car/{booking}/cancel', [MyDashboardController::class, 'cancelCarBooking'])->name('car-booking.cancel');
 Route::post('/my-bookings/driver/{booking}/cancel', [MyDashboardController::class, 'cancelDriverBooking'])->name('driver-booking.cancel');
+Route::post('/contact-us', [PageController::class, 'contact_us'])->name('contact-us');

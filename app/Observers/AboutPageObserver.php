@@ -19,6 +19,12 @@ class AboutPageObserver
             Storage::disk('public')->delete($aboutPage->getOriginal('CEO_image'));
             Log::info('Deleted old CEO image: ' . $aboutPage->getOriginal('CEO_image'));
         }
+        // Handle about image updates
+        if ($aboutPage->isDirty('about-image') && $aboutPage->getOriginal('about-image')) {
+            Storage::disk('public')->delete($aboutPage->getOriginal('about-image'));
+            Log::info('Deleted old about about-image: ' . $aboutPage->getOriginal('about-image'));
+        }
+
 
         // Handle team member image updates
         foreach ($aboutPage->teamMembers as $teamMember) {
@@ -38,6 +44,12 @@ class AboutPageObserver
         if ($aboutPage->CEO_image) {
             Storage::disk('public')->delete($aboutPage->CEO_image);
             Log::info('Deleted CEO image on record deletion: ' . $aboutPage->CEO_image);
+        }
+
+        // Handle about image deletion
+        if ($aboutPage->image) {
+            Storage::disk('public')->delete($aboutPage->image);
+            Log::info('Deleted about image on record deletion: ' . $aboutPage->image);
         }
 
         // Handle team member image deletions
