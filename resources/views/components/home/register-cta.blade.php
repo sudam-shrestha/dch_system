@@ -1,7 +1,7 @@
   @props(['home_page'])
-    <section class="py-10 selection:bg-[var(--primary)] selection:text-white">
-        <div class="container mx-auto px-6">
-            <div class="border-2 border-primary rounded-2xl p-2">
+    <section class=" py-0 md:py-10 selection:bg-[var(--primary)] selection:text-white">
+        <div class="container mx-auto px-1">
+            <div class="border-2 border-primary rounded-2xl ">
                 <div class="bg-primary rounded-2xl p-8 md:p-12 relative overflow-hidden">
                     <div class="flex flex-col lg:flex-row items-center justify-between">
                         <!-- Text Content -->
@@ -11,8 +11,8 @@
                                 {!! $home_page->register_cta_description ?? 'We offer wide range of cars and drivers that suits your needs.' !!}
                             </p>
                             <div class="flex justify-center lg:justify-start space-x-4">
-                                <a href="#" class="bg-white text-primary font-bold py-3 px-8 rounded-lg shadow-md hover:bg-gray-100 transition duration-300">Contact Us</a>
-                                <a href="#" class="bg-white text-primary font-bold py-3 px-8 rounded-lg shadow-md hover:bg-gray-100 transition duration-300">Register Now</a>
+                                <a href="#contact" class="bg-white text-primary font-bold py-2 md:py-3 px-4 md:px-8 rounded-lg shadow-md hover:bg-gray-100 transition duration-300 whitespace-wrap">Contact Us</a>
+                                <a href="{{ route('register') }}" class="bg-white text-primary font-bold py-2 md:py-3 px-4 md:px-8 rounded-lg shadow-md hover:bg-gray-100 transition duration-300 whitespace-wrap">Register Now</a>
                             </div>
                         </div>
 

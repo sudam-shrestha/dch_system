@@ -78,7 +78,7 @@ $(document).ready(function(){
             autoplay: true,
             autoplaySpeed: 3000,
             arrows: false,
-            dots: false,
+            dots: true,
             pauseOnHover: true,
             responsive: [
               {

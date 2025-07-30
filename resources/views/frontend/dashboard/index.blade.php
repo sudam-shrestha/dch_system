@@ -64,7 +64,7 @@
                                         </div>
                                     </div>
                                     <div class="bg-gray-50 px-5 py-3 flex justify-between items-center">
-                                        <div class="text-lg font-bold text-gray-700">Est. ${{ number_format($booking->final_amount ?? $booking->estimated_amount, 2) }}</div>
+                                        <div class="text-lg font-bold text-gray-700">Amount. ${{ number_format($booking->final_amount ?? '0', 2) }}</div>
                                         @if(in_array($booking->status, ['pending', 'booked' ,'rejected']))
                                             <form id="cancel-car-form-{{ $booking->id }}" method="POST" action="{{ route('car-booking.cancel', $booking->id) }}">@csrf<button type="button" @click.prevent="$dispatch('open-confirm-modal', { formId: 'cancel-car-form-{{ $booking->id }}', title: 'Cancel Vehicle Booking', message: 'Are you sure you want to cancel this booking?' })" class="text-sm font-medium text-red-600 hover:text-red-800 transition-colors">Cancel Booking</button></form>
                                         @endif
@@ -73,6 +73,9 @@
                             @empty
                                 <div class="lg:col-span-2 text-center py-16 px-6 bg-white rounded-lg shadow-md border-2 border-dashed"><svg class="mx-auto h-16 w-16 text-gray-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg><h3 class="mt-4 text-xl font-medium text-gray-900">No Vehicle Bookings</h3><p class="mt-1 text-sm text-gray-500">You haven't booked any vehicles yet. Let's find one!</p><div class="mt-6"><a href="{{ route('home') }}" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-primary hover:bg-primary-dark">Browse Vehicles</a></div></div>
                             @endforelse
+                        </div>
+                         <div class="mt-5">
+                            {{ $carBookings->links() }}
                         </div>
                     </div>
 
@@ -114,7 +117,7 @@
                                         </div>
                                     </div>
                                     <div class="bg-gray-50 px-5 py-3 flex justify-between items-center">
-                                        <div class="text-lg font-bold text-gray-700">Est. ${{ number_format($booking->amount ?? $booking->estimated_amount, 2) }}</div>
+                                        <div class="text-lg font-bold text-gray-700">Amount. ${{ number_format($booking->amount ?? "0", 2) }}</div>
                                         @if(in_array($booking->status, ['pending','rejected']))
                                             <form id="cancel-driver-form-{{ $booking->id }}" method="POST" action="{{ route('driver-booking.cancel', $booking->id) }}">@csrf<button type="button" @click.prevent="$dispatch('open-confirm-modal', { formId: 'cancel-driver-form-{{ $booking->id }}', title: 'Cancel Driver Booking', message: 'Are you sure you want to cancel this booking?' })" class="text-sm font-medium text-red-600 hover:text-red-800 transition-colors">Cancel Booking</button></form>
                                         @endif
@@ -123,6 +126,9 @@
                             @empty
                                 <div class="lg:col-span-2 text-center py-16 px-6 bg-white rounded-lg shadow-md border-2 border-dashed"><svg class="mx-auto h-16 w-16 text-gray-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg><h3 class="mt-4 text-xl font-medium text-gray-900">No Driver Bookings</h3><p class="mt-1 text-sm text-gray-500">You haven't booked any personal drivers yet.</p><div class="mt-6"><a href="{{ route('home') }}" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-primary hover:bg-primary-dark">Find a Driver</a></div></div>
                             @endforelse
+                        </div>
+                        <div class="mt-5">
+                            {{ $driverBookings->links() }}
                         </div>
                     </div>
                 </div>

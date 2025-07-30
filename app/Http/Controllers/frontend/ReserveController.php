@@ -66,7 +66,7 @@ class ReserveController extends Controller
             'to' => 'required',
             'payment_type' => 'required|string|in:cash,online',
             'booking_type' => 'required|string|in:one-way,round-trip,tour',
-            'estimated_amount' => 'required',
+            'notes' => 'nullable|string',
         ]);
         $exists_date = DriverBooking::where('driver_id', $validated['driver_id'])->where('status', 'booked')->whereDate('date', $validated['date'])->exists();
         if ($exists_date) {
@@ -83,7 +83,7 @@ class ReserveController extends Controller
             $driver_booking->to = $validated['to'];
             $driver_booking->payment_type = $validated['payment_type'];
             $driver_booking->booking_type = $validated['booking_type'];
-            $driver_booking->estimated_amount = $validated['estimated_amount'];
+            $driver_booking->notes = $validated['notes'];
             $driver_booking->status = 'pending';
             $driver_booking->save();
             return redirect()->back()->with('success', 'Driver booking request sent successfully');
@@ -107,7 +107,7 @@ class ReserveController extends Controller
             'to' => 'required|string|max:255',
             'departure_time' => 'required',
             'luggages' => 'required|numeric|min:1',
-            'message' => 'nullable|string',
+            'notes' => 'nullable|string',
             'passenger_id' => 'required|exists:passengers,id',
             'car_owner_id' => 'required|exists:users,id',
             'vehicle_id' => 'required|exists:vehicles,id',
@@ -142,7 +142,7 @@ class ReserveController extends Controller
             $car_booking->passenger_count = $validated['passengers'];
             $car_booking->payment_type = "online";
             $car_booking->status = "pending";
-            $car_booking->message = $request->message;
+            $car_booking->notes = $request->notes;
             $car_booking->save();
 
             return redirect()->back()->with('success', 'Booking Request sent successfully');

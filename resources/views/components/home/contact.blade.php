@@ -1,4 +1,4 @@
-<section class="relative bg-white selection:bg-[var(--primary)] selection:text-white my-5 md:my-10 md:py-5">
+<section id="contact" class="relative bg-white selection:bg-[var(--primary)] selection:text-white my-5 md:my-10 md:py-5 mx-3 md:mx-5">
   <!-- This is a decorative background element using absolute positioning and clip-path -->
  
   

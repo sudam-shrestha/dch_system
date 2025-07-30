@@ -2,13 +2,13 @@
 
 <section class="relative z-10  mx-auto px-12 md:pt-16 md:pb-32 overflow-hidden my-10 bg-[#F6FCFE]">
     <div
-        class=" absolute top-0 right-0 w-52 h-52  rounded-full border-[30px] border-[var(--primary)] border-t-transparent border-r-transparent transform -translate-y-1/2 translate-x-1/2 ">
+        class=" absolute top-0 right-0 w-32 md:w-52 h-32 md:h-52  rounded-full border-[30px] border-[var(--primary)] border-t-transparent border-r-transparent transform -translate-y-1/2 translate-x-1/2 ">
     </div>
 
     <!-- Bottom-Left Arc -->
 
     <div
-        class=" absolute bottom-0 left-0 w-52 h-52  rounded-full border-[30px] border-[var(--primary)] border-b-transparent border-l-transparent transform translate-y-1/2 -translate-x-1/2 ">
+        class=" absolute bottom-0 left-0 w-32 md:w-52 h-32 md:h-52  rounded-full border-[30px] border-[var(--primary)] border-b-transparent border-l-transparent transform translate-y-1/2 -translate-x-1/2 ">
     </div>
     <div class="text-center mb-12">
         <h2 class="text-4xl font-bold text-gray-800">

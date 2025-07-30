@@ -16,6 +16,7 @@ class MyDashboardController extends Controller
      */
     public function dashboard()
     {
+        $perPage = 6;
         $user = Auth::user();
         if(!$user) {
             return redirect()->route('login')->with('error', 'Please login first');
@@ -25,18 +26,19 @@ class MyDashboardController extends Controller
         }
     
         $passenger = Passenger::where('user_id', Auth::user()->id)->first(); 
-
+        
+       
      
         $carBookings = $passenger->car_bookings()
                                  ->with(['vehicle', 'vehicle.vehicleType']) 
                                  ->latest()
-                                 ->get();
+                                 ->paginate($perPage);
 
        
         $driverBookings = $passenger->driver_bookings()
                                     ->with('driver') 
                                     ->latest()
-                                    ->get();
+                                    ->paginate($perPage);
 
         
         return view('frontend.dashboard.index', [

@@ -52,35 +52,40 @@
                         class="mt-4 flex flex-wrap items-center justify-between   text-sm text-gray-600 border-b border-gray-200 pb-5">
                         <div class="flex items-center gap-x-6 gap-y-2">
                             <div class="flex items-center gap-1.5">
-                               <div class="flex items-center">
-    @php
-        $fullStars = floor($driver->rating);
-        $hasHalfStar = $driver->rating - $fullStars >= 0.5;
-    @endphp
-    @for ($i = 1; $i <= 5; $i++)
-        @if ($i <= $fullStars)
-            <!-- Full Star -->
-            <svg class="w-5 h-5 text-yellow-500" fill="currentColor" viewBox="0 0 20 20">
-                <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
-            </svg>
-        @elseif ($hasHalfStar && $i == $fullStars + 1)
-            <!-- Half Star -->
-            <span class="relative">
-                <svg class="w-5 h-5 text-yellow-500 absolute" fill="currentColor" viewBox="0 0 20 20" style="clip-path: inset(0 50% 0 0);">
-                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
-                </svg>
-                <svg class="w-5 h-5 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 20 20">
-                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
-                </svg>
-            </span>
-        @else
-            <!-- Empty Star -->
-            <svg class="w-5 h-5 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 20 20">
-                <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
-            </svg>
-        @endif
-    @endfor
-</div>
+                                <div class="flex items-center">
+                                    @php
+                                    $fullStars = floor($driver->rating);
+                                    $hasHalfStar = $driver->rating - $fullStars >= 0.5;
+                                    @endphp
+                                    @for ($i = 1; $i <= 5; $i++) @if ($i <=$fullStars) <!-- Full Star -->
+                                        <svg class="w-5 h-5 text-yellow-500" fill="currentColor" viewBox="0 0 20 20">
+                                            <path
+                                                d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
+                                        </svg>
+                                        @elseif ($hasHalfStar && $i == $fullStars + 1)
+                                        <!-- Half Star -->
+                                        <span class="relative">
+                                            <svg class="w-5 h-5 text-yellow-500 absolute" fill="currentColor"
+                                                viewBox="0 0 20 20" style="clip-path: inset(0 50% 0 0);">
+                                                <path
+                                                    d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
+                                            </svg>
+                                            <svg class="w-5 h-5 text-gray-300" fill="none" stroke="currentColor"
+                                                viewBox="0 0 20 20">
+                                                <path
+                                                    d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
+                                            </svg>
+                                        </span>
+                                        @else
+                                        <!-- Empty Star -->
+                                        <svg class="w-5 h-5 text-gray-300" fill="none" stroke="currentColor"
+                                            viewBox="0 0 20 20">
+                                            <path
+                                                d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
+                                        </svg>
+                                        @endif
+                                        @endfor
+                                </div>
                                 <span class="font-bold text-base text-gray-700">{{ number_format($driver->rating, 1)
                                     }}</span>
                                 <span class="text-gray-500">Rating</span>
@@ -203,37 +208,37 @@
             <!-- Right Column: Booking Form -->
             <div class="lg:col-span-1 sticky top-8">
                 <div class="bg-white rounded-xl shadow-lg border border-gray-200 overflow-hidden sticky top-8">
-                      <!-- Success Alert -->
-                @if(Session::has('success-session'))
-                <div x-data="{ show: true }" x-show="show"
-                    class="relative bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4">
-                    <span>{{ Session::get('success-session') }}</span>
-                    <button @click="show = false"
-                        class="absolute top-0 right-2 mt-2 ml-3 mb-2  mr-3 text-green-700 hover:text-green-900 text-lg font-bold">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
-                            class="bi bi-x-lg" viewBox="0 0 16 16">
-                            <path
-                                d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z" />
-                        </svg>
-                    </button>
-                </div>
-                @endif
+                    <!-- Success Alert -->
+                    @if(Session::has('success-session'))
+                    <div x-data="{ show: true }" x-show="show"
+                        class="relative bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4">
+                        <span>{{ Session::get('success-session') }}</span>
+                        <button @click="show = false"
+                            class="absolute top-0 right-2 mt-2 ml-3 mb-2  mr-3 text-green-700 hover:text-green-900 text-lg font-bold">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                class="bi bi-x-lg" viewBox="0 0 16 16">
+                                <path
+                                    d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z" />
+                            </svg>
+                        </button>
+                    </div>
+                    @endif
 
-                <!-- Error Alert -->
-                @if(Session::has('error-session'))
-                <div x-data="{ show: true }" x-show="show"
-                    class="relative bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
-                    <span>{{ Session::get('error-session') }}</span>
-                    <button @click="show = false"
-                        class="absolute top-0 -right-2 mt-2 mb-2  ml-3 mr-3 text-red-700 hover:text-red-900 text-lg font-bold">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
-                            class="bi bi-x-lg" viewBox="0 0 16 16">
-                            <path
-                                d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z" />
-                        </svg>
-                    </button>
-                </div>
-                @endif
+                    <!-- Error Alert -->
+                    @if(Session::has('error-session'))
+                    <div x-data="{ show: true }" x-show="show"
+                        class="relative bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
+                        <span>{{ Session::get('error-session') }}</span>
+                        <button @click="show = false"
+                            class="absolute top-0 -right-2 mt-2 mb-2  ml-3 mr-3 text-red-700 hover:text-red-900 text-lg font-bold">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                class="bi bi-x-lg" viewBox="0 0 16 16">
+                                <path
+                                    d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z" />
+                            </svg>
+                        </button>
+                    </div>
+                    @endif
                     <div class="bg-primary text-white text-center py-4">
                         <h2 class="text-xl font-bold">Book This Driver</h2>
 
@@ -248,16 +253,18 @@
 
 
                         {{-- <div>
-                            <label for="flatpickr-date-driver" class="text-sm font-medium">Select a Date  <span class="text-red-500">*</span> </label>
+                            <label for="flatpickr-date-driver" class="text-sm font-medium">Select a Date <span
+                                    class="text-red-500">*</span> </label>
                             <input id="flatpickr-date-driver" name="date" value="{{ old('date') }}" type="text"
                                 placeholder="Select a date"
                                 class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">
                             @error('date')<span class="text-red-500 text-sm mt-1">{{ $message }}</span>@enderror
                         </div> --}}
-                         <div>
-                            <label for="date-picker" class="text-sm font-medium text-gray-700">Select Date  <span class="text-red-500">*</span> </label>
+                        <div>
+                            <label for="date-picker" class="text-sm font-medium text-gray-700">Select Date <span
+                                    class="text-red-500">*</span> </label>
 
-                          <div x-data="{ bookedDates: {{ json_encode($bookedDates) }} }" x-init="
+                            <div x-data="{ bookedDates: {{ json_encode($bookedDates) }} }" x-init="
             flatpickr($refs.dateInput, { 
                 altInput: true, 
                 altFormat: 'F j, Y',
@@ -291,13 +298,15 @@
 
                         <div class="grid grid-cols-2 gap-4">
                             <div>
-                                <label for="from" class="text-sm font-medium">From  <span class="text-red-500">*</span> </label>
+                                <label for="from" class="text-sm font-medium">From <span class="text-red-500">*</span>
+                                </label>
                                 <input type="text" name="from" value="{{ old('from') }}" placeholder="Source" id="from"
                                     class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">
                                 @error('from')<span class="text-red-500 text-sm mt-1">{{ $message }}</span>@enderror
                             </div>
                             <div>
-                                <label for="to" class="text-sm font-medium">To  <span class="text-red-500">*</span> </label>
+                                <label for="to" class="text-sm font-medium">To <span class="text-red-500">*</span>
+                                </label>
                                 <input type="text" name="to" placeholder="Destination" value="{{ old('to') }}" id="to"
                                     class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">
                                 @error('to')<span class="text-red-500 text-sm mt-1">{{ $message }}</span>@enderror
@@ -306,7 +315,7 @@
                         <div class="grid grid-cols-1 gap-4">
                             <div>
                                 <label for="flatpickr-departure-time" class="text-sm font-medium">Departure
-                                    Time  <span class="text-red-500">*</span> </label>
+                                    Time <span class="text-red-500">*</span> </label>
                                 <input id="flatpickr-departure-time" name="departure_time"
                                     value="{{ old('departure_time') }}" type="text" placeholder="HH:MM AM/PM"
                                     class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">
@@ -324,7 +333,7 @@
                         placeholder: 'Select a Payment Type' 
                         }" class="relative">
 
-                            <label class="text-sm font-medium">Payment Type  <span class="text-red-500">*</span> </label>
+                            <label class="text-sm font-medium">Payment Type <span class="text-red-500">*</span> </label>
                             <input type="hidden" name="payment_type" x-model="selected">
 
                             <button type="button" @click="open = !open"
@@ -363,7 +372,7 @@
                         placeholder: 'Select a Booking Type' 
                         }" class="relative">
 
-                            <label class="text-sm font-medium">Booking Type  <span class="text-red-500">*</span> </label>
+                            <label class="text-sm font-medium">Booking Type <span class="text-red-500">*</span> </label>
                             <input type="hidden" name="booking_type" x-model="selected">
 
                             <button type="button" @click="open = !open"
@@ -398,10 +407,11 @@
                         </div>
 
                         <div>
-                            <label for="amount" class="text-sm font-medium">Amount</label>
-                            <input type="number" name="estimated_amount" placeholder="Estimated Amount" value="{{ old('amount') }}" id="amount"
-                                class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">
-                            @error('estimated_amount')<span class="text-red-500 text-sm mt-1">{{ $message }}</span>@enderror
+                            <label for="notes" class="text-sm font-medium">Notes</label>
+                            <textarea rows="4" name="notes" placeholder="Additional Notes" id="notes"
+                                class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">{{ old('notes') }}</textarea>
+                            @error('notes')<span class="text-red-500 text-sm mt-1">{{ $message}}
+                            </span>@enderror
                         </div>
 
                         <button type="submit"
@@ -413,53 +423,60 @@
         </div>
 
         <!-- Customer Review Slider Section -->
-   <section class="py-16 px-4 sm:px-10 bg-gray-50 relative">
-    <h2 class="text-3xl font-bold text-center text-gray-800 mb-8">Recent <span class="text-blue-600">Reviews</span></h2>
-    <div id="driver-review-slider" class="review-slider mt-8">
-        @forelse ($driver_feedbacks as $review)
-        <div class="px-2 py-4">
-            <div class="bg-white rounded-lg shadow-md p-6 text-center border border-gray-100 hover:shadow-lg transition-shadow duration-300">
-                <div class="inline-block p-2 bg-blue-100 rounded-full mb-4">
-                   <img class="h-16 w-16 rounded-full object-cover" 
-                         src="{{ $review->passenger->user->profile_picture ? Storage::url($review->passenger->user->profile_picture) : 'https://i.pravatar.cc/80?u=' . $review->passenger->id }}" 
-                         alt="{{ $review->passenger->name }}">
+        <section class="py-16 px-4 sm:px-10 bg-gray-50 relative">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-8">Recent <span
+                    class="text-blue-600">Reviews</span></h2>
+            <div id="driver-review-slider" class="review-slider mt-8">
+                @forelse ($driver_feedbacks as $review)
+                <div class="px-2 py-4">
+                    <div
+                        class="bg-white rounded-lg shadow-md p-6 text-center border border-gray-100 hover:shadow-lg transition-shadow duration-300">
+                        <div class="inline-block p-2 bg-blue-100 rounded-full mb-4">
+                            <img class="h-16 w-16 rounded-full object-cover"
+                                src="{{ $review->passenger->user->profile_picture ? Storage::url($review->passenger->user->profile_picture) : 'https://i.pravatar.cc/80?u=' . $review->passenger->id }}"
+                                alt="{{ $review->passenger->name }}">
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-800">{{ $review->passenger->name }}</h3>
+                        <div class="flex justify-center my-3">
+                            <span class="text-yellow-400 text-lg">
+                                @php
+                                $fullStars = floor($review->rating); // Integer part (e.g., 4 for 4.5)
+                                $hasHalfStar = $review->rating - $fullStars >= 0.5; // True if decimal >= 0.5
+                                @endphp
+                                @for ($i = 1; $i <= 5; $i++) @if ($i <=$fullStars) ★ @elseif ($hasHalfStar &&
+                                    $i==$fullStars + 1) ⯪ @else ☆ @endif @endfor </span>
+                        </div>
+                        <p class="text-gray-600 text-sm leading-relaxed">"{{ $review->message }}"</p>
+                        <p class="text-xs text-gray-500 mt-4">{{ $review->created_at->format('M d, Y') }}</p>
+                    </div>
                 </div>
-                <h3 class="text-lg font-semibold text-gray-800">{{ $review->passenger->name }}</h3>
-                <div class="flex justify-center my-3">
-                    <span class="text-yellow-400 text-lg">
-    @php
-        $fullStars = floor($review->rating); // Integer part (e.g., 4 for 4.5)
-        $hasHalfStar = $review->rating - $fullStars >= 0.5; // True if decimal >= 0.5
-    @endphp
-    @for ($i = 1; $i <= 5; $i++)
-        @if ($i <= $fullStars)
-            ★
-        @elseif ($hasHalfStar && $i == $fullStars + 1)
-            ⯪
-        @else
-            ☆
-        @endif
-    @endfor
-</span>
-                </div>
-                <p class="text-gray-600 text-sm leading-relaxed">"{{ $review->message }}"</p>
-                <p class="text-xs text-gray-500 mt-4">{{ $review->created_at->format('M d, Y') }}</p>
+                @empty
+                <p class="text-center text-gray-500 text-lg">No reviews yet for this driver.</p>
+                @endforelse
             </div>
-        </div>
-        @empty
-        <p class="text-center text-gray-500 text-lg">No reviews yet for this driver.</p>
-        @endforelse
-    </div>
-</section>
+        </section>
 
     </section>
 
     {{-- Add these to your main layout's body or push them here --}}
     @push('scripts')
-   
-   
+
 <script>
-$(document).ready(function(){
+ document.addEventListener("DOMContentLoaded", function () {
+    flatpickr("#flatpickr-departure-time, #flatpickr-finish-time", {
+        enableTime: true,
+        noCalendar: true,
+        dateFormat: "H:i:S",
+        altInput: true,
+        altFormat: "h:i K",
+        time_24hr: false,
+    });
+});
+
+
+</script>
+    <script>
+        $(document).ready(function(){
     $('#driver-review-slider').slick({
         slidesToShow: 3,
         slidesToScroll: 1,
@@ -487,8 +504,8 @@ $(document).ready(function(){
         ]
     });
 });
-</script>
- 
+    </script>
+
 
     <script>
         flatpickr("#flatpickr-date-driver", {
