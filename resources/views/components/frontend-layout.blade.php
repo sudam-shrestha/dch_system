@@ -39,7 +39,8 @@
   x-init="scrollPos = $scrollAmount"
   @scroll.window="scrollPos = $scrollAmount"
 >
-
+<body >
+    @include('sweetalert::alert')
     <x-frontend-header> </x-frontend-header>
     <main>{{ $slot }}</main>
     <x-frontend-footer> </x-frontend-footer>

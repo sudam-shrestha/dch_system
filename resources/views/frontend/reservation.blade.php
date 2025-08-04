@@ -1,7 +1,7 @@
 <x-frontend-layout>
-      
-    <div style="background-color: #F9FAFB">
-        <div class="container">
+    
+    <div style="background-color: #F9FAFB" >
+        <div class="container pb-5">
             <div class="py-4">
                 <h1 class="text-[32px] font-bold">Reserve a Ride</h1>
                 <p class="py-4">Fill in your ride detail and we’ll connect you with the perfect owner.</p>
@@ -12,8 +12,10 @@
 
                     <div>
                         <p class="text-2xl font-bold py-2">Ride Details</p>
-                        <form method="POST" action="{{route('reserve')}}">
+                        <form method="POST" action="{{ route('reserve') }}">
                             @csrf
+                            <input type="text" name="booking_type" value="car" hidden>
+                            <input type="text" name="vehicle_id" value="{{$vehicle?->id}}" hidden>
                             <div class="mr-[50px]">
                                 {{-- name --}}
                                 <div>
@@ -36,7 +38,7 @@
                                             placeholder="Nima Lama" />
                                     </div>
                                     @error('name')
-                                        <div class="text-red-500">{{$message}}</div>
+                                        <div class="text-red-500 text-sm">{{ $message }}</div>
                                     @enderror
                                 </div>
 
@@ -57,8 +59,8 @@
                                             class="border-0 focus:outline-none focus:ring-0 bg-ambe-100 w-full pl-3"
                                             placeholder="+977 9809843452" />
                                     </div>
-                                     @error('phone')
-                                        <div class="text-red-500">{{$message}}</div>
+                                    @error('phone')
+                                        <div class="text-red-500 text-sm">{{ $message }}</div>
                                     @enderror
                                 </div>
 
@@ -81,14 +83,15 @@
                                             class="border-0 focus:outline-none focus:ring-0 bg-ambe-100 w-full pl-3"
                                             placeholder="Dharan" />
                                     </div>
-                                     @error('source')
-                                        <div class="text-red-500">{{$message}}</div>
+                                    @error('source')
+                                        <div class="text-red-500 text-sm">{{ $message }}</div>
                                     @enderror
                                 </div>
 
                                 {{-- destination --}}
                                 <div>
-                                    <div class="py-2"> <label for="destination" class="font-medium">Destination</label>
+                                    <div class="py-2"> <label for="destination"
+                                            class="font-medium">Destination</label>
                                     </div>
                                     <div
                                         class="border-1 border-gray-200 rounded-md bg-white py-1 px-4 flex flex-row justify-center items-center">
@@ -105,8 +108,8 @@
                                             class="border-0 focus:outline-none focus:ring-0 bg-ambe-100 w-full pl-3"
                                             placeholder="Itahari" />
                                     </div>
-                                     @error('destination')
-                                        <div class="text-red-500">{{$message}}</div>
+                                    @error('destination')
+                                        <div class="text-red-500 text-sm">{{ $message }}</div>
                                     @enderror
                                 </div>
 
@@ -128,9 +131,9 @@
                                                 class="border-0 focus:outline-none focus:ring-0  bg-ambe-100 w-full pl-3"
                                                  />
                                         </div>
-                                         @error('date')
-                                        <div class="text-red-500">{{$message}}</div>
-                                    @enderror
+                                        @error('date')
+                                            <div class="text-red-500 text-sm">{{ $message }}</div>
+                                        @enderror
                                     </div>
                                     <div>
                                         <div class="py-2"> <label for="time" class="">Time</label></div>
@@ -147,10 +150,9 @@
                                                 class="border-0 focus:outline-none focus:ring-0 bg-ambe-100 w-full pl-3"
                                                 placeholder="5:00 o'clock" />
                                         </div>
-                                         @error('time<: [
-                                         NMO]')
-                                        <div class="text-red-500">{{$message}}</div>
-                                    @enderror
+                                        @error('time')
+                                            <div class="text-red-500 text-sm">{{ $message }}</div>
+                                        @enderror
                                     </div>
                                 </div>
                             </div>
@@ -159,34 +161,36 @@
                             <div>
                                 <div class="py-2"> <label for="to" class="font-medium">Vechile
                                         type</label>
+
                                 </div>
-                                <div x-data = "{selected: null}" class="grid grid-cols-12 gap-12">
-                                    <label class="inline-flex items-center col-span-3">
-                                        <input type="radio" name="vehicle" value="11" class="hidden" />
-                                        <div @click="selected = 1"
-                                            :class="selected === 1 ? 'bg-blue-500 text-white' : 'bg-white'"
-                                            class="p-4 rounded-2xl justify-center items-center flex flex-col">
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80"
-                                                viewBox="0 0 512 512">
-                                                <path fill="currentColor"
-                                                    d="M135.2 117.4L109.1 192h293.8l-26.1-74.6c-4.5-12.8-16.6-21.4-30.2-21.4H165.4c-13.6 0-25.7 8.6-30.2 21.4m-95.6 79.4L74.8 96.3C88.3 57.8 124.6 32 165.4 32h181.2c40.8 0 77.1 25.8 90.6 64.3l35.2 100.5c23.2 9.6 39.6 32.5 39.6 59.2v192c0 17.7-14.3 32-32 32h-32c-17.7 0-32-14.3-32-32v-48H96v48c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32V256c0-26.7 16.4-49.6 39.6-59.2M128 288a32 32 0 1 0-64 0a32 32 0 1 0 64 0m288 32a32 32 0 1 0 0-64a32 32 0 1 0 0 64" />
-                                            </svg>
-                                            <p class="text-center font-bold">Sedan</p>
-                                            <p class="text-center py-1">up to 4 people</p>
-                                            <p class="text-center py-1">Rs850 to Rs 1050</p>
-                                        </div>
-                                    </label>
-                                    <label class="inline-flex items-center col-span-3">
+
+                                <div x-data = "{selected: {{ $vehicle ? $vehicle->vehicleType->id : 0 }}}"
+                                    class="grid grid-cols-12 gap-12">
+                                    @foreach ($types as $type)
+                                        <label class="inline-flex items-center col-span-3">
+                                            <input type="radio" name="vehicle_type" value="{{ $type->id }}"
+                                                class="hidden" />
+                                            <div @click="selected= {{ $type->id }}"
+                                                :class="selected == {{ $type->id }} ? 'bg-blue-500 text-white' : 'bg-white'"
+                                                class="p-4 rounded-2xl justify-center items-center flex flex-col">
+                                                {!! $type->svg_icon !!}
+                                                <p class="text-center font-bold">{{ $type->name }}</p>
+                                                <p class="text-center py-1">up to 4 people</p>
+                                                <p class="text-center py-1">Rs850 to Rs 1050</p>
+                                            </div>
+                                        </label>
+                                    @endforeach
+                                    {{-- <label class="inline-flex items-center col-span-3">
                                         <input type="radio" name="vehicle" value="2" class="hidden" />
                                         <div @click="selected = 2"
                                             :class="selected === 2 ? 'bg-blue-500 text-white' : 'bg-white'"
-                                            class="p-4 rounded-2xl justify-center items-center flex flex-col">
+                                            class="p-4 rounded-2xl justify-center items-center flex flex-col suv">
                                             <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80"
                                                 viewBox="0 0 512 512">
                                                 <path fill="currentColor"
                                                     d="M165.4 96h181.2c13.6 0 25.7 8.6 30.2 21.4l26.1 74.6H109.1l26.1-74.6c4.5-12.8 16.6-21.4 30.2-21.4m-90.6.3L39.6 196.8C16.4 206.4 0 229.3 0 256v80c0 23.7 12.9 44.4 32 55.4V448c0 17.7 14.3 32 32 32h32c17.7 0 32-14.3 32-32v-48h256v48c0 17.7 14.3 32 32 32h32c17.7 0 32-14.3 32-32v-56.6c19.1-11.1 32-31.7 32-55.4v-80c0-26.7-16.4-49.6-39.6-59.2L437.2 96.3C423.7 57.8 387.4 32 346.6 32H165.4c-40.8 0-77.1 25.8-90.6 64.3M208 272h96c8.8 0 16 7.2 16 16v32c0 8.8-7.2 16-16 16h-96c-8.8 0-16-7.2-16-16v-32c0-8.8 7.2-16 16-16m-160 8c0-13.3 10.7-24 24-24h32c13.3 0 24 10.7 24 24s-10.7 24-24 24H72c-13.3 0-24-10.7-24-24m360-24h32c13.3 0 24 10.7 24 24s-10.7 24-24 24h-32c-13.3 0-24-10.7-24-24s10.7-24 24-24" />
                                             </svg>
-                                            <p class="text-center font-bold">Sedan</p>
+                                            <p class="text-center font-bold">Suv</p>
                                             <p class="text-center py-1">up to 4 people</p>
                                             <p class="text-center py-1">Rs850 to Rs 1050</p>
                                         </div>
@@ -195,7 +199,7 @@
                                         <input type="radio" name="vehicle" value="3" class="hidden" />
                                         <div @click="selected = 3"
                                             :class="selected === 3 ? 'bg-blue-500 text-white' : 'bg-white'"
-                                            class="p-4 rounded-2xl justify-center items-center flex flex-col">
+                                            class="p-4 rounded-2xl justify-center items-center flex flex-col luxury">
                                             <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80"
                                                 viewBox="0 0 100 100">
                                                 <path fill="currentColor"
@@ -211,7 +215,7 @@
                                         <input type="radio" name="vehicle" value="4" class="hidden" />
                                         <div @click="selected = 4"
                                             :class="selected === 4 ? 'bg-blue-500 text-white' : 'bg-white'"
-                                            class="p-4 rounded-2xl justify-center items-center flex flex-col">
+                                            class="p-4 rounded-2xl justify-center items-center flex flex-col van">
                                             <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80"
                                                 viewBox="0 0 640 512">
                                                 <path fill="currentColor"
@@ -221,7 +225,7 @@
                                             <p class="text-center py-1">up to 4 people</p>
                                             <p class="text-center py-1">Rs850 to Rs 1050</p>
                                         </div>
-                                    </label>
+                                    </label> --}}
 
 
                                 </div>
@@ -234,122 +238,46 @@
                                     <div class="flex flex-col">
                                         <p class="py-4">Number of Passenger</p>
 
-                                        <div x-data="{ count: 0 }"
+                                        <div x-data="{ count: 1 }"
                                             class="bg-white py-1 px-2 rounded-lg w-[130px] text-center">
                                             <button @click.prevent ="count ++" id="increase"><i
                                                     class="fa-solid fa-plus bg-gray-200 p-2 rounded-lg"></i>
                                             </button><input type="number" x-model="count" id="counter"
                                                 name="no_of_passenger"
                                                 class="w-[40px] focus:ring-0 border-none focus:outline-none" /><button
-                                                id="decrease"><i
+                                                @click.prevent ="count > 1 ? count-- : count" id="decrease"><i
                                                     class="fa-solid fa-minus bg-gray-200 p-2 rounded-lg"></i></button>
                                         </div>
                                     </div>
 
                                     <div class="flex items-center  flex-col">
                                         <p class="py-4">Luggage/Bags</p>
-                                        <div class="bg-white py-1 px-2 rounded-lg">
-                                            <button id="increase"><i
-                                                class="fa-solid fa-plus bg-gray-200 p-2 rounded-lg"></i>
-                                            </button><input type="number" value="0" id="counter"
+                                        <div x-data="{ bag: 1 }"
+                                            class="bg-white py-1 px-2 rounded-lg w-[130px] text-center">
+                                            <button @click.prevent ="bag ++" id="increase"><i
+                                                    class="fa-solid fa-plus bg-gray-200 p-2 rounded-lg"></i>
+                                            </button><input type="number" x-model="bag" id="bag"
+                                                name="no_of_bag"
                                                 class="w-[40px] focus:ring-0 border-none focus:outline-none" /><button
-                                                id="decrease"><i
+                                                @click.prevent ="bag > 1 ? bag-- : bag" id="decrease"><i
                                                     class="fa-solid fa-minus bg-gray-200 p-2 rounded-lg"></i></button>
                                         </div>
                                     </div>
                                 </div>
                             </div>
 
-                            
-                        
+
+
                     </div>
                 </div>
 
 
-                <div class="col-span-4">
-                    <div class="px-[100px]">
-                        <div class="flex flex-col items-center">
-                            <div class=" bg-gray-600 aspect-w-4 aspect-h-3 rounded-t-4xl">
-                                <img class="w-full  h-full object-cover rounded-t-4xl"
-                                    src="https://content.jdmagicbox.com/v2/comp/delhi/s4/011pxx11.xx11.170810090017.w9s4/catalogue/driver-job-provider-paschim-vihar-delhi-driver-service-agents-lkuyl.jpg"
-                                    alt="driver-image">
-                            </div>
+                <div class="col-span-4 pt-5">
 
-                            <div
-                                class="flex flex-col justify-between w-full p-[10px] gap-[20px] bg-[#FFFFFF] rounded-b-xl">
-                                <div class="flex justify-between w-full">
-                                    <h2 class="font-semibold text-lg">Prajwal Maharjan</h2>
-                                    <div
-                                        class="inline-flex self-start items-center bg-[#0BBB2B] p-[5px] text-[12px] font-medium text-[#FFFFFF]  rounded-md leading-none tracking-tight mt-2 ">
-                                        <span>Online</span>
-                                    </div>
-                                </div>
-                                {{-- Trips Part --}}
-                                <div class="flex justify-between w-full">
-                                    {{-- Svg Stars --}}
-                                    <div class="flex gap-[6px]">
-                                        @for ($i = 0; $i < 5; $i++)
-                                            <svg class="block fill-[#F6A926]" xmlns="http://www.w3.org/2000/svg"
-                                                width="16" height="16" fill="currentColor"
-                                                class="bi bi-star-fill" viewBox="0 0 16 16">
-                                                <path
-                                                    d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z" />
-                                            </svg>
-                                        @endfor
-                                        {{-- End Svg Stars --}}
-                                        <div class="flex gap-[6px]">
-                                            <p class="text-[12px] font-medium text-[#000000]">5.0</p>
-                                            <p class="text-[12px] font-medium text-[#000000]">(200 trips)</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                {{-- End Trips Part --}}
+                    @if ($vehicle)
+                        <x-cards.car-card :vehicle="$vehicle" />
+                    @endif
 
-                                {{-- Experience Part --}}
-                                <div class="flex justify-between items-center w-full">
-                                    <div class="flex gap-[6px] items-center ">
-
-                                        <div class="flex gap-[6px]">
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
-                                                viewBox="0 0 24 24">
-                                                <g fill="none">
-                                                    <path
-                                                        d="m12.593 23.258l-.011.002l-.071.035l-.02.004l-.014-.004l-.071-.035q-.016-.005-.024.005l-.004.01l-.017.428l.005.02l.01.013l.104.074l.015.004l.012-.004l.104-.074l.012-.016l.004-.017l-.017-.427q-.004-.016-.017-.018m.265-.113l-.013.002l-.185.093l-.01.01l-.003.011l.018.43l.005.012l.008.007l.201.093q.019.005.029-.008l.004-.014l-.034-.614q-.005-.018-.02-.022m-.715.002a.02.02 0 0 0-.027.006l-.006.014l-.034.614q.001.018.017.024l.015-.002l.201-.093l.01-.008l.004-.011l.017-.43l-.003-.012l-.01-.01z" />
-                                                    <path fill="currentColor"
-                                                        d="M12 2c5.523 0 10 4.477 10 10s-4.477 10-10 10S2 17.523 2 12S6.477 2 12 2m0 2a8 8 0 1 0 0 16a8 8 0 0 0 0-16m0 2a1 1 0 0 1 .993.883L13 7v4.586l2.707 2.707a1 1 0 0 1-1.32 1.497l-.094-.083l-3-3a1 1 0 0 1-.284-.576L11 12V7a1 1 0 0 1 1-1" />
-                                                </g>
-                                            </svg>
-                                            <p class="text-[12px] font-medium text-[#000000]">7 years of experience</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                {{-- End Experience Part --}}
-
-
-                                {{-- Loaction Part --}}
-                                <div class="flex justify-between items-center w-full">
-                                    <div class="flex gap-2">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
-                                            viewBox="0 0 24 24">
-                                            <g fill="none" fill-rule="evenodd">
-                                                <path
-                                                    d="m12.593 23.258l-.011.002l-.071.035l-.02.004l-.014-.004l-.071-.035q-.016-.005-.024.005l-.004.01l-.017.428l.005.02l.01.013l.104.074l.015.004l.012-.004l.104-.074l.012-.016l.004-.017l-.017-.427q-.004-.016-.017-.018m.265-.113l-.013.002l-.185.093l-.01.01l-.003.011l.018.43l.005.012l.008.007l.201.093q.019.005.029-.008l.004-.014l-.034-.614q-.005-.018-.02-.022m-.715.002a.02.02 0 0 0-.027.006l-.006.014l-.034.614q.001.018.017.024l.015-.002l.201-.093l.01-.008l.004-.011l.017-.43l-.003-.012l-.01-.01z" />
-                                                <path fill="currentColor"
-                                                    d="M12 2a9 9 0 0 1 9 9c0 3.074-1.676 5.59-3.442 7.395a20.4 20.4 0 0 1-2.876 2.416l-.426.29l-.2.133l-.377.24l-.336.205l-.416.242a1.87 1.87 0 0 1-1.854 0l-.416-.242l-.52-.32l-.192-.125l-.41-.273a20.6 20.6 0 0 1-3.093-2.566C4.676 16.589 3 14.074 3 11a9 9 0 0 1 9-9m0 2a7 7 0 0 0-7 7c0 2.322 1.272 4.36 2.871 5.996a18 18 0 0 0 2.222 1.91l.458.326q.222.155.427.288l.39.25l.343.209l.289.169l.455-.269l.367-.23q.293-.186.627-.417l.458-.326a18 18 0 0 0 2.222-1.91C17.728 15.361 19 13.322 19 11a7 7 0 0 0-7-7m0 3a4 4 0 1 1 0 8a4 4 0 0 1 0-8m0 2a2 2 0 1 0 0 4a2 2 0 0 0 0-4" />
-                                            </g>
-                                        </svg>
-                                          <p class="text-[12px] font-medium text-[#000000]">Itahari, Nepal</p>
-                                    </div>
-                                </div>
-                                {{-- End Location Part  --}}
-
-
-
-                            </div>
-                        </div>
-                    </div>
-
-                    
                     {{-- price estimate --}}
                     <div class="pl-10">
                         {{-- <p class="font-bold text-xl py-4">Price Estimate</p>
@@ -411,11 +339,11 @@
                                     </div>
                                 </label>
                                 @error('payment')
-                                    <div class="text-red-500">payment invalid !!</div>
+                                    <div class="text-red-500 text-sm">payment invalid !!</div>
                                 @enderror
                             </div>
-                            
-                            
+
+
                             <button type="submit"
                                 class="mt-5 mb-10 w-full bg-primary text-white rounded-[10px] px-[12px] py-[8px]  font-normal text-[16px]  transition duration-150 ease-in-out gap-2 text-[#FFFFFF]']) }}">
                                 Reserve Driver
@@ -427,11 +355,12 @@
             </div>
         </div>
     </div>
-<script src="/assets/js/nepali_date.js" type="text/javascript"></script>
-<script type="text/javascript">
- window.onload = function() {
- var mainInput = document.getElementById("nepali-datepicker");
- mainInput.NepaliDatePicker();
- };
- </script>
+    <script src="/assets/js/nepali_date.js" type="text/javascript"></script>
+    <script type="text/javascript">
+        window.onload = function() {
+            var mainInput = document.getElementById("nepali-datepicker");
+            mainInput.NepaliDatePicker();
+        };
+      
+    </script>
 </x-frontend-layout>
