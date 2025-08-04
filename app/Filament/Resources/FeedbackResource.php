@@ -5,6 +5,8 @@ namespace App\Filament\Resources;
 use App\Filament\Resources\FeedbackResource\Pages;
 use App\Filament\Resources\FeedbackResource\RelationManagers;
 use App\Models\Feedback;
+use App\Models\Passenger;
+use App\Models\User;
 use Filament\Forms;
 use Filament\Forms\Components\Section;
 use Filament\Forms\Form;
@@ -14,6 +16,7 @@ use Filament\Tables;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
+use Illuminate\Support\Facades\DB;
 
 class FeedbackResource extends Resource
 {
@@ -21,7 +24,7 @@ class FeedbackResource extends Resource
     protected static ?string $navigationGroup = 'Settings';
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
 
-        public static function getNavigationBadge(): ?string
+    public static function getNavigationBadge(): ?string
     {
         return static::getModel()::count();
     }
@@ -34,26 +37,33 @@ class FeedbackResource extends Resource
     {
         return $form
             ->schema([
-               Section::make('Feedback Details')
-                ->columns(2)
-                ->schema([
-                    Forms\Components\Select::make('user_id')
-                    ->relationship('user','name')
-                    ->searchable()
-                    ->preload()
-                    ->createOptionForm(UserResource::getUserFormSchema()),
-                Forms\Components\TextInput::make('feedback_from')
-                    ->required()
-                    ->maxLength(255),
-                Forms\Components\Textarea::make('message')
-                    ->required()
-                    ->columnSpanFull(),
-                Forms\Components\TextInput::make('rating')
-                    ->required()
-                    ->numeric(),
-                Forms\Components\Toggle::make('status')
-                   ,
-                ])
+                Section::make('Feedback Details')
+                    ->columns(2)
+                    ->schema([
+            Forms\Components\Select::make('driver_or_car_owner_id')
+                            ->label('Driver/Car Owner')
+                            ->options(
+                                User::whereIn('role', ['driver', 'car_owner'])
+                                    ->select('id', DB::raw("CONCAT(name, ' (', role, ')') as display_name"))
+                                    ->pluck('display_name', 'id')
+                                    ->toArray()
+                            )
+                            ->searchable()
+                            ->preload()
+                            ->createOptionForm(UserResource::getUserFormSchema()),
+                        Forms\Components\Select::make('passenger_id')
+                            ->relationship('passenger', 'name')
+                            ->searchable()
+                            ->preload()
+                            ->createOptionForm(PassengerResource::getPassengerFormSchema()),
+                        Forms\Components\Textarea::make('message')
+                            ->required()
+                            ->columnSpanFull(),
+                        Forms\Components\TextInput::make('rating')
+                            ->required()
+                            ->numeric(),
+                        Forms\Components\Toggle::make('status'),
+                    ])
             ]);
     }
 
@@ -64,13 +74,18 @@ class FeedbackResource extends Resource
                 Tables\Columns\TextColumn::make('user.name')
                     ->searchable()
                     ->sortable(),
-                Tables\Columns\TextColumn::make('feedback_from')
-                    ->searchable(),
+                Tables\Columns\TextColumn::make('passenger.name')
+                ->label('Feedback From')
+                
+                    ,
                 Tables\Columns\TextColumn::make('rating')
                     ->numeric()
                     ->sortable(),
                 Tables\Columns\ToggleColumn::make('status')
-                  ,
+                    ->onIcon('heroicon-o-check-circle')
+                    ->offIcon('heroicon-o-x-circle')
+                    ->onColor('primary')
+                    ->offColor('gray'),
 
                 Tables\Columns\TextColumn::make('created_at')
                     ->dateTime()

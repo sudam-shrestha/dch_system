@@ -9,7 +9,9 @@ use App\Models\Vehicle;
 use Filament\Forms;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Section as FormSection;
+use Filament\Forms\Components\TagsInput;
 use Filament\Forms\Form;
+use Filament\Forms\Set;
 use Filament\Notifications\Notification;
 use Filament\Resources\Resource;
 use Filament\Support\Enums\MaxWidth;
@@ -20,6 +22,8 @@ use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
+
+use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Storage;
 
 class VehicleResource extends Resource
@@ -52,6 +56,13 @@ class VehicleResource extends Resource
                 ->schema([
                     Forms\Components\TextInput::make('name')
                         ->required()
+                        ->maxLength(255)
+                        ->reactive()
+                        ->afterStateUpdated(fn(Set $set, ?string $state) => $set('slug', Str::slug($state))),
+                    Forms\Components\TextInput::make('slug')
+                        ->required()
+                        ->disabled()
+                        ->dehydrated()
                         ->maxLength(255),
                     Forms\Components\TextInput::make('short_description')
                         ->required()
@@ -71,9 +82,13 @@ class VehicleResource extends Resource
                                 ->required()
                                 ->maxLength(255),
                         ]),
+                   
+
                     Forms\Components\RichEditor::make('description')
                         ->required()
-                        ->columnSpanFull(),
+                        ->columnSpanFull()
+                       ,
+                   
                     Forms\Components\TextInput::make('seat')
                         ->required()
                         ->numeric(),
@@ -396,6 +411,17 @@ class VehicleResource extends Resource
                             'electric' => 'Electric'
 
                         ]),
+                      TagsInput::make('tags')
+                        ->label('Tags')
+                        ->placeholder('Add tags like: Swift 2024')
+                        
+                        ->suggestions([
+                            'Maruti Suzuki',
+                            'Swift 2024',
+                            'Suzuki 2024',
+                            'Maruti Suzuki Swift 2024',
+                        ])
+                        ->required(), 
 
 
 
@@ -405,6 +431,16 @@ class VehicleResource extends Resource
                         ->reorderable()
                         ->directory('vehicles-pictures')
                         ->columnSpanFull(),
+                    Forms\Components\TagsInput::make('meta_keywords')
+                        ->label('Meta Keywords')
+                        ->suggestions([
+                            'Swift 2024',
+                            'Suzuki 2024',
+                        ])
+                        ->placeholder('Add meta keywords like: Swift 2024'),
+                    Forms\Components\Textarea::make('meta_description')
+                        ->label('Meta Description'),
+                       
                 ])
         ];
     }
@@ -480,6 +516,18 @@ class VehicleResource extends Resource
                         default => ucfirst(str_replace('_', ' ', $state)),
                     }),
 
+                Tables\Columns\SelectColumn::make('status')
+                    ->searchable()
+                    ->sortable()
+                    ->options([
+                        'active' => 'Active',
+                        'inactive' => 'Inactive',
+                    ]),
+                Tables\Columns\ToggleColumn::make('suv')
+                    ->onIcon('heroicon-o-check-circle')
+                    ->offIcon('heroicon-o-x-circle')
+                    ->onColor('primary')
+                    ->offColor('gray'),
                 Tables\Columns\ToggleColumn::make('ac')
                     ->onIcon('heroicon-o-check-circle')
                     ->offIcon('heroicon-o-x-circle')
@@ -515,6 +563,7 @@ class VehicleResource extends Resource
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true)
                     ->icon('heroicon-o-refresh'),
+
 
             ])
 
@@ -604,7 +653,7 @@ class VehicleResource extends Resource
                             ->success()
                             ->title('Vehicle deleted successfully'),
                     )
-               
+
             ])
             ->bulkActions([
                 Tables\Actions\BulkActionGroup::make([

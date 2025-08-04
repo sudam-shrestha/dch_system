@@ -2,14 +2,22 @@
 
 namespace App\Models;
 
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class CarBooking extends Model
 {
+       protected $casts = [
+        'date' => 'date', 
+    ];
     public function passenger(): BelongsTo
     {   
         return $this->belongsTo(Passenger::class);
+    }
+    public function users(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
     }
     public function car_owner(): BelongsTo
     {   
@@ -26,5 +34,10 @@ class CarBooking extends Model
     public function vehicle(): BelongsTo
     {   
         return $this->belongsTo(Vehicle::class, 'vehicle_id');
+    }
+    public function getDepartureTimeAttribute($value)
+    {
+       
+        return Carbon::parse($value)->format('h:i A'); // e.g., "12:00 PM" or "03:30 PM"
     }
 }

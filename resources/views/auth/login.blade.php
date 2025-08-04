@@ -55,7 +55,16 @@
                 Sign in Now!
             </p>
         </div>
+    
+
         <x-auth-session-status class="mb-4 text-[16px]" :status="session('status')" />
+     
+
+        @if($errors->has('g-repcaptcha-response'))
+            <p class="text-red-500">
+                {{ $errors->first('g-repcaptcha-response') }}
+            </p>
+        @endif
         <p class="text-[16px] text-[#000000] mb-2 text-start">
             Enter your details to Sign in
         </p>
@@ -95,7 +104,7 @@
                     <input type="password" name="password" id="password-input"
                         class="w-full pl-10 pr-10 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary transition duration-300 ease-in-out"
                         placeholder="********" />
-                    <button class="toggle-password absolute inset-y-0 right-0 flex items-center pr-3 cursor-pointer">
+                    <button type="button" class="toggle-password absolute inset-y-0 right-0 flex items-center pr-3 cursor-pointer">
                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
                             class="bi bi-eye text-gray-400 w-5 h-5" viewBox="0 0 16 16" stroke="currentColor"
                             stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round">
@@ -108,12 +117,29 @@
                 </div>
                 <x-input-error :messages="$errors->get('password')" class="mt-2" />
             </div>
-
+            <div class="flex  flex-col justify-end gap-2 ">
+                {{-- <label for="g-recaptcha-response" class="font-bold text-[18px] text-[#000000]">ReCaptcha</label> --}}
+             
+               
+                <div class="recaptcha-wrapper">
+                     <div  class=" mt-1 g-recaptcha" data-sitekey="{{ config('services.recaptcha.site_key') }}">
+                </div>
+              
+                    
+                    {{-- <input type="text" name="g-recaptcha-response"
+                        class="w-full pl-10 pr-10 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary transition duration-300 ease-in-out"
+                     /> --}}
+                   
+                </div>
+                <x-input-error :messages="$errors->get('g-recaptcha-response')" class="mt-2" />
+            </div>
+             {{-- v3 <input type="hidden" name="g-recaptcha-response" id="g-recaptcha-response"> --}}
             <div class="flex justify-between items-center mx-1">
                 <div class="flex items-center ">
-                <input id="remember-me" type="checkbox" name="remember" class="h-4 w-4 cursor-pointer text-primary focus:ring-primary border-gray-600 hover:border-gray-900 rounded ring-1 ring-gray-600 transition duration-300 ease-in-out" />
+                <input id="remember-me" type="checkbox" value="1" name="remember" class="h-4 w-4 cursor-pointer text-primary focus:ring-primary border-gray-600 hover:border-gray-900 rounded ring-1 ring-gray-600 transition duration-300 ease-in-out" />
                 <label for="remember-me" class="ml-2 block text-sm font-normal text-gray-600 cursor-pointer hover:text-gray-900">Remember me</label>
                 </div>
+                 
 
                  @if (Route::has('password.request'))
             <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none "
@@ -123,9 +149,15 @@
             @endif
             </div>
         </div>
+    
+
+       
+        <button
         
-        <button type="submit"
-            class="login-btn w-full bg-primary text-white font-bold py-3 px-4 rounded-lg mt-8  transition-colors">
+        {{-- onclick="onClick(event)" --}}
+         type="submit"
+       
+       class=" login-btn w-full bg-primary text-white font-bold py-3 px-4 rounded-lg mt-8  transition-colors">
             Login
         </button>
         <div class="text-center mt-4">
@@ -169,6 +201,23 @@
             </a>
         </div>
     </form>
+@push('scripts')
+        {{-- v3 <script>
+      function onClick(e) {
+        e.preventDefault();
+        grecaptcha.ready(function() {
+          grecaptcha.execute('{{ config('services.recaptcha.site_key') }}', {action: 'login'}).then(function(token) {
+              document.getElementById('g-recaptcha-response').value = token;
+              document.getElementById('loginForm').submit();
+          });
+        });
+      }
+  </script> --}}
 
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+
+
+    
+@endpush
 
 </x-guest-layout>

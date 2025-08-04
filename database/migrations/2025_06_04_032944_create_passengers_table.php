@@ -16,12 +16,12 @@ return new class extends Migration
             $table->foreignId('user_id')->nullable()->constrained('users');
             $table->string('email')->nullable();
             $table->string('name');
-            $table->string('phone');
-            $table->string('from');
-            $table->string('to');
-            $table->text('message');
+            $table->string('phone')->nullable();
+            $table->string('from')->nullable();
+            $table->string('to')->nullable();
+            $table->text('message')->nullable();
             $table->integer('no_of_passenger')->nullable();
-            $table->string('booking_type');
+            $table->string('booking_type')->nullable();
             $table->string('status')->default('request');
             $table->timestamps();
         });
