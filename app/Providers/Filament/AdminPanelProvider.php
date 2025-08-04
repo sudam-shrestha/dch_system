@@ -64,7 +64,7 @@ class AdminPanelProvider extends PanelProvider
                 DisableBladeIconComponents::class,
                 DispatchServingFilamentEvent::class,
             ])
-            ->sidebarWidth('w-80')
+            // ->sidebarWidth('w-96')
             ->authMiddleware([
                 Authenticate::class,
             ])

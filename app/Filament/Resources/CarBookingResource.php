@@ -41,6 +41,9 @@ class CarBookingResource extends Resource
                 Section::make('Vehicle & Passenger Details')
 
                     ->schema([
+                        Forms\Components\TextInput::make('booking_full_name')
+                            ->required()
+                            ->maxLength(255),
                         Forms\Components\Select::make('passenger_id')
                             ->relationship('passenger', 'name')
                             ->createOptionForm(PassengerResource::getPassengerFormSchema())
@@ -71,6 +74,7 @@ class CarBookingResource extends Resource
                         Forms\Components\TextInput::make('bag_luggage_count')
                             ->required()
                             ->numeric(),
+                        
                     ])
                     ->columns(2),
 
@@ -111,9 +115,14 @@ class CarBookingResource extends Resource
                     ->options([
                         'pending'=>'Pending',
                         'booked'=>'Booked',
-                        'rejected'=>'Rejected'
+                        'rejected'=>'Rejected',
+                        'completed'=>'Completed'
                     ])
-                    ->default('pending')
+                    ->default('pending'),
+                Forms\Components\Textarea::make('message')
+                    ->required()
+                    
+                    ->columnSpanFull(),
                ])
             ];
     }
@@ -121,6 +130,10 @@ class CarBookingResource extends Resource
     {
  return $table
     ->columns([
+        Tables\Columns\TextColumn::make('booking_full_name')
+            ->searchable()
+            ->sortable()
+            ->icon('heroicon-o-user'),
         Tables\Columns\TextColumn::make('passenger.name')
             ->searchable()
             ->sortable()
@@ -141,7 +154,7 @@ class CarBookingResource extends Resource
         Tables\Columns\TextColumn::make('to')
             ->searchable()
             ->icon('heroicon-o-flag'),
-       
+
         Tables\Columns\TextColumn::make('payment_type')
             ->searchable()
             ->icon(fn (string $state): string => match ($state) {
@@ -159,28 +172,7 @@ class CarBookingResource extends Resource
                 'cash' => 'Cash',
                 default => ucfirst(str_replace('_', ' ', $state)),
             }),
-        Tables\Columns\TextColumn::make('status')
-            ->sortable()
-            ->searchable()
-            ->badge()
-            ->icon(fn (string $state): string => match ($state) {
-                'pending' => 'heroicon-o-clock',
-                'booked' => 'heroicon-o-check-circle',
-                'rejected' => 'heroicon-o-x-circle',
-                default => 'heroicon-o-question-mark-circle',
-            })
-            ->color(fn (string $state): string => match ($state) {
-                'pending' => 'warning',
-                'booked' => 'success',
-                'rejected' => 'danger',
-                default => 'gray',
-            })
-            ->formatStateUsing(fn (string $state): string => match ($state) {
-                'pending' => 'Pending',
-                'booked' => 'Booked',
-                'rejected' => 'Rejected',
-                default => ucfirst(str_replace('_', ' ', $state)),
-            }),
+     
         Tables\Columns\TextColumn::make('created_at')
             ->dateTime()
             ->sortable()
@@ -254,6 +246,7 @@ class CarBookingResource extends Resource
                     'pending' => 'Pending',
                     'booked' => 'Booked',
                     'rejected' => 'Rejected',
+                    'completed'=>'Completed'
                 ])
                 ->label('Status'),
             Tables\Filters\Filter::make('search')

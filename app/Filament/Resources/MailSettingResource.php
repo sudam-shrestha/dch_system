@@ -21,7 +21,9 @@ class MailSettingResource extends Resource
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
 
-    protected static ?string $navigationGroup = 'Settings';
+    protected static ?string $navigationGroup = 'Media Management';
+
+    protected static ?string $navigationLabel = 'Mail Configuration';
     public static function getNavigationBadge(): ?string
     {
         return static::getModel()::count();
@@ -58,7 +60,8 @@ class MailSettingResource extends Resource
                 ->required(),
             Forms\Components\TextInput::make('mail_password')
                 ->required()
-                ->password(),
+                ->password()
+                 ->revealable(),
             
             Forms\Components\TextInput::make('mail_from_address')
                 ->required(),

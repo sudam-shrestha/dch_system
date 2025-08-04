@@ -20,9 +20,11 @@ class GoogleSettingResource extends Resource
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
 
-    protected static ?string $navigationGroup = 'Settings';
+    protected static ?string $navigationGroup = 'Media Management';
 
-                public static function getNavigationBadge(): ?string
+    protected static ?string $navigationLabel = 'Google Configuration';
+
+    public static function getNavigationBadge(): ?string
     {
         return static::getModel()::count();
     }

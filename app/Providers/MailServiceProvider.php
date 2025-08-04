@@ -35,6 +35,10 @@ class MailServiceProvider extends ServiceProvider
 
         Config::set('mail.from.address', $mailConfig->mail_from_address);
         Config::set('mail.from.name', $mailConfig->mail_from_name);
+    }else{
+         view()->composer('*', function () {
+            session()->flash('error', 'Mail settings are not configured.');
+        });
     }
 }
 

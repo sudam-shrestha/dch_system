@@ -103,12 +103,17 @@ class DriverBookingResource extends Resource
                     Forms\Components\TextInput::make('amount')
                         ->required()
                         ->numeric(),
+                    Forms\Components\TextInput::make('estimated_amount')
+                        ->required()
+                        ->numeric(),
+                    
                     Forms\Components\Select::make('status')
                         ->required()
                         ->options([
                             'pending' => 'Pending',
                             'booked' => 'Booked',
                             'rejected' => 'Rejected',
+                            'completed'=>'Completed'
                         ]),
                 ])
         ];
@@ -179,27 +184,17 @@ class DriverBookingResource extends Resource
                     ->numeric()
                     ->sortable()
                     ->icon('heroicon-o-currency-rupee'),
-                Tables\Columns\TextColumn::make('status')
-                    ->badge()
-                    ->icon(fn(string $state): string => match ($state) {
-                        'booked' => 'heroicon-o-check-circle',
-                        'rejected' => 'heroicon-o-x-circle',
-                        'pending' => 'heroicon-o-clock',
-                        default => 'heroicon-o-question-mark-circle',
-                    })
-                    ->color(fn(string $state): string => match ($state) {
-                        'booked' => 'success',
-                        'rejected' => 'danger',
-                        'pending' => 'warning',
-                        default => 'gray',
-                    })
-                    ->formatStateUsing(fn(string $state): string => match ($state) {
+                Tables\Columns\TextColumn::make('estimated_amount')
+                    ->numeric()
+                    ->sortable()
+                    ->icon('heroicon-o-currency-rupee'),
+                Tables\Columns\SelectColumn::make('status')
+                    ->options([
+                        'pending' => 'Pending',
                         'booked' => 'Booked',
                         'rejected' => 'Rejected',
-                        'pending' => 'Pending',
-                        default => ucfirst(str_replace('_', ' ', $state)),
-                    })
-                    ->searchable(),
+                        'completed'=>'Completed'
+                    ]),
                 Tables\Columns\TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()
@@ -250,6 +245,7 @@ class DriverBookingResource extends Resource
                         'pending' => 'Pending',
                         'booked' => 'Booked',
                         'rejected' => 'Rejected',
+                        'completed'=>'Completed'
                     ]),
             ], FiltersLayout::AboveContentCollapsible)
             ->actions([

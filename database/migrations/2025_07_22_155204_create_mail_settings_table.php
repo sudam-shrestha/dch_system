@@ -21,6 +21,7 @@ return new class extends Migration
             $table->string("mail_encryption")->nullable();
             $table->string("mail_from_address")->nullable();
             $table->string("mail_from_name")->nullable();
+            
             $table->timestamps();
         });
     }

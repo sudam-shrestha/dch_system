@@ -12,6 +12,7 @@ use Filament\Forms;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Section;
 use Filament\Forms\Form;
+use Filament\Forms\Set;
 use Filament\Notifications\Notification;
 use Filament\Resources\Resource;
 use Filament\Support\Enums\MaxWidth;
@@ -23,6 +24,7 @@ use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Str;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
 
 class DriverResource extends Resource
@@ -58,8 +60,19 @@ class DriverResource extends Resource
     {
         return [
             Forms\Components\TextInput::make('name')
+                ->reactive()
+                ->afterStateUpdated(fn (Set $set, ?string $state) => $set('slug', Str::slug($state)))
                 ->required()
-                ->maxLength(255),
+                ->maxLength(255)
+               ,
+
+                Forms\Components\TextInput::make('slug')
+                ->required()
+                ->disabled()
+                ->dehydrated()
+                ->maxLength(255)
+                ,
+   
             Forms\Components\TextInput::make('email')
                 ->email()
                 ->required()
@@ -76,11 +89,13 @@ class DriverResource extends Resource
                 ->image()
                 ->multiple()
                 ->maxSize(1024)
-                ->directory('drivers-licences'),
+                ->directory('drivers-licences')
+                ->columnSpanFull(),
             Forms\Components\FileUpload::make('profile_picture')
                 ->directory('drivers-profile')
                 ->maxSize(1024)
-                ->default(null),
+                ->default(null)
+                ->columnSpanFull(),
             Forms\Components\TextInput::make('experience')
                 ->required()
                 ->maxLength(255)
@@ -155,27 +170,7 @@ class DriverResource extends Resource
             'inactive' => 'Inactive',
             'on_leave' => 'On Leave',
         ])->searchable()->sortable(),
-        // Tables\Columns\TextColumn::make('status')
-        //     ->badge()
-        //     ->icon(fn(string $state): string => match ($state) {
-        //         'active' => 'heroicon-o-check-circle',
-        //         'inactive' => 'heroicon-o-x-circle',
-        //         'on_leave' => 'heroicon-o-clock',
-        //         default => 'heroicon-o-question-mark-circle',
-        //     })
-        //     ->color(fn(string $state): string => match ($state) {
-        //         'active' => 'success',
-        //         'inactive' => 'danger',
-        //         'on_leave' => 'warning',
-        //         default => 'gray',
-        //     })
-        //     ->formatStateUsing(fn(string $state): string => match ($state) {
-        //         'active' => 'Active',
-        //         'inactive' => 'Inactive',
-        //         'on_leave' => 'On Leave',
-        //         default => ucfirst(str_replace('_', ' ', $state)),
-        //     })
-        //     ->searchable(),
+       
         Tables\Columns\ToggleColumn::make('due')
             ->onIcon('heroicon-o-check-circle') 
             ->offIcon('heroicon-o-x-circle')
