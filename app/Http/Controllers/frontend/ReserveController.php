@@ -95,9 +95,13 @@ class ReserveController extends Controller
     public function vehicle_booking_store(Request $request)
     {
         $user = Auth::user();
+        if (!$user) {
+            return redirect()->route('login')->with('error', 'Please login first');
+        }
         if ($user->role == 'driver' || $user->role == 'car_owner') {
             return redirect()->back()->with('warning', 'You are not allowed to book a vehicle.');
         }
+
 
         $validated = $request->validate([
             'name' => 'required|string|max:255',
@@ -121,11 +125,9 @@ class ReserveController extends Controller
             return redirect()->back()->with('error', 'This date is already reserved. Please choose another date.');
         }
 
-        $user = Auth::user();
+       
 
-        if (!$user) {
-            return redirect()->route('login')->with('error', 'Please login first');
-        }
+     
 
         try {
             $car_booking = new CarBooking();
