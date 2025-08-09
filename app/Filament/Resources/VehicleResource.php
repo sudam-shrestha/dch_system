@@ -6,7 +6,9 @@ use App\Filament\Resources\VehicleResource\Pages;
 use App\Filament\Resources\VehicleResource\RelationManagers\VechileTypeRelationManager;
 use App\Filament\Resources\VehicleResource\RelationManagers\VehicleTypeRelationManager;
 use App\Models\Vehicle;
+use Exception;
 use Filament\Forms;
+use Filament\Forms\Components\Actions\Action;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Section as FormSection;
 use Filament\Forms\Components\TagsInput;
@@ -21,6 +23,7 @@ use Filament\Tables\Filters\Filter;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Table;
+use Gemini\Laravel\Facades\Gemini;
 use Illuminate\Database\Eloquent\Builder;
 
 use Illuminate\Support\Str;
@@ -45,6 +48,8 @@ class VehicleResource extends Resource
 
     public static function form(Form $form): Form
     {
+        // dd(config('gemini.api_key') ?? 'not found');
+
         // Use the shared schema for the main form
         return $form->schema(self::getVehicleFormSchema());
     }
@@ -57,8 +62,37 @@ class VehicleResource extends Resource
                     Forms\Components\TextInput::make('name')
                         ->required()
                         ->maxLength(255)
+                        ->live(true)
                         ->reactive()
-                        ->afterStateUpdated(fn(Set $set, ?string $state) => $set('slug', Str::slug($state))),
+                        ->afterStateUpdated(fn(Set $set, ?string $state) => $set('slug', Str::slug($state)))
+                        ->suffixAction(
+                            Action::make('generate_vehicle_content')
+                                ->icon('heroicon-o-sparkles')
+                                ->action(function (?string $state, Set $set) {
+
+                                    $topic = $state;
+
+                                    if (empty($topic)) {
+                                        Notification::make()->title('Please enter vehicle name')->warning()->send();
+                                        return;
+                                    }
+                                    try {
+
+                                        $prompt = "Generate a long, detailed vehicle description for $topic as plain HTML without any markdown or code block formatting. Use proper HTML tags like <p>, <strong>, <ul>, <li>, etc. Do NOT include any ```html code fences or markdown syntax—only output raw HTML content.";
+                                        $response = Gemini::generativeModel('gemini-2.0-flash')
+                                            ->generateContent($prompt);
+                                        $generatedContent = $response->text();
+                                        if (empty($generatedContent)) {
+                                            Notification::make()->title('Not available to generate description')->danger()->send();
+                                            return;
+                                        }
+                                        $set('description', $generatedContent);
+                                        Notification::make()->title("Description generated successfully")->success()->send();
+                                    } catch (Exception $e) {
+                                        Notification::make()->title("Error while generating description")->danger()->send();
+                                    }
+                                }),
+                        ),
                     Forms\Components\TextInput::make('slug')
                         ->required()
                         ->disabled()
@@ -82,13 +116,12 @@ class VehicleResource extends Resource
                                 ->required()
                                 ->maxLength(255),
                         ]),
-                   
+
 
                     Forms\Components\RichEditor::make('description')
                         ->required()
-                        ->columnSpanFull()
-                       ,
-                   
+                        ->columnSpanFull(),
+
                     Forms\Components\TextInput::make('seat')
                         ->required()
                         ->numeric(),
@@ -411,17 +444,17 @@ class VehicleResource extends Resource
                             'electric' => 'Electric'
 
                         ]),
-                      TagsInput::make('tags')
+                    TagsInput::make('tags')
                         ->label('Tags')
                         ->placeholder('Add tags like: Swift 2024')
-                        
+
                         ->suggestions([
                             'Maruti Suzuki',
                             'Swift 2024',
                             'Suzuki 2024',
                             'Maruti Suzuki Swift 2024',
                         ])
-                        ->required(), 
+                        ->required(),
 
 
 
@@ -437,10 +470,11 @@ class VehicleResource extends Resource
                             'Swift 2024',
                             'Suzuki 2024',
                         ])
-                        ->placeholder('Add meta keywords like: Swift 2024'),
+                        ->placeholder('Add meta keywords like: Swift 2024')
+                        ->required(),
                     Forms\Components\Textarea::make('meta_description')
                         ->label('Meta Description'),
-                       
+
                 ])
         ];
     }

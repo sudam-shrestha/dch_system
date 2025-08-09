@@ -2,7 +2,7 @@
 
     <section class="container mx-auto   py-8">
 
-        <!-- Image Gallery -->
+       
         <!-- Responsive Image Gallery -->
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
@@ -195,7 +195,7 @@
             <!-- Right Column: Form -->
             <div class="space-y-6">
                 <div class="grid grid-cols-2 gap-4">
-                    <button
+                    <button type="button" id="call-modal-btn" 
                         class="flex items-center justify-center w-full bg-white border border-primary text-primary px-4 py-2 rounded-lg font-semibold hover:bg-blue-50 transition">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" viewBox="0 0 20 20"
                             fill="currentColor">
@@ -261,7 +261,7 @@
                         <div>
                             <label for="full-name" class="text-sm font-medium text-gray-700">Full Name <span
                                     class="text-red-500">*</span> </label>
-                            <input type="text" name="name" value="{{ old('name', Auth::user()->name ?? '') }}"
+                            <input type="text" name="name" placeholder="Full Name" value="{{ old('name', Auth::user()->name ?? '') }}"
                                 id="full-name"
                                 class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-primary focus:border-primary">
                             @error('name')
@@ -273,7 +273,7 @@
                             <div>
                                 <label for="passengers" class="text-sm font-medium text-gray-700">No. of
                                     Passenger <span class="text-red-500">*</span> </label>
-                                <input type="number" id="passengers" value="{{ old('passengers') }}" name="passengers"
+                                <input type="number" id="passengers" placeholder="No. of Passengers" value="{{ old('passengers') }}" name="passengers"
                                     class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-primary focus:border-primary">
                                 @error('passengers')
                                 <span class="text-red-500 text-sm mt-1">{{ $message }}</span>
@@ -283,7 +283,7 @@
                             <div>
                                 <label for="luggages" class="text-sm font-medium text-gray-700">No. of luggages <span
                                         class="text-red-500">*</span> </label>
-                                <input type="number" id="luggages" value="{{ old('luggages') }}" name="luggages"
+                                <input type="number" placeholder="No. of Luggages" id="luggages" value="{{ old('luggages') }}" name="luggages"
                                     class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-primary focus:border-primary">
                                 @error('luggages')
                                 <span class="text-red-500 text-sm mt-1">{{ $message }}</span>
@@ -292,9 +292,44 @@
                             </div>
                         </div>
 
+<!-- Modal backdrop -->
+ <div id="modal-container" class="fixed h-screen  inset-0 bg-gray-300 bg-opacity-50 flex  items-center justify-center hidden z-[999999]">
+        
+        <!-- Modal Content -->
+        <!-- The `relative` class is important for positioning the close button -->
+        <div id="modal-content" class="bg-white p-8 rounded-lg shadow-2xl w-full max-w-md relative">
+            
+            <!-- Close Button -->
+            <button type="button" id="close-modal-btn" class="absolute top-0 right-0 mt-4 mr-4 text-gray-400 hover:text-gray-800">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+
+            <!-- Modal Header -->
+            <h2 class="text-2xl font-bold mb-4">Contact Information</h2>
+            
+            <!-- Modal Body -->
+            <p class="mb-6 text-gray-700">We're happy to help! Reach out to us via phone or email.</p>
+            
+            <div class="space-y-4">
+                <div class="flex items-center space-x-3">
+                    <span class="text-blue-500">📞</span>
+                    <span class="font-semibold pr-1">Phone: </span>
+                    <span class="ml-2 "> {{ $admin->phone ?? '9999999999' }}</span>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <span class="text-blue-500">📧</span>
+                    <span class="font-semibold pr-1">Email: </span>
+                    <span class="ml-2 "> {{ $admin->email ?? 'jSv0i@example.com' }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
 
                         <div>
-                            <label for="date-picker" class="text-sm font-medium text-gray-700">Select Date <span
+                            <label for="date-picker" class="text-sm font-medium text-gray-700 ">Select Date <span
                                     class="text-red-500">*</span> </label>
 
 
@@ -333,7 +368,7 @@
                             <div>
                                 <label for="from" class="text-sm font-medium text-gray-700">From <span
                                         class="text-red-500">*</span> </label>
-                                <input type="text" name="from" value="{{ old('from') }}" id="from"
+                                <input type="text" name="from" placeholder="Source" value="{{ old('from') }}" id="from"
                                     class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-primary focus:border-primary">
                                 @error('from')
                                 <span class="text-red-500 text-sm mt-1">{{ $message }}</span>
@@ -342,7 +377,7 @@
                             <div>
                                 <label for="to" class="text-sm font-medium text-gray-700">To <span
                                         class="text-red-500">*</span> </label>
-                                <input type="text" name="to" value="{{ old('to') }}" id="to"
+                                <input type="text" name="to" placeholder="Destination" value="{{ old('to') }}" id="to"
                                     class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-primary focus:border-primary">
                                 @error('to')
                                 <span class="text-red-500 text-sm mt-1">{{ $message }}</span>
@@ -353,7 +388,7 @@
                         <div>
                             <label for="departure-time" class="text-sm font-medium text-gray-700">Departure time <span
                                     class="text-red-500">*</span> </label>
-                            <input type="text" placeholder="HH:MM" id="flatpickr-time" name="departure_time"
+                            <input type="text" placeholder="HH:MM AM/PM" id="flatpickr-time" name="departure_time"
                                 value="{{ old('departure_time') }}" id="departure-time"
                                 class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-primary focus:border-primary">
                             @error('departure_time')
@@ -363,7 +398,7 @@
 
                         <div>
                             <label for="notes" class="text-sm font-medium text-gray-700">Notes</label>
-                            <textarea id="notes" name="notes" rows="4"
+                            <textarea id="notes" name="notes" placeholder="Additional Notes" rows="4"
                                 class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-primary focus:border-primary">{{ old('notes') }}</textarea>
                             @error('notes')
                             <span class="text-red-500 text-sm mt-1">{{ $message }}</span>
@@ -438,6 +473,51 @@
      
     })
   })
+    </script>
+    <script>
+       $(document).ready(function() {
+
+            // --- Function to show the modal ---
+            // As requested, this function can be called to show the modal
+            function callModal() {
+                 $('body').addClass('overflow-hidden');
+                $('#modal-container').removeClass('hidden');
+            }
+
+            // --- Function to hide the modal ---
+            function closeModal() {
+                 $('body').addClass('overflow-hidden');
+                $('#modal-container').addClass('hidden');
+            }
+
+            // --- Event Handlers ---
+
+            // Show modal when "Call Us Now" button is clicked
+            $('#call-modal-btn').on('click', function() {
+                callModal();
+            });
+
+            // Hide modal when the close button (X) is clicked
+            $('#close-modal-btn').on('click', function() {
+                closeModal();
+            });
+
+            // Hide modal when clicking on the transparent background
+            $('#modal-container').on('click', function(event) {
+                // Check if the clicked element is the container itself, not its content
+                if ($(event.target).is('#modal-container')) {
+                    closeModal();
+                }
+            });
+
+            // Hide modal when the 'Escape' key is pressed
+            $(document).on('keydown', function(event) {
+                if (event.key === "Escape") {
+                    closeModal();
+                }
+            });
+        });
+
     </script>
     @endpush
 

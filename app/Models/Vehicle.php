@@ -11,6 +11,7 @@ class Vehicle extends Model
     'pictures' => 'array',
     'location_range'=>'array',
     'tags' => 'array',
+    'meta_keywords' => 'array',
     ];
             protected $fillable = [
                 'car_owner_id',

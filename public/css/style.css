@@ -269,6 +269,11 @@ input[type="number"] {
 }
 
 .vehicle-description {
+    & h1 {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+    }
     & h2 {
         font-size: 1.5rem;
         font-weight: 700;
@@ -323,6 +328,17 @@ input[type="number"] {
 .recaptcha-wrapper {
     transform: scale(0.9); /* Adjust the scale as needed */
     transform-origin: 0 0; /* Ensures it scales from the top-left */
+}
+
+ #modal-container {
+            transition: opacity 0.3s ease-in-out;
+        }
+
+.php-debug-bar {
+    display: block !important;    /* Ensures it's not hidden by 'display: none' */
+    z-index: 9999999 !important;  /* Puts it on top of almost any other element */
+    visibility: visible !important; /* Ensures it's not hidden by 'visibility: hidden' */
+    opacity: 1 !important;        /* Ensures it's not transparent */
 }
 
 

@@ -8,6 +8,8 @@
     "require": {
         "php": "^8.2",
         "filament/filament": "3.3",
+        "google-gemini-php/client": "^2.5",
+        "google-gemini-php/laravel": "^2.0",
         "guava/filament-clusters": "^1.5",
         "jeffgreco13/filament-breezy": "^2.6",
         "laravel/framework": "^12.0",

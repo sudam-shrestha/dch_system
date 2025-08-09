@@ -92,7 +92,7 @@
                             </div>
                             <div class="flex items-center gap-1.5">
                                 <span class="font-semibold text-base text-gray-700">{{
-                                    $driver->driver_bookings->count() }}</span>
+                                    $driver->driver_bookings->where('status', 'completed')->count() }}</span>
                                 <span class="text-gray-500">Trips Completed</span>
                             </div>
                         </div>
@@ -334,10 +334,10 @@
                         }" class="relative">
 
                             <label class="text-sm font-medium">Payment Type <span class="text-red-500">*</span> </label>
-                            <input type="hidden" name="payment_type" x-model="selected">
+                            <input type="hidden" class="cursor-pointer" name="payment_type" x-model="selected">
 
                             <button type="button" @click="open = !open"
-                                class="mt-1 relative w-full bg-white border border-gray-300 rounded-md shadow-sm pl-3 pr-10 py-2 text-left cursor-default">
+                                class="mt-1 relative w-full bg-white border cursor-pointer border-gray-300 rounded-md shadow-sm pl-3 pr-10 py-2 text-left ">
                                 <!-- 2. Display the placeholder if 'selected' is empty -->
                                 <span class="block truncate" :class="{ 'text-gray-500': !selected }"
                                     x-text="selected ? selected.charAt(0).toUpperCase() + selected.slice(1) : placeholder">
@@ -421,6 +421,8 @@
                 </div>
             </div>
         </div>
+    
+
 
         <!-- Customer Review Slider Section -->
         <section class="py-16 px-4 sm:px-10 bg-gray-50 relative">
@@ -505,6 +507,8 @@
     });
 });
     </script>
+
+   
 
 
     <script>
