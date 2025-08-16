@@ -146,4 +146,5 @@ class PageController extends Controller
         return redirect()->route('home')->with('success', 'Your message has been sent successfully!');
         
     }
+
 }

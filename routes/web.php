@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\frontend\DriverListController;
 use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\frontend\MyDashboardController;
 use App\Http\Controllers\frontend\PageController;
@@ -22,8 +23,6 @@ Route::get('/',[PageController::class,'home'])
 
 require __DIR__.'/auth.php';
 
-Route::get('/reservation', [ReserveController::class, 'book'])->name('reservation');
-Route::post('/reservation/reserve', [ReserveController::class, 'reserve'])->name('reserve');
 Route::get('/terms-conditions', [PageController::class, 'terms_conditions'])->name('terms');
 Route::get('/privacy-policy', [PageController::class, 'privacy_policy'])->name('privacy-policy');
 Route::get('/about-us',[PageController::class,'about_us'])->name('about-us');
@@ -43,3 +42,7 @@ Route::get('/my-dashboard',[MyDashboardController::class,'dashboard'])->name('my
 Route::post('/my-bookings/car/{booking}/cancel', [MyDashboardController::class, 'cancelCarBooking'])->name('car-booking.cancel');
 Route::post('/my-bookings/driver/{booking}/cancel', [MyDashboardController::class, 'cancelDriverBooking'])->name('driver-booking.cancel');
 Route::post('/contact-us', [PageController::class, 'contact_us'])->name('contact-us');
+Route::get('/reservation/{id?}', [ReserveController::class, 'book'])->name('reservation');
+Route::post('/reservation/reserve', [ReserveController::class, 'reserve'])->name('reserve');
+Route::get('/drivers', [DriverListController::class, 'index'])->name('drivers.index');
+Route::get('/drivers/filter', [DriverListController::class, 'filter'])->name('drivers.filter');
