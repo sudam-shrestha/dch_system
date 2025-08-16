@@ -130,8 +130,8 @@
                         class="w-full pl-10 pr-10 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary transition duration-300 ease-in-out"
                      /> --}}
                    
+                     <x-input-error :messages="$errors->get('g-recaptcha-response')" class="mt-2" />
                 </div>
-                <x-input-error :messages="$errors->get('g-recaptcha-response')" class="mt-2" />
             </div>
              {{-- v3 <input type="hidden" name="g-recaptcha-response" id="g-recaptcha-response"> --}}
             <div class="flex justify-between items-center mx-1">

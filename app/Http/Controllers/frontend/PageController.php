@@ -66,7 +66,8 @@ class PageController extends Controller
         if (!$vehicle) {
             return redirect()->route('home')->with('error', 'Vehicle not found!');
         }
-        $meta_keywords = implode(', ', json_decode($vehicle->meta_keywords) ?? []);
+       $meta_keywords = implode(', ', $vehicle->meta_keywords ?? []);
+
         $meta_description = $vehicle->meta_description;
 
         // Fetch all dates for this vehicle that are already booked
@@ -81,14 +82,16 @@ class PageController extends Controller
         $passenger = Auth::check() ? Passenger::where('user_id', Auth::user()->id)->first() : null;
         $vehicle_reviews = VehicleReview::where('vehicle_id', $vehicle->id)->where('status', 1)->get();
 
+        $admin=Admin::first();
+
         return view('frontend.vehicle-details', [
             'vehicle' => $vehicle,
             'bookedDates' => $bookedDates,
             'meta_keywords' => $meta_keywords,
             'meta_description' => $meta_description,
             'passenger' => $passenger,
-            'vehicle_reviews' => $vehicle_reviews
-
+            'vehicle_reviews' => $vehicle_reviews,
+            'admin'=>$admin
         ]);
     }
     public function driver_details(Driver $driver)

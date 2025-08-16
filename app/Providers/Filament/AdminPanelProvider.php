@@ -2,6 +2,7 @@
 
 namespace App\Providers\Filament;
 
+use App\Filament\Pages\Auth\EditProfile;
 use App\Filament\Widgets\RecentCarBooking;
 use App\Filament\Widgets\RecentDriverBooking;
 use App\Filament\Widgets\StatsOverview;
@@ -33,7 +34,8 @@ class AdminPanelProvider extends PanelProvider
             ->authGuard('admin')
             ->registration()
             ->sidebarCollapsibleOnDesktop()
-            ->profile()
+            ->profile(EditProfile::class)
+            
             ->login()
             ->colors([
                 'primary' => Color::Indigo,

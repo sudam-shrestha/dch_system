@@ -24,7 +24,7 @@ class GithubSettingResource extends Resource
 
     protected static ?string $navigationLabel = 'Github Configuration';
 
-                public static function getNavigationBadge(): ?string
+    public static function getNavigationBadge(): ?string
     {
         return static::getModel()::count();
     }
