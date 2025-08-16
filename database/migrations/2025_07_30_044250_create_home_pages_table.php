@@ -21,7 +21,7 @@ return new class extends Migration
             $table->json('why_us_images')->nullable();
             $table->string('register_cta_title')->nullable();
             $table->text('register_cta_description')->nullable();
-            $table->string('rehgister_cta_image')->nullable();
+            $table->string('register_cta_image')->nullable();
             $table->timestamps();
         });
     }
