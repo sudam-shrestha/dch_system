@@ -184,7 +184,7 @@
                                         </label>
                                     @endforeach
                                 </div>
-                                <div class="flex justify-between px-4">
+                                <div class="flex justify-between    ">
                                     <a href="{{ route('drivers.index') }}" class="border px-4 py-2 rounded-md">Clear
                                         All</a>
                                     <button type="submit"
@@ -195,15 +195,15 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-span-9">
 
-                    {{-- actions --}}
+                {{-- actions --}}
+                <div class="col-span-9">
                     <div class="flex">
-                        <div class="w-3/5 bg-white border px-4 py-2 rounded-md">
-                            43 Driver found
+                        <div class="w-1/2 bg-white border px-4 py-2 rounded-md">
+                          {{$drivers_found}} Driver found
                         </div>
-                        <div class="flex items-center justify-between w-[40%]">
-                            <div class="flex items-center">
+                        <div class="flex items-center justify-between w-1/2 ">
+                            <div class="flex items-center ml-5">
                                 View:
                                 <div class="bg-gray-200 p-1 rounded mx-1">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32"
@@ -223,13 +223,15 @@
                                 </div>
                             </div>
 
-                            <div>
-                                Sort by: <select name="" id=""
+                            <div class="">
+                               <form action="{{route('drivers.sort')}}" method="GET">
+                                 Sort by: <select name="sort" id="" onchange="this.form.submit()"
                                     class="bg-primary text-white rounded font-light h-[40px]">
-                                    <option value="fsdf" class="bg-white text-black">Recommeded</option>
-                                    <option value="fsdf" class="bg-white text-black">a to z</option>
-                                    <option value="fsdf" class="bg-white text-black">z to a</option>
+                                    <option value="" class="bg-white text-black">Recommeded</option>
+                                    <option value="asc" class="bg-white text-black">a to z</option>
+                                    <option value="desc" class="bg-white text-black">z to a</option>
                                 </select>
+                               </form>
                             </div>
                         </div>
                         <div>

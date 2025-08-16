@@ -8,7 +8,7 @@
 
     <div class="flex flex-col justify-between w-full p-[10px] gap-[20px] bg-[#FFFFFF] rounded-b-xl">
         <div class="flex justify-between w-full">
-            <h2 class="font-semibold text-[24px]">{{ Str::limit($vehicle->name, 20) }}</h2>
+            <h2 class="font-semibold text-[24px] line-clamp-1">{{ Str::limit($vehicle->name, 20) }}</h2>
            @if($vehicle->status == "active")
              <div
                 class="inline-flex self-start items-center bg-[#0BBB2B] p-[5px] text-[12px] font-medium text-[#FFFFFF]  rounded-md leading-none tracking-tight mt-2 ">
@@ -116,7 +116,7 @@
                             d="M12 2a9 9 0 0 1 9 9c0 3.074-1.676 5.59-3.442 7.395a20.4 20.4 0 0 1-2.876 2.416l-.426.29l-.2.133l-.377.24l-.336.205l-.416.242a1.87 1.87 0 0 1-1.854 0l-.416-.242l-.52-.32l-.192-.125l-.41-.273a20.6 20.6 0 0 1-3.093-2.566C4.676 16.589 3 14.074 3 11a9 9 0 0 1 9-9m0 2a7 7 0 0 0-7 7c0 2.322 1.272 4.36 2.871 5.996a18 18 0 0 0 2.222 1.91l.458.326q.222.155.427.288l.39.25l.343.209l.289.169l.455-.269l.367-.23q.293-.186.627-.417l.458-.326a18 18 0 0 0 2.222-1.91C17.728 15.361 19 13.322 19 11a7 7 0 0 0-7-7m0 3a4 4 0 1 1 0 8a4 4 0 0 1 0-8m0 2a2 2 0 1 0 0 4a2 2 0 0 0 0-4" />
                     </g>
                 </svg>
-                <p class="text-[12px] font-medium text-[#000000]">{{ collect($vehicle->location_range)->implode(', ') }}</p>
+                <p class="text-[12px] font-medium text-[#000000] line-clamp-1">{{ collect($vehicle->location_range)->implode(', ') }}</p>
             </div>
         </div>
         {{-- End Location Part  --}}

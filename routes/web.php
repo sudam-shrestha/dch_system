@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\frontend\DriverListController;
 use App\Http\Controllers\Auth\RegisteredUserController;
+use App\Http\Controllers\frontend\CarListController;
 use App\Http\Controllers\frontend\MyDashboardController;
 use App\Http\Controllers\frontend\PageController;
 use App\Http\Controllers\frontend\ReserveController;
@@ -46,3 +47,8 @@ Route::get('/reservation/{id?}', [ReserveController::class, 'book'])->name('rese
 Route::post('/reservation/reserve', [ReserveController::class, 'reserve'])->name('reserve');
 Route::get('/drivers', [DriverListController::class, 'index'])->name('drivers.index');
 Route::get('/drivers/filter', [DriverListController::class, 'filter'])->name('drivers.filter');
+Route::get('/drivers/sort', [DriverListController::class, 'sort'])->name('drivers.sort');
+Route::get('/cars', [CarListController::class, 'index'])->name(('cars.index'));
+Route::get('/cars/filter', [CarListController::class, 'filter'])->name('cars.filter');
+Route::get('/cars/sort', [CarListController::class, 'sort'])->name('cars.sort');
+

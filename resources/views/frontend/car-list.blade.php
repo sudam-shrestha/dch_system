@@ -26,49 +26,8 @@
                             <p class="text-2xl font-semibold">Filters</p>
                         </div>
                         <div class="p-8">
-                            <form action="{{route('drivers.filter')}}" method="GET">
+                            <form action="{{route('cars.filter')}}" method="GET">
                                 @csrf
-                                {{-- Experience --}}
-                                <div class="flex flex-col mb-2">
-                                    <p class="font-semibold py-2">Experience</p>
-                                    <label class="flex py-1">
-                                        <input type="radio" name="experience" value="5" id="5plus"
-                                            class="hidden peer">
-                                        <div
-                                            class="flex justify-center items-center w-5 h-5 rounded border border-gray-400 peer-checked:border-blue-500 peer-checked:bg-blue-500 bg-white transition">
-                                            <i class="fa-solid fa-check text-white"></i>
-                                        </div>
-                                        <p class="px-3">5+ Years</p>
-                                    </label>
-                                    <label class="flex py-1">
-                                        <input type="radio" name="experience" class="hidden peer" value="3"
-                                            id="3to5">
-                                        <div
-                                            class="flex justify-center items-center w-5 h-5 rounded border border-gray-400 peer-checked:border-blue-500 peer-checked:bg-blue-500 bg-white transition">
-                                            <i class="fa-solid fa-check text-white"></i>
-                                        </div>
-                                        <p class="px-3">3-5 Years</p>
-                                    </label>
-                                    <label class="flex py-1">
-                                        <input type="radio" name="experience" class="hidden peer" value="1"
-                                            id="1plus">
-                                        <div
-                                            class="flex justify-center items-center w-5 h-5 rounded border border-gray-400 peer-checked:border-blue-500 peer-checked:bg-blue-500 bg-white transition">
-                                            <i class="fa-solid fa-check text-white"></i>
-                                        </div>
-                                        <p class="px-3">1+ Years</p>
-                                    </label>
-                                    <label class="flex py-1">
-                                        <input type="radio" name="experience" class="hidden peer" value="-1"
-                                            id="1minus">
-                                        <div
-                                            class="flex justify-center items-center w-5 h-5 rounded border border-gray-400 peer-checked:border-blue-500 peer-checked:bg-blue-500 bg-white transition">
-                                            <i class="fa-solid fa-check text-white"></i>
-                                        </div>
-                                        <p class="px-3">Less than 1 Year</p>
-                                    </label>
-                                </div>
-
                                 {{-- Rating --}}
                                 <div class="flex flex-col mb-2">
                                     <p class="font-semibold py-2">Rating</p>
@@ -90,7 +49,7 @@
                                                     </svg>
                                                 @endfor
                                             </div>
-                                            <span class="mr-12">5 star</span>
+                                            <span class="mr-4">5 star</span>
                                         </div>
                                     </label>
                                     <label class="flex py-1 items-center">
@@ -111,7 +70,7 @@
                                                     </svg>
                                                 @endfor
                                             </div>
-                                            <span class="mr-12">4 star</span>
+                                            <span class="mr-4">4 star</span>
                                         </div>
                                     </label>
                                     <label class="flex py-1 items-center">
@@ -133,7 +92,7 @@
                                                     </svg>
                                                 @endfor
                                             </div>
-                                            <span class="mr-12">3 star</span>
+                                            <span class="mr-4">3 star</span>
                                         </div>
                                     </label>
 
@@ -184,7 +143,7 @@
                                         </label>
                                     @endforeach
                                 </div>
-                                <div class="flex justify-between px-4">
+                                <div class="flex justify-between">
                                     <a href="{{ route('drivers.index') }}" class="border px-4 py-2 rounded-md">Clear
                                         All</a>
                                     <button type="submit"
@@ -199,11 +158,17 @@
 
                     {{-- actions --}}
                     <div class="flex">
-                        <div class="w-3/5 bg-white border px-4 py-2 rounded-md">
-                            43 Driver found
+                        <div class="w-1/2 bg-white border px-4 py-2 rounded-md">
+                            @if ($cars_found === 1)
+                                {{$cars_found}} car found.
+                           
+                                @else
+                                {{$cars_found}}  cars found.
+                                
+                            @endif
                         </div>
-                        <div class="flex items-center justify-between w-[40%]">
-                            <div class="flex items-center">
+                        <div class="flex items-center justify-between w-1/2 ">
+                            <div class="flex items-center ml-5">
                                 View:
                                 <div class="bg-gray-200 p-1 rounded mx-1">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32"
@@ -223,13 +188,15 @@
                                 </div>
                             </div>
 
-                            <div>
-                                Sort by: <select name="" id=""
+                             <div class="">
+                               <form action="{{route('cars.sort')}}" method="GET">
+                                 Sort by: <select name="sort" id="" onchange="this.form.submit()"
                                     class="bg-primary text-white rounded font-light h-[40px]">
-                                    <option value="fsdf" class="bg-white text-black">Recommeded</option>
-                                    <option value="fsdf" class="bg-white text-black">a to z</option>
-                                    <option value="fsdf" class="bg-white text-black">z to a</option>
+                                    <option value="" class="bg-white text-black">Recommeded</option>
+                                    <option value="asc" class="bg-white text-black">a to z</option>
+                                    <option value="desc" class="bg-white text-black">z to a</option>
                                 </select>
+                               </form>
                             </div>
                         </div>
                         <div>
@@ -238,15 +205,14 @@
 
                     {{-- driver lists --}}
                     <div class="grid grid-cols-12 py-10 gap-6">
-                        @if ($drivers->count() === 0)
+                        @if ($cars->count() === 0)
                          <div class="text-primary text-2xl text-center col-span-full">
-                                No related Drivers Found !!
+                                No related cars Found !!
                             </div>
-                            {{-- {{dd($drivers)}} --}}
                             @else
-                            @forelse($drivers as $key => $driver)
+                            @forelse($cars as $key => $driver)
                                 <div class="col-span-4 p">
-                                    <x-cards.driver-card :driver="$driver" />
+                                    <x-cards.car-card :vehicle="$driver" />
                                 </div>
                             @endforeach
                            
@@ -254,24 +220,24 @@
 
                     </div>
                     <div class="pagination flex justify-center text-sm mb-8">
-                        @if ($drivers->onFirstPage())
+                        @if ($cars->onFirstPage())
                             <span class="px-3 py-1"><i class="fa-solid fa-angle-left"></i></i></span>
                         @else
-                            <a href="{{ $drivers->previousPageUrl() }}" class="px-3 py-1"><i
+                            <a href="{{ $cars->previousPageUrl() }}" class="px-3 py-1"><i
                                     class="fa-solid fa-angle-left"></i></i></a>
                         @endif
 
-                        @for ($i = 1; $i <= $drivers->lastPage(); $i++)
-                            @if ($i == $drivers->currentPage())
+                        @for ($i = 1; $i <= $cars->lastPage(); $i++)
+                            @if ($i == $cars->currentPage())
                                 <span
                                     class="current px-3 py-1 bg-primary text-white rounded-full">{{ $i }}</span>
                             @else
-                                <a href="{{ $drivers->url($i) }}" class="px-3 py-1">{{ $i }}</a>
+                                <a href="{{ $cars->url($i) }}" class="px-3 py-1">{{ $i }}</a>
                             @endif
                         @endfor
 
-                        @if ($drivers->hasMorePages())
-                            <a href="{{ $drivers->nextPageUrl() }}" class="px-3 py-1"><i
+                        @if ($cars->hasMorePages())
+                            <a href="{{ $cars->nextPageUrl() }}" class="px-3 py-1"><i
                                     class="fa-solid fa-angle-right"></i></a>
                         @else
                         @endif
