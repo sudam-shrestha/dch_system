@@ -90,7 +90,7 @@
                                                     </svg>
                                                 @endfor
                                             </div>
-                                            <span class="mr-12">5 star</span>
+                                            <span class="mr-4">5 star</span>
                                         </div>
                                     </label>
                                     <label class="flex py-1 items-center">
@@ -111,7 +111,7 @@
                                                     </svg>
                                                 @endfor
                                             </div>
-                                            <span class="mr-12">4 star</span>
+                                            <span class="mr-4">4 star</span>
                                         </div>
                                     </label>
                                     <label class="flex py-1 items-center">
@@ -133,7 +133,7 @@
                                                     </svg>
                                                 @endfor
                                             </div>
-                                            <span class="mr-12">3 star</span>
+                                            <span class="mr-4">3 star</span>
                                         </div>
                                     </label>
 
