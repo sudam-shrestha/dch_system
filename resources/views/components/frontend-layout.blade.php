@@ -40,11 +40,39 @@
   @scroll.window="scrollPos = $scrollAmount"
 >
 
+
     <x-frontend-header> </x-frontend-header>
     <main>{{ $slot }}</main>
     <x-frontend-footer> </x-frontend-footer>
     <x-flash-message postion="top-right" />
 
+   <!-- Back to Top Button -->
+<div x-data="{ isVisible: false }" 
+     x-init="
+         const handleScroll = () => { isVisible = window.scrollY > 200 };
+         window.addEventListener('scroll', handleScroll);
+         handleScroll(); // Set initial state on page load
+     "
+     x-show="isVisible"
+     x-transition:enter="transition ease-out duration-300"
+     x-transition:enter-start="opacity-0 transform translate-y-2"
+     x-transition:enter-end="opacity-100 transform translate-y-0"
+     x-transition:leave="transition ease-in duration-200"
+     x-transition:leave-start="opacity-100 transform translate-y-0"
+     x-transition:leave-end="opacity-0 transform translate-y-2"
+     class="fixed bottom-6 right-6 z-[9998]">
+    
+    <button @click="window.scrollTo({ top: 0, behavior: 'smooth' })"
+            class="bg-primary text-white p-3 rounded-md shadow-lg hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 transition"
+            title="Back to Top">
+        
+        <!-- Corrected SVG Icon (Arrow Up) -->
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"></path>
+        </svg>
+
+    </button>
+</div>
     @stack('scripts')
      <script src="{{ asset('assets/js/flatpicker.js') }}"><script/>
    

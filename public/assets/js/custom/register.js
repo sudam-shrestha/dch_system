@@ -258,7 +258,12 @@ $('#multi-step-form').on("click", "#resend-code", function (e) {
         return;
     }
             $(".error-message").text("");
-            $button.prop("disabled", true).text("Signing Up...");
+         $button
+  .prop("disabled", true)
+  .addClass("flex justify-center items-center") // make button flex
+  .html("<div class='animate-spin rounded-full w-6 h-6 border-t-2 border-b-2 border-white'></div>");
+
+
             $.ajax({
                 url: "/register/step1",
                 method: "POST",

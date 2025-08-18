@@ -2,6 +2,12 @@
     'position' => 'top-right' // Default position
 ])
 
+@php
+    // This part handles traditional PHP session messages that exist on initial page load
+    $message = session('success') ?? session('error') ?? session('warning') ?? session('info');
+    $type = session('success') ? 'success' : (session('error') ? 'error' : (session('warning') ? 'warning' : 'info'));
+@endphp
+
 <div x-data="{ show: false, type: '', message: '' }" 
      x-init="
          @if (session('success'))

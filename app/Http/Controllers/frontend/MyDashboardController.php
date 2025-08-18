@@ -8,6 +8,7 @@ use App\Models\DriverBooking;
 use App\Models\Passenger;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\View\View;
 
 class MyDashboardController extends Controller
 {
@@ -18,29 +19,29 @@ class MyDashboardController extends Controller
     {
         $perPage = 6;
         $user = Auth::user();
-        if(!$user) {
-            return redirect()->route('login')->with('error', 'Please login first');
+        if (!$user) {
+            return view('auth.login')->with('error', 'Please login first');
         }
         if ($user->role == 'driver' || $user->role == 'car_owner') {
-            return redirect()->back()->with('warning', 'You are not allowed to view your dashboard.');
+            return redirect()->back()->with('warning', 'You are not allowed to view this dashboard.');
         }
-    
-        $passenger = Passenger::where('user_id', Auth::user()->id)->first(); 
-        
-       
-     
+
+        $passenger = Passenger::where('user_id', $user->id)->first();
+
+        if (!$passenger) {
+            return redirect()->route('home')->with('error', 'Sorry You cannot view your dashboard because you are not a passenger.');
+        }
+
         $carBookings = $passenger->car_bookings()
-                                 ->with(['vehicle', 'vehicle.vehicleType']) 
-                                 ->latest()
-                                 ->paginate($perPage);
+            ->with(['vehicle', 'vehicle.vehicleType'])
+            ->latest()
+            ->paginate($perPage);
 
-       
         $driverBookings = $passenger->driver_bookings()
-                                    ->with('driver') 
-                                    ->latest()
-                                    ->paginate($perPage);
+            ->with('driver')
+            ->latest()
+            ->paginate($perPage);
 
-        
         return view('frontend.dashboard.index', [
             'carBookings' => $carBookings,
             'driverBookings' => $driverBookings,

@@ -239,5 +239,5 @@
         </div>
     </nav>
     <div x-cloak x-show="scrollPos.scrollPercent > 0" :style="{ width: `${scrollPos.scrollPercent}%` }"
-        class="fixed inset-x-0 top-0 h-[1.5px] bg-primary transition-all"></div>
+        class="fixed inset-x-0 top-0 h-[0.3px] bg-primary transition-all"></div>
 </header>
