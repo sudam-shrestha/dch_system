@@ -30,7 +30,7 @@
         </div>
         <div class="my-1 ">
             {{-- Box start --}}
-            <div class="bg-[#E8F1FF]  py-[40px] gap-[24px]  grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 px-[80px] ">
+            <div class="bg-[var(--light-primary)]  py-[40px] gap-[24px]  grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 px-[80px] ">
 
                 <div class="box px-[58px] py-[30px] gap-[10px]">
                     <div class="flex gap-1">
@@ -122,7 +122,7 @@
           @forelse($about->services as $key => $service)
                 <div class=" flex flex-col items-start gap-[20px] flex-wrap">
                 <div class="flex gap-[10px] items-center justify-start">
-                    <div>
+                    <div class="text-primary">
                         {!! $service->svg !!}
                     </div>
                     <h3 class="font-medium text-[24px] border-b-2 border-spacing-1 border-[#000000]  leading-tight pb-0 cursor-pointer">{{ $service->title }}</h3>

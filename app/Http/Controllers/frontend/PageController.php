@@ -50,10 +50,12 @@ class PageController extends Controller
     }
     public function privacy_policy()
     {
+
         $term_policy = TermPolicy::first();
         if (!$term_policy) {
             return redirect()->route('home')->with('error', 'Privacy policy not found!');
         }
+        session()->flash('success', 'Privacy policy found');
         return view('frontend.privacy-policies', compact('term_policy'));
     }
     public function about_us()

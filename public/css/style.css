@@ -2,12 +2,14 @@ body {
     font-family: "Poppins", "sans-serif";
 }
 :root {
-    /* --primary: #0261FF; 
-     --footer: #0261FF; 
-      --primary-hover:#0250d3;  */
-    --primary: #0261ff;
+    --primary: #7402ff; 
+     --footer: #7402ff; 
+      --primary-hover:#7300ff;
+      --light-primary: #e8e6ec;
+    /* --primary: #0261ff;
     --footer: #0261ff;
     --primary-hover: #0261ff;
+     */
     --secondary: #d1d1d1;
     --white: #fff;
     --black: #000;
@@ -225,6 +227,15 @@ input[type="number"] {
 .error {
     color: red;
 }
+.text-primary svg circle {
+    fill: var(--primary); /* your primary color */
+    background-color: var(--primary);
+}
+.text-primary i {
+    color: var(--primary); /* your primary color */
+    background-color: var(--primary);
+}
+
 
 .thumbnail-image.active-thumbnail {
     border: 1px solid var(--primary);
@@ -233,38 +244,207 @@ input[type="number"] {
 }
 
 /* Custom styles for Slick Slider arrows and dots */
-.slick-prev,
-.slick-next {
-    z-index: 10;
-    width: 40px;
-    height: 40px;
-    background: rgba(0, 0, 0, 0.5);
+/* Simplified Slick Slider Styles */
+#driver-review-slider {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 0;
+}
+#vehicle-review-slider {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 0;
+}
+
+
+
+.review-slider .slick-slide {
+    padding: 0 8px;
+    opacity: 0.75;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.review-slider .slick-slide.slick-center {
+    opacity: 1 !important;
+    transform: scale(1.05) !important;
+}
+.slick-slide{
+      padding: 0 8px !important;
+    opacity: 0.75 !important;
+    transition: opacity 0.3s ease, transform 0.3s ease !important;
+
+}
+.slick-slide .slick-active{
+      opacity: 1 !important;
+    transform: scale(1.05) !important;
+}
+
+
+
+
+
+.review-slider .slick-slide > div:hover {
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.review-slider img {
+    width: 70px;
+    height: 70px;
     border-radius: 50%;
+    object-fit: cover;
+    margin: 0 auto;
 }
-.slick-prev:before,
-.slick-next:before {
-    font-size: 24px;
-    color: #ffffff;
+
+.review-slider h3 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #1f2937;
+    margin-top: 1rem;
 }
+
+.review-slider .text-yellow-400 {
+    font-size: 1.125rem;
+    display: flex;
+    justify-content: center;
+    margin: 0.75rem 0;
+}
+
+.review-slider p.text-gray-600 {
+    font-size: 0.875rem;
+    line-height: 1.5;
+    min-height: 4rem;
+    color: #4b5563;
+}
+
+.review-slider p.text-gray-500 {
+    font-size: 0.75rem;
+    color: #6b7280;
+    margin-top: 1rem;
+}
+
+/* Arrow Styles */
+/* Arrow Styles */
+.custom-slick-arrow {
+    z-index: 10;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 50px !important;
+    height: 50px !important;
+    background: #1f2937; /* dark gray bg */
+    border-radius: 50%;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    transition: background 0.3s ease;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.custom-slick-arrow:hover {
+    background: #111827;
+}
+
 .slick-prev {
-    left: -50px;
+    left: -60px !important;
 }
 .slick-next {
-    right: -50px;
+    right: -60px !important;
 }
+
+/* remove old CSS arrow pseudo-elements */
+.custom-slick-arrow::before {
+    display: none !important;
+}
+
+
+.slick-next, .slick-prev {
+  font-size: 0;
+  line-height: 0;
+  position: absolute;
+  top: 50%;
+  display: block;
+  width: 45px !important;
+  height: 45px !important;
+  padding: 2px !important;
+  -webkit-transform: translate(0,-50%);
+  -ms-transform: translate(0,-50%);
+  transform: translate(0,-50%);
+  cursor: pointer;
+  color: transparent;
+  border: none;
+  outline: 0;
+  background: 0 0;
+}
+
+/* CSS Arrow Icons */
+.custom-slick-arrow::before {
+    display: none; /* disable CSS pseudo arrow */
+}
+
+
+.slick-prev::before {
+    transform: translate(-50%, -50%) rotate(135deg);
+}
+
+.slick-next::before {
+    transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+/* Dots Styles */
+.slick-dots {
+    display: flex;
+    justify-content: center;
+    margin-top: 1.5rem;
+}
+
+.slick-dots li {
+    margin: 0 4px;
+}
+
+.slick-dots li button {
+    width: 12px;
+    height: 12px;
+    background: #d1d5db;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    border-radius: 50%;
+    transition: all 0.2s ease;
+}
+
+.slick-dots li.slick-active button {
+    background: var(--primary);
+    transform: scale(1.25);
+}
+
 .slick-dots li button:before {
-    font-size: 12px;
-    color: #ccc;
+    display: none;
 }
-.slick-dots li.slick-active button:before {
-    color: #2563eb;
+
+/* Responsive Adjustments */
+@media (max-width: 1024px) {
+    .custom-slick-arrow {
+        width: 36px;
+        height: 36px;
+    }
+   .custom-slick-arrow::before {
+    display: none; /* disable CSS pseudo arrow */
 }
-@media (max-width: 640px) {
+
     .slick-prev {
-        left: 10px;
+        left: -40px;
     }
     .slick-next {
-        right: 10px;
+        right: -40px;
+    }
+}
+
+@media (max-width: 640px) {
+    .review-slider .slick-slide > div {
+        padding: 1rem;
+    }
+    .review-slider p.text-gray-600 {
+        min-height: 3rem;
     }
 }
 

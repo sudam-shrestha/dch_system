@@ -98,7 +98,7 @@ public function processStep1(Request $request): JsonResponse
     {
         $validator = Validator::make($request->all(), [
             'contact' => ['required', 'string', 'email', 'exists:users,email'],
-            'profile_picture' => ['required', 'image', 'mimes:jpeg,png,jpg', 'max:2048'],
+            'profile_picture' => ['required', 'mimes:jpeg,png,jpg', 'max:2048'],
             'license' => ['required', 'array', 'min:1', 'max:2'],
             'license.*' => ['file', 'mimes:jpeg,png,jpg,pdf', 'max:10240'],
         ]);

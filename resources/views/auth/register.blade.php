@@ -2,7 +2,7 @@
 
 
 
-    <div>
+    <div class="selection:bg-[var(--primary)] selection:text-white">
         <!-- Progress Bar -->
         <div id="progress-bar-container" class="relative mb-12">
             <div class="absolute top-1/2 left-0 w-full h-1 bg-gray-300 transform -translate-y-1/2"></div>
@@ -62,7 +62,7 @@
                                 </svg>
                             </span>
                             <input type="text" id="full-name"
-                                class="w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary transition duration-300 ease-in-out"
+                                class="w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[var(--primary)] transition duration-300 ease-in-out"
                                 placeholder="John Doe" />
                         </div>
                         <p class="error-message text-red-500 text-sm mt-1"></p>
@@ -80,7 +80,7 @@
                                 </svg>
                             </span>
                             <input type="text" id="contact"
-                                class="w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary transition duration-300 ease-in-out"
+                                class="w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[var(--primary)] transition duration-300 ease-in-out"
                                 placeholder="name@email.com" />
                         </div>
                         <p class="error-message text-red-500 text-sm mt-1"></p>
@@ -96,7 +96,7 @@
                             <input type="hidden" name="role" id="role-value" x-model="selected">
                             <!-- 1. The Fake Select Box (a button) -->
                             <button type="button" @click="open = !open" id="role-button"
-                                class="relative w-full  rounded-md border border-gray-300 bg-white py-2 pl-3 pr-10 text-left focus:outline-none focus:ring-2 focus:ring-[#027BFF]">
+                                class="relative w-full  rounded-md border border-gray-300 bg-white py-2 pl-3 pr-10 text-left focus:outline-none focus:ring-2 focus:ring-[var(--primary)]">
 
                                 <!-- Icon on the left -->
                                 <span class="absolute inset-y-0 left-0 flex items-center pl-3">
@@ -137,19 +137,19 @@
                                     <!-- Real Option 1: Passenger -->
                                     <!-- CORRECTED THE HOVER CLASSES HERE -->
                                     <li @click="selected = 'passenger'; selectedLabel = 'Passenger'; open = false"
-                                        class="text-gray-900  select-none relative py-2 pl-10 pr-4 hover:bg-[#0261FF] cursor-pointer hover:text-white">
+                                        class="text-gray-900  select-none relative py-2 pl-10 pr-4 hover:bg-[var(--primary)] cursor-pointer hover:text-white">
                                         <span class="block truncate">Passenger</span>
                                     </li>
 
                                     <!-- Real Option 2: Car Owner -->
                                     <li @click="selected = 'car_owner'; selectedLabel = 'Car Owner'; open = false"
-                                        class="text-gray-900  select-none relative py-2 pl-10 pr-4 hover:bg-[#0261FF] cursor-pointer hover:text-white">
+                                        class="text-gray-900  select-none relative py-2 pl-10 pr-4 hover:bg-[var(--primary)] cursor-pointer hover:text-white">
                                         <span class="block truncate">Car Owner</span>
                                     </li>
 
                                     <!-- Real Option 3: Driver -->
                                     <li @click="selected = 'driver'; selectedLabel = 'Driver'; open = false"
-                                        class="text-gray-900  select-none relative py-2 pl-10 pr-4 hover:bg-[#0261FF] cursor-pointer hover:text-white">
+                                        class="text-gray-900  select-none relative py-2 pl-10 pr-4 hover:bg-[var(--primary)] cursor-pointer hover:text-white">
                                         <span class="block truncate">Driver</span>
                                     </li>
                                 </ul>
@@ -172,7 +172,7 @@
                                 </svg>
                             </span>
                             <input type="password" id="password"
-                                class="w-full pl-10 pr-10 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary transition duration-300 ease-in-out"
+                                class="w-full pl-10 pr-10 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[var(--primary)] transition duration-300 ease-in-out"
                                 placeholder="********" />
 
                             <button type="button"
@@ -203,7 +203,7 @@
                                 </svg>
                             </span>
                             <input type="password" id="confirm-password"
-                                class="w-full pl-10 pr-10 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary transition duration-300 ease-in-out"
+                                class="w-full pl-10 pr-10 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[var(--primary)] transition duration-300 ease-in-out"
                                 placeholder="********" />
 
                             <span
@@ -223,7 +223,7 @@
 
                     <div class="flex items-center">
                         <input id="remember-me" type="checkbox"
-                            class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded ring-1 ring-[#949494]" />
+                            class="h-4 w-4 text-primary focus:ring-[var(--primary)] border-gray-300 rounded ring-1 ring-[#949494]" />
                         <label for="remember-me" class="ml-2 block text-sm font-normal text-[#949494]">Remember
                             me</label>
                     </div>
@@ -288,22 +288,22 @@
                 <p id="verification-error" class="text-red-500 text-center mb-4"></p>
                 <div class="flex justify-center gap-2 sm:gap-4 mb-6 otp-container">
                     <input type="number"
-                        class="otp-input w-12 h-14 sm:w-16 sm:h-16 text-center text-2xl font-semibold border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary"
+                        class="otp-input w-12 h-14 sm:w-16 sm:h-16 text-center text-2xl font-semibold border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
                         maxlength="1" />
                     <input type="number"
-                        class="otp-input w-12 h-14 sm:w-16 sm:h-16 text-center text-2xl font-semibold border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary"
+                        class="otp-input w-12 h-14 sm:w-16 sm:h-16 text-center text-2xl font-semibold border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
                         maxlength="1" />
                     <input type="number"
-                        class="otp-input w-12 h-14 sm:w-16 sm:h-16 text-center text-2xl font-semibold border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary"
+                        class="otp-input w-12 h-14 sm:w-16 sm:h-16 text-center text-2xl font-semibold border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
                         maxlength="1" />
                     <input type="number"
-                        class="otp-input w-12 h-14 sm:w-16 sm:h-16 text-center text-2xl font-semibold border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary"
+                        class="otp-input w-12 h-14 sm:w-16 sm:h-16 text-center text-2xl font-semibold border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
                         maxlength="1" />
                     <input type="number"
-                        class="otp-input w-12 h-14 sm:w-16 sm:h-16 text-center text-2xl font-semibold border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary"
+                        class="otp-input w-12 h-14 sm:w-16 sm:h-16 text-center text-2xl font-semibold border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
                         maxlength="1" />
                     <input type="number"
-                        class="otp-input w-12 h-14 sm:w-16 sm:h-16 text-center text-2xl font-semibold border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary"
+                        class="otp-input w-12 h-14 sm:w-16 sm:h-16 text-center text-2xl font-semibold border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
                         maxlength="1" />
                 </div>
                 <div class="flex justify-between items-center text-sm text-gray-600 mb-8">

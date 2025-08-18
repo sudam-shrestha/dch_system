@@ -15,7 +15,7 @@
         <p class="text-[16px] text-[#000000] mb-2 text-start">
             Enter your details to Sign in
         </p>
-        <div class="space-y-5">
+        <div class="space-y-4">
             <!-- Email -->
             <div class="relative">
                 <label for="email" class="font-bold text-[18px] text-[#000000]">Email</label>
@@ -30,10 +30,10 @@
                         </svg>
                     </span>
                     <input type="email" id="email" name="email"
-                        class="w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary transition duration-300 ease-in-out"
+                        class="w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[var(--primary)] transition duration-300 ease-in-out"
                         placeholder="name@email.com" value="{{ old('email') }}" />
                 </div>
-                <div class="min-h-[15px] mt-1">
+                <div class="min-h-[3px] mt-1">
                     <p class="error-message text-red-500 text-sm" id="email-error"></p>
                     <x-input-error :messages="$errors->get('email')" class="text-red-500 text-sm" />
                 </div>
@@ -52,7 +52,7 @@
                         </svg>
                     </span>
                     <input type="password" name="password" id="password-input"
-                        class="w-full pl-10 pr-10 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary transition duration-300 ease-in-out"
+                        class="w-full pl-10 pr-10 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[var(--primary)] transition duration-300 ease-in-out"
                         placeholder="********" />
                     <button type="button"
                         class="toggle-password absolute inset-y-0 right-0 flex items-center pr-3 cursor-pointer">
@@ -73,7 +73,7 @@
                         </svg>
                     </button>
                 </div>
-                <div class="min-h-[15px] mt-1">
+                <div class="min-h-[3px] mt-1">
                     <p class="error-message text-red-500 text-sm" id="password-error"></p>
                     <x-input-error :messages="$errors->get('password')" class="text-red-500 text-sm" />
                 </div>
@@ -81,11 +81,11 @@
 
             <!-- reCAPTCHA -->
             <div class="relative">
-                <label for="g-recaptcha-response" class="font-bold text-[18px] text-[#000000]">reCAPTCHA</label>
+               
                 <div class="relative mt-1">
                     <div class="g-recaptcha" data-sitekey="{{ config('services.recaptcha.site_key') }}"
                         data-callback="onRecaptchaSuccess" data-expired-callback="onRecaptchaExpired"></div>
-                    <div class="min-h-[15px] mt-1">
+                    <div class="min-h-[3px] mt-1">
                         <p class="error-message text-red-500 text-sm" id="g-recaptcha-response-error"></p>
                         <x-input-error :messages="$errors->get('g-recaptcha-response')" class="text-red-500 text-sm" />
                     </div>
@@ -96,7 +96,7 @@
             <div class="flex justify-between items-center mx-1">
                 <div class="flex items-center">
                     <input id="remember-me" type="checkbox" value="1" name="remember"
-                        class="h-4 w-4 cursor-pointer text-primary focus:ring-primary border-gray-600 hover:border-gray-900 rounded ring-1 ring-gray-600 transition duration-300 ease-in-out" />
+                        class="h-4 w-4 cursor-pointer text-primary focus:ring-[var(--primary)] border-gray-600 hover:border-gray-900 rounded ring-1 ring-gray-600 transition duration-300 ease-in-out" />
                     <label for="remember-me"
                         class="ml-2 block text-sm font-normal text-gray-600 cursor-pointer hover:text-gray-900">Remember
                         me</label>
