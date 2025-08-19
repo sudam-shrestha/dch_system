@@ -23,11 +23,11 @@
 
 
         <div
-            class="grid grid-cols-1 md:grid-cols-2 gap-12 px-6 lg:px-[205px] lg:gap-y-3 lg:gap-x-7 lg:absolute lg:-top-[30px] lg:right-[100px]">
+            class="grid grid-cols-1 md:grid-cols-2 gap-14 px-6 lg:pr-[170px] lg:pl-[248px] lg:gap-y-3 lg:gap-x-14 lg:absolute lg:-top-[30px] lg:right-[100px]">
 
             <!-- Feature 1: 24 Hour Support -->
             @forelse($home_page->whyUs as $key => $service)
-                <div class="flex items-start gap-4 lg:w-[452px] lg:pr-14">
+                <div class="flex items-start gap-6 lg:w-[452px] lg:pr-20">
                 <div class="flex-shrink-0 text-lg text-white flex items-center justify-center p-2 w-10 h-10 bg-primary rounded-md shadow-sm">
                    
                     {!! $service->svg ?? '<i class="fa-solid fa-phone "></i>' !!}
@@ -35,7 +35,7 @@
                 </div>
                 <div >
                     <h3 class="font-semibold text-lg text-[#000000]">{{ $service->title }}</h3>
-                    <p class="text-sm text-gray-600 mt-1 whitespace-wrap ">
+                    <p class="text-sm text-gray-600 mt-1 whitespace-wrap flex flex-wrap ">
                        {!! $service->description ?? 'We offer wide range of cars and drivers that suits
                 your needs..' !!}
                     </p>

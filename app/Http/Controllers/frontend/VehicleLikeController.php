@@ -1,0 +1,33 @@
+<?php
+
+namespace App\Http\Controllers\Frontend;
+
+use App\Http\Controllers\Controller;
+use App\Models\Vehicle;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+
+class VehicleLikeController extends Controller
+{
+    public function toggleLike(Vehicle $vehicle): JsonResponse
+    {
+        $user = Auth::user();
+
+        if (!$user || !$user->passenger) {
+            return response()->json(['error' => 'Authentication required.'], 401);
+        }
+
+        $passenger = $user->passenger;
+        
+        // Toggle attaches if not present, and detaches if present.
+        $result = $passenger->likedVehicles()->toggle($vehicle->id);
+
+        $isLiked = count($result['attached']) > 0;
+
+        return response()->json([
+            'success' => true,
+            'isLiked' => $isLiked,
+        ]);
+    }
+}

@@ -15,7 +15,7 @@ class MyDashboardController extends Controller
     /**
      * Display the user's dashboard with their bookings.
      */
-    public function dashboard()
+     public function dashboard()
     {
         $perPage = 6;
         $user = Auth::user();
@@ -35,16 +35,30 @@ class MyDashboardController extends Controller
         $carBookings = $passenger->car_bookings()
             ->with(['vehicle', 'vehicle.vehicleType'])
             ->latest()
-            ->paginate($perPage);
+            // Use a different page name for this paginator
+            ->paginate($perPage, ['*'], 'carPage'); 
 
         $driverBookings = $passenger->driver_bookings()
             ->with('driver')
             ->latest()
-            ->paginate($perPage);
+            // Use a different page name for this paginator
+            ->paginate($perPage, ['*'], 'driverPage'); 
+
+        // ADDED: Fetch liked vehicles
+        $likedVehicles = $passenger->likedVehicles()
+            ->latest()
+             // Use a different page name for this paginator
+            ->paginate($perPage, ['*'], 'likedPage');
+
+        $likedDrivers = $passenger->likedDrivers()
+        ->latest()
+        ->paginate($perPage, ['*'], 'likedDriverPage');
 
         return view('frontend.dashboard.index', [
             'carBookings' => $carBookings,
             'driverBookings' => $driverBookings,
+            'likedVehicles' => $likedVehicles, 
+            'likedDrivers' => $likedDrivers
         ]);
     }
      public function cancelCarBooking(CarBooking $booking)

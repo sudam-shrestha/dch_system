@@ -14,7 +14,7 @@
       <div>
         <label for="first-name" class="block text-sm font-semibold leading-6 text-gray-900">First name <span class="text-red-500">*</span></label>
         <div class="mt-2.5">
-          <input type="text"  name="first_name" id="first-name" autocomplete="given-name" class="block w-full rounded-md border-0 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-primary sm:text-sm sm:leading-6">
+          <input type="text"  name="first_name" id="first-name" autocomplete="given-name" class="block w-full rounded-md border-0 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2  focus:ring-[var(--primary)] sm:text-sm sm:leading-6">
           <div class="min-h-[15px] mt-2">
             <p class="error-message text-red-500 text-sm hidden" id="first_name-error"></p>
             @error('first_name')
@@ -28,7 +28,7 @@
       <div>
         <label for="last-name" class="block text-sm font-semibold leading-6 text-gray-900">Last name <span class="text-red-500">*</span></label>
         <div class="mt-2.5">
-          <input type="text" name="last_name" id="last-name" autocomplete="family-name" class="block w-full rounded-md border-0 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-primary sm:text-sm sm:leading-6">
+          <input type="text" name="last_name" id="last-name" autocomplete="family-name" class="block w-full rounded-md border-0 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2  focus:ring-[var(--primary)] sm:text-sm sm:leading-6">
           <div class="min-h-[15px] mt-2">
             <p class="error-message text-red-500 text-sm hidden" id="last_name-error"></p>
             @error('last_name')
@@ -42,7 +42,7 @@
       <div class="sm:col-span-2">
         <label for="email" class="block text-sm font-semibold leading-6 text-gray-900">Email <span class="text-red-500">*</span></label>
         <div class="mt-2.5">
-          <input type="email" name="email" id="email" autocomplete="email" class="block w-full rounded-md border-0 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-primary sm:text-sm sm:leading-6">
+          <input type="email" name="email" id="email" autocomplete="email" class="block w-full rounded-md border-0 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2  focus:ring-[var(--primary)] sm:text-sm sm:leading-6">
           <div class="min-h-[15px] mt-2">
             <p class="error-message text-red-500 text-sm hidden" id="email-error"></p>
             @error('email')
@@ -56,7 +56,7 @@
       <div class="sm:col-span-2">
         <label for="message" class="block text-sm font-semibold leading-6 text-gray-900">Message <span class="text-red-500">*</span></label>
         <div class="mt-2.5">
-          <textarea name="message" id="message" rows="4" class="block w-full rounded-md border-0 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-primary sm:text-sm sm:leading-6"></textarea>
+          <textarea name="message" id="message" rows="4" class="block w-full rounded-md border-0 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2  focus:ring-[var(--primary)] sm:text-sm sm:leading-6"></textarea>
           <div class="min-h-[15px] mt-2">
             <p class="error-message text-red-500 text-sm hidden" id="message-error"></p>
             @error('message')
