@@ -128,7 +128,7 @@ class ReserveController extends Controller
             'luggages' => 'required|numeric|min:0', // Can be 0
             'notes' => 'nullable|string',
             'passenger_id' => 'required|exists:passengers,id',
-            'car_owner_id' => 'required|exists:users,id',
+            'car_owner_id' => 'required|exists:car_owners,id',
             'vehicle_id' => 'required|exists:vehicles,id',
             'vehicle_type_id' => 'required|exists:vehicle_types,id',
         ]);

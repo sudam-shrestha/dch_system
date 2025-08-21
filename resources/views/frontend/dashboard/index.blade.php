@@ -56,284 +56,59 @@
                 <div class="mt-6">
                     <!-- Vehicle Bookings Panel -->
                     <div x-show="activeTab === 'vehicle'" x-cloak>
-                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                            @forelse ($carBookings as $booking)
-                            <div
-                                class="bg-white rounded-lg shadow-md overflow-hidden border border-gray-200 flex flex-col">
-                                <div class="p-5 flex-grow">
-                                    <div class="flex justify-between items-start gap-3">
-                                        <div>
-                                            <p class="text-sm font-medium text-gray-600">{{ $booking->from }} → {{
-                                                $booking->to }}</p>
-                                            <h3 class="text-lg font-bold text-gray-800 leading-tight">{{
-                                                $booking->vehicle->name ?? 'Trip' }}</h3>
-                                        </div>
-                                        <span
-                                            class="flex-shrink-0 text-xs font-bold py-1 px-2.5 rounded-full capitalize @switch($booking->status) @case('pending') bg-yellow-100 text-yellow-800 @break @case('booked') bg-green-100 text-green-600 @break @case('completed') bg-green-100 text-green-800 @break @case('cancelled') bg-red-100 text-red-800 @break @case('rejected') bg-red-100 text-red-800 @break @default bg-gray-100 text-gray-800 @endswitch">{{
-                                            $booking->status }}</span>
-                                    </div>
-                                    <div class="mt-4 pt-4 border-t border-gray-200">
-                                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                            <div class="flex items-center gap-3"><span
-                                                    class="text-primary flex-shrink-0"><svg
-                                                        xmlns="http://www.w3.org/2000/svg" class="h-5 w-5"
-                                                        viewBox="0 0 20 20" fill="currentColor">
-                                                        <path fill-rule="evenodd"
-                                                            d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z"
-                                                            clip-rule="evenodd" />
-                                                    </svg></span>
-                                                <div>
-                                                    <p class="text-xs text-gray-500">Date</p>
-                                                    <p class="font-semibold text-gray-800">{{
-                                                        \Carbon\Carbon::parse($booking->date)->format('D, M j, Y') }}
-                                                    </p>
-                                                </div>
-                                            </div>
-                                            <div class="flex items-center gap-3"><span
-                                                    class="text-primary flex-shrink-0"><svg
-                                                        xmlns="http://www.w3.org/2000/svg" class="h-5 w-5"
-                                                        viewBox="0 0 20 20" fill="currentColor">
-                                                        <path fill-rule="evenodd"
-                                                            d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.414-1.415L11 9.586V6z"
-                                                            clip-rule="evenodd" />
-                                                    </svg></span>
-                                                <div>
-                                                    <p class="text-xs text-gray-500">Time</p>
-                                                    <p class="font-semibold text-gray-800">{{
-                                                        \Carbon\Carbon::parse($booking->departure_time)->format('h:i A')
-                                                        }}</p>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="my-4 border-t border-dashed border-gray-200"></div>
-                                        <div class="space-y-3">
-                                            <div class="flex items-center gap-3"><span
-                                                    class="text-primary flex-shrink-0"><svg
-                                                        xmlns="http://www.w3.org/2000/svg" class="h-5 w-5"
-                                                        viewBox="0 0 20 20" fill="currentColor">
-                                                        <path
-                                                            d="M9 6a3 3 0 11-6 0 3 3 0 016 0zm-1.559 5.775a4.002 4.002 0 01-2.882 0c-1.346-.92-3.559-2.583-3.559-4.552 0-2.376 1.948-4.225 4.5-4.225s4.5 1.85 4.5 4.225c0 1.969-2.213 3.632-3.559 4.552zM15.441 11.775a4.002 4.002 0 01-2.882 0c-1.346-.92-3.559-2.583-3.559-4.552 0-2.376 1.948-4.225 4.5-4.225s4.5 1.85 4.5 4.225c0 1.969-2.213 3.632-3.559 4.552z" />
-                                                    </svg></span><span class="text-sm text-gray-600">{{
-                                                    $booking->passenger_count }} Passengers</span></div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="bg-gray-50 px-5 py-3 flex justify-between items-center">
-                                    <div class="text-lg font-bold text-gray-700">Amount. ${{
-                                        number_format($booking->final_amount ?? '0', 2) }}</div>
-                                    @if(in_array($booking->status, ['pending', 'booked' ,'rejected']))
-                                    <form id="cancel-car-form-{{ $booking->id }}" method="POST"
-                                        action="{{ route('car-booking.cancel', $booking->id) }}">@csrf<button
-                                            type="button"
-                                            @click.prevent="$dispatch('open-confirm-modal', { formId: 'cancel-car-form-{{ $booking->id }}', title: 'Cancel Vehicle Booking', message: 'Are you sure you want to cancel this booking?' })"
-                                            class="text-sm font-medium text-red-600 hover:text-red-800 transition-colors">Cancel
-                                            Booking</button></form>
-                                    @endif
-                                </div>
-                            </div>
-                            @empty
-                            <div
-                                class="lg:col-span-2 text-center py-16 px-6 bg-white rounded-lg shadow-md border-2 border-dashed">
-                                <svg class="mx-auto h-16 w-16 text-gray-400" xmlns="http://www.w3.org/2000/svg"
-                                    fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                                </svg>
-                                <h3 class="mt-4 text-xl font-medium text-gray-900">No Vehicle Bookings</h3>
-                                <p class="mt-1 text-sm text-gray-500">You haven't booked any vehicles yet. Let's find
-                                    one!</p>
-                                <div class="mt-6"><a href="{{ route('home') }}"
-                                        class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-primary hover:bg-primary-dark">Browse
-                                        Vehicles</a></div>
-                            </div>
-                            @endforelse
+                         {{-- ADDED: Search Input --}}
+                        <div class="mb-4">
+                            <input type="text" id="vehicle-booking-search" name="query" placeholder="Search by location or vehicle name..." class="w-full rounded-md border-gray-300 shadow-sm focus:border-[var(--primary)] focus:ring-[var(--primary)]">
                         </div>
-                        <div class="mt-5">
-                            {{ $carBookings->links() }}
+                         {{-- ADDED: Content Wrapper for AJAX --}}
+                        <div id="vehicle-bookings-content">
+                            @include('frontend.dashboard.partials.vehicle_bookings_list')
                         </div>
+                       
+                       
                     </div>
 
                     <!-- Driver Bookings Panel -->
                     <div x-show="activeTab === 'driver'" x-cloak>
-                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                            @forelse ($driverBookings as $booking)
-                            <div
-                                class="bg-white rounded-lg shadow-md overflow-hidden border border-gray-200 flex flex-col">
-                                <div class="p-5 flex-grow">
-                                    <div class="flex justify-between items-start gap-3">
-                                        <div>
-                                            <p class="text-sm font-medium text-gray-600">{{ str_replace('-', ' ',
-                                                \Illuminate\Support\Str::title($booking->booking_type)) }}</p>
-                                            <h3 class="text-lg font-bold text-gray-800 leading-tight">Trip with {{
-                                                $booking->driver->name ?? 'a driver' }}</h3>
-                                        </div>
-                                        <span class="flex-shrink-0 text-xs font-bold py-1 px-2.5 rounded-full capitalize 
-                                            @switch($booking->status) 
-                                            @case('pending')
-                                             bg-yellow-100 text-yellow-800 
-                                             @break 
-                                             @case('booked') bg-green-100 text-green-600 
-                                             @break 
-                                             @case('completed') bg-green-100 text-green-800 
-                                             @break @case('cancelled') bg-red-100 text-red-800 
-                                             @break 
-                                             @case('rejected') bg-red-100 text-red-800 
-                                             @break 
-                                             @default bg-gray-100 text-gray-800 @endswitch">{{ $booking->status
-                                            }}</span>
-                                    </div>
-                                    <div class="mt-4 pt-4 border-t border-gray-200">
-                                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                            <div class="flex items-center gap-3"><span
-                                                    class="text-primary flex-shrink-0"><svg
-                                                        xmlns="http://www.w3.org/2000/svg" class="h-5 w-5"
-                                                        viewBox="0 0 20 20" fill="currentColor">
-                                                        <path fill-rule="evenodd"
-                                                            d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z"
-                                                            clip-rule="evenodd" />
-                                                    </svg></span>
-                                                <div>
-                                                    <p class="text-xs text-gray-500">Date</p>
-                                                    <p class="font-semibold text-gray-800">{{
-                                                        \Carbon\Carbon::parse($booking->date)->format('D, M j, Y') }}
-                                                    </p>
-                                                </div>
-                                            </div>
-                                            <div class="flex items-center gap-3"><span
-                                                    class="text-primary flex-shrink-0"><svg
-                                                        xmlns="http://www.w3.org/2000/svg" class="h-5 w-5"
-                                                        viewBox="0 0 20 20" fill="currentColor">
-                                                        <path fill-rule="evenodd"
-                                                            d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.414-1.415L11 9.586V6z"
-                                                            clip-rule="evenodd" />
-                                                    </svg></span>
-                                                <div>
-                                                    <p class="text-xs text-gray-500">Time</p>
-                                                    <p class="font-semibold text-gray-800">{{
-                                                        \Carbon\Carbon::parse($booking->departure_time)->format('h:i A')
-                                                        }}</p>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="my-4 border-t border-dashed border-gray-200"></div>
-                                        <div class="space-y-3">
-                                            <div class="flex items-center gap-3"><span
-                                                    class="text-primary flex-shrink-0"><svg
-                                                        xmlns="http://www.w3.org/2000/svg" class="h-5 w-5"
-                                                        viewBox="0 0 20 20" fill="currentColor">
-                                                        <path
-                                                            d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z" />
-                                                    </svg></span><span class="text-sm text-gray-600">{{ $booking->from
-                                                    }} → {{ $booking->to }}</span></div>
-                                            <div class="flex items-center gap-3"><span
-                                                    class="text-primary flex-shrink-0"><svg
-                                                        xmlns="http://www.w3.org/2000/svg" class="h-5 w-5"
-                                                        viewBox="0 0 20 20" fill="currentColor">
-                                                        <path fill-rule="evenodd"
-                                                            d="M4 4a2 2 0 00-2 2v4a2 2 0 002 2v4a2 2 0 002 2h8a2 2 0 002-2v-4a2 2 0 002-2V6a2 2 0 00-2-2H4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1z"
-                                                            clip-rule="evenodd" />
-                                                    </svg></span><span class="text-sm text-gray-600">{{
-                                                    $booking->payment_type ? ucfirst($booking->payment_type) : 'N/A'
-                                                    }}</span></div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="bg-gray-50 px-5 py-3 flex justify-between items-center">
-                                    <div class="text-lg font-bold text-gray-700">Amount. ${{
-                                        number_format($booking->amount ?? "0", 2) }}</div>
-                                    @if(in_array($booking->status, ['pending','rejected']))
-                                    <form id="cancel-driver-form-{{ $booking->id }}" method="POST"
-                                        action="{{ route('driver-booking.cancel', $booking->id) }}">@csrf<button
-                                            type="button"
-                                            @click.prevent="$dispatch('open-confirm-modal', { formId: 'cancel-driver-form-{{ $booking->id }}', title: 'Cancel Driver Booking', message: 'Are you sure you want to cancel this booking?' })"
-                                            class="text-sm font-medium text-red-600 hover:text-red-800 transition-colors">Cancel
-                                            Booking</button></form>
-                                    @endif
-                                </div>
-                            </div>
-                            @empty
-                            <div
-                                class="lg:col-span-2 text-center py-16 px-6 bg-white rounded-lg shadow-md border-2 border-dashed">
-                                <svg class="mx-auto h-16 w-16 text-gray-400" xmlns="http://www.w3.org/2000/svg"
-                                    fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-                                </svg>
-                                <h3 class="mt-4 text-xl font-medium text-gray-900">No Driver Bookings</h3>
-                                <p class="mt-1 text-sm text-gray-500">You haven't booked any personal drivers yet.</p>
-                                <div class="mt-6"><a href="{{ route('home') }}"
-                                        class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-primary hover:bg-primary-dark">Find
-                                        a Driver</a></div>
-                            </div>
-                            @endforelse
+                         {{-- ADDED: Search Input --}}
+                         <div class="mb-4">
+                            <input type="text" id="driver-booking-search" name="query" placeholder="Search by location or driver name..." class="w-full rounded-md border-gray-300 shadow-sm focus:border-[var(--primary)] focus:ring-[var(--primary)]">
                         </div>
-                        <div class="mt-5">
-                            {{ $driverBookings->links() }}
+                        {{-- ADDED: Content Wrapper for AJAX --}}
+                        <div id="driver-bookings-content">
+                            @include('frontend.dashboard.partials.driver_bookings_list')
                         </div>
+                        
                     </div>
 
                     {{-- End Driver Bookings --}}
 
                     {{-- Vehicle Liked --}}
                     <div x-show="activeTab === 'liked'" x-cloak>
-                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                            @forelse ($likedVehicles as $vehicle)
-                            {{-- Re-use your vehicle card component --}}
-                            <x-cards.car-card :vehicle="$vehicle" />
-                            @empty
-                            <div
-                                class="lg:col-span-3 text-center py-16 px-6 bg-white rounded-lg shadow-md border-2 border-dashed">
-                                <svg class="mx-auto h-16 w-16 text-gray-400" xmlns="http://www.w3.org/2000/svg"
-                                    fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
-                                </svg>
-                                <h3 class="mt-4 text-xl font-medium text-gray-900">No Liked Vehicles</h3>
-                                <p class="mt-1 text-sm text-gray-500">You haven't liked any vehicles yet. Start
-                                    exploring!</p>
-                                <div class="mt-6">
-                                    <a href="{{ route('home') }}"
-                                        class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-primary hover:bg-primary-dark">Browse
-                                        Vehicles</a>
-                                </div>
-                            </div>
-                            @endforelse
+                        {{-- ADDED: Search Input --}}
+                         <div class="mb-4">
+                            <input type="text" id="liked-vehicle-search" name="query" placeholder="Search by vehicle name or location..." class="w-full rounded-md border-gray-300 shadow-sm focus:border-[var(--primary)] focus:ring-[var(--primary)]">
                         </div>
-                        <div class="mt-5">
-                            {{ $likedVehicles->links() }}
+                        {{-- ADDED: Content Wrapper for AJAX --}}
+                        <div id="liked-vehicles-content">
+                             @include('frontend.dashboard.partials.liked_vehicles_list')
                         </div>
+                       
                     </div>
 
                     {{-- End Vehicle Liked --}}
 
                     {{-- Driver Liked --}}
                     <div x-show="activeTab === 'liked_driver'" x-cloak>
-                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                            @forelse ($likedDrivers as $driver)
-                          
-                            <x-cards.driver-card :driver="$driver" />
-                            @empty
-                            <div
-                                class="lg:col-span-3 text-center py-16 px-6 bg-white rounded-lg shadow-md border-2 border-dashed">
-                                <svg class="mx-auto h-16 w-16 text-gray-400" xmlns="http://www.w3.org/2000/svg"
-                                    fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
-                                </svg>
-                                <h3 class="mt-4 text-xl font-medium text-gray-900">No Liked Drivers</h3>
-                                <p class="mt-1 text-sm text-gray-500">You haven't liked any drivers yet. Start
-                                    exploring!</p>
-                                <div class="mt-6">
-                                    <a href="{{ route('home') }}"
-                                        class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-primary hover:bg-primary-dark">Browse
-                                        Drivers</a>
-                                </div>
-                            </div>
-                            @endforelse
+                        {{-- ADDED: Search Input --}}
+                         <div class="mb-4">
+                            <input type="text" id="liked-driver-search" name="query" placeholder="Search by driver name or location..." class="w-full rounded-md border-gray-300 shadow-sm focus:border-[var(--primary)] focus:ring-[var(--primary)]">
                         </div>
-                        <div class="mt-5">
-                            {{ $likedDrivers->links() }}
+                        {{-- ADDED: Content Wrapper for AJAX --}}
+                        <div id="liked-drivers-content">
+                            @include('frontend.dashboard.partials.liked_drivers_list')
                         </div>
+                        
                     </div>
                     {{-- End Driver Liked --}}
                 </div>
@@ -415,5 +190,68 @@
             }
         }
     </script>
+    {{-- ADDED: jQuery AJAX Search Script --}}
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+        <script>
+            $(document).ready(function() {
+                let searchTimeout;
+
+                function performSearch(url, data, target) {
+                    $.ajax({
+                        url: url,
+                        type: 'GET',
+                        data: data,
+                        success: function(response) {
+                            $(target).html(response);
+                        },
+                        error: function(xhr) {
+                            console.error('An error occurred:', xhr.responseText);
+                            // Optionally show an error message to the user
+                        }
+                    });
+                }
+
+                // Debounce function to prevent API call on every keystroke
+                function debounceSearch(input, type, target) {
+                    clearTimeout(searchTimeout);
+                    searchTimeout = setTimeout(() => {
+                        const query = $(input).val();
+                        const url = "{{ route('dashboard.search') }}";
+                        performSearch(url, { query: query, type: type }, target);
+                    }, 500); // 500ms delay
+                }
+
+                // Event listeners for each search input
+                $('#vehicle-booking-search').on('keyup', function() {
+                    debounceSearch(this, 'vehicle_bookings', '#vehicle-bookings-content');
+                });
+                $('#driver-booking-search').on('keyup', function() {
+                    debounceSearch(this, 'driver_bookings', '#driver-bookings-content');
+                });
+                $('#liked-vehicle-search').on('keyup', function() {
+                    debounceSearch(this, 'liked_vehicles', '#liked-vehicles-content');
+                });
+                $('#liked-driver-search').on('keyup', function() {
+                    debounceSearch(this, 'liked_drivers', '#liked-drivers-content');
+                });
+
+                // --- Handle AJAX Pagination ---
+                // We use event delegation to capture clicks on pagination links that are loaded via AJAX
+                function handlePagination(containerSelector, inputSelector, type) {
+                    $(document).on('click', `${containerSelector} .pagination a`, function(e) {
+                        e.preventDefault();
+                        const url = $(this).attr('href');
+                        const query = $(inputSelector).val();
+                        performSearch(url, { query: query, type: type }, containerSelector);
+                    });
+                }
+
+                handlePagination('#vehicle-bookings-content', '#vehicle-booking-search', 'vehicle_bookings');
+                handlePagination('#driver-bookings-content', '#driver-booking-search', 'driver_bookings');
+                handlePagination('#liked-vehicles-content', '#liked-vehicle-search', 'liked_vehicles');
+                handlePagination('#liked-drivers-content', '#liked-driver-search', 'liked_drivers');
+
+            });
+        </script>
     @endpush
 </x-frontend-layout>

@@ -116,7 +116,7 @@ class PageController extends Controller
         $meta_keywords = implode(', ', json_decode($driver->meta_keywords) ?? []);
         $meta_description = $driver->meta_description;
         $user = User::where('id', $driver->user_id)->first();
-        $driver_feedbacks = Feedback::where('driver_or_car_owner_id', $user->id)->where('status', 1)->get();
+        $driver_feedbacks = Feedback::where('driver_or_car_owner_id', $user?->id)->where('status', 1)->get() ?? [];
         return view('frontend.driver-details', [
             'driver' => $driver,
             'bookedDates' => $bookedDates,

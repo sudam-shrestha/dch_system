@@ -45,7 +45,7 @@ Route::get('/my-dashboard',[MyDashboardController::class,'dashboard'])->name('my
 Route::post('/my-bookings/car/{booking}/cancel', [MyDashboardController::class, 'cancelCarBooking'])->name('car-booking.cancel');
 Route::post('/my-bookings/driver/{booking}/cancel', [MyDashboardController::class, 'cancelDriverBooking'])->name('driver-booking.cancel');
 Route::post('/contact-us', [PageController::class, 'contact_us'])->name('contact-us');
-
+Route::get('/dashboard/search', [MyDashboardController::class, 'search'])->name('dashboard.search');
 Route::middleware('auth')->group(function () {
     Route::post('/vehicles/{vehicle}/like', [VehicleLikeController::class, 'toggleLike'])->name('vehicle.toggle-like');
     Route::post('/drivers/{driver}/like', [DriverLikeController::class, 'toggleLike'])->name('driver.toggle-like');

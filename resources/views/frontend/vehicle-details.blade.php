@@ -157,7 +157,8 @@
         <!-- Recent Reviews Section -->
         <section class="py-16 px-4 sm:px-10 bg-gray-50 relative">
             <h2 class="text-3xl font-bold text-center text-gray-800 mb-8">Recent <span class="text-primary">Reviews</span></h2>
-            <div id="vehicle-review-slider" class="review-slider mt-8">
+          @if($vehicle_reviews->count() > 0)
+              <div id="vehicle-review-slider" class="review-slider mt-8">
                 @forelse ($vehicle_reviews as $review)
                 <div class="px-2 py-4">
                     <div class="bg-white rounded-lg shadow-md p-6 text-center border border-gray-100 hover:shadow-lg transition-shadow duration-300">
@@ -189,9 +190,12 @@
                     </div>
                 </div>
                 @empty
-                <p class="text-center text-gray-500 text-lg">No reviews yet for this vehicle reviews.</p>
+                <p class="text-center text-gray-500 text-lg">No reviews yet for this vehicle.</p>
                 @endforelse
             </div>
+            @else
+            <div class="max-w-6xl mx-auto px-4 text-3xl font-bold text-center sm:px-6 lg:px-8 my-16 lg:my-24">No reviews yet for this vehicle.</div>
+          @endif
         </section>
 
 

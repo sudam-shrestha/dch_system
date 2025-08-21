@@ -84,7 +84,7 @@ class DriverResource extends Resource
             Forms\Components\TextInput::make('address')
                 ->required()
                 ->maxLength(255),
-            Forms\Components\FileUpload::make('driving_licences')
+            Forms\Components\FileUpload::make('driving_licence')
                 ->required()
                 ->image()
                 ->multiple()

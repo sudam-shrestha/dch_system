@@ -11,7 +11,7 @@ class Driver extends Model
     //
     protected $casts = [
     'language' => 'array',
-    'driving_licences' => 'array',
+    'driving_licence' => 'array',
 ];
 
 
