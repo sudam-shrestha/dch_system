@@ -150,10 +150,10 @@
                             class="mt-3 inline-flex w-full justify-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50 sm:mt-0 sm:w-auto">
                             Cancel
                         </button>
-                        <button @click="submitForm()" type="button"
-                            class="inline-flex w-full justify-center rounded-md bg-red-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-red-500 sm:ml-3 sm:w-auto">
-                            Confirm
-                        </button>
+                       <button @click="confirmAction()" type="button"
+        class="inline-flex w-full justify-center rounded-md bg-red-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-red-500 sm:ml-3 sm:w-auto">
+        Confirm
+    </button>
                     </div>
                 </div>
             </div>
@@ -163,17 +163,27 @@
     @push('scripts')
     <script>
         // This is the JavaScript that powers the global modal
-        function confirmDialog() {
+             function confirmDialog() {
             return {
                 show: false,
                 title: 'Are you sure?',
                 message: 'This action cannot be undone.',
-                formToSubmit: null,
+                actionUrl: null,
+                cardToRemoveId: null,
+                // NEW properties for managing UI state
+                gridWrapperId: null,
+                emptyStateId: null,
+                paginationId: null,
 
                 open(detail) {
                     this.title = detail.title || this.title;
                     this.message = detail.message || this.message;
-                    this.formToSubmit = detail.formId;
+                    this.actionUrl = detail.action;
+                    this.cardToRemoveId = detail.cardId;
+                    // Store the new IDs
+                    this.gridWrapperId = detail.gridWrapperId;
+                    this.emptyStateId = detail.emptyStateId;
+                    this.paginationId = detail.paginationId;
                     this.show = true;
                 },
                 
@@ -181,11 +191,60 @@
                     this.show = false;
                 },
                 
-                submitForm() {
-                    if (this.formToSubmit) {
-                        document.getElementById(this.formToSubmit).submit();
+                async confirmAction() {
+                    if (!this.actionUrl) return;
+
+                    try {
+                        const response = await fetch(this.actionUrl, {
+                            method: 'POST',
+                            headers: {
+                                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
+                                'X-Requested-With': 'XMLHttpRequest',
+                                'Accept': 'application/json'
+                            },
+                        });
+
+                        const data = await response.json();
+
+                        if (response.ok) {
+                            const card = document.getElementById(this.cardToRemoveId);
+                            const gridWrapper = document.getElementById(this.gridWrapperId);
+                            
+                            if (card) {
+                                // Animate and remove the card
+                                card.style.transition = 'opacity 0.3s, transform 0.3s';
+                                card.style.opacity = '0';
+                                card.style.transform = 'scale(0.9)';
+                                setTimeout(() => {
+                                    card.remove();
+
+                                    // THE UPDATE: Check if the grid is now empty
+                                    // We check the first child of the wrapper, which is the grid itself
+                                    if (gridWrapper && gridWrapper.children[0] && gridWrapper.children[0].children.length === 0) {
+                                        const emptyState = document.getElementById(this.emptyStateId);
+                                        const pagination = document.getElementById(this.paginationId);
+
+                                        // Hide the grid wrapper and pagination
+                                        gridWrapper.style.display = 'none';
+                                        if (pagination) pagination.style.display = 'none';
+
+                                        // Show the empty state message
+                                        if (emptyState) emptyState.style.display = 'block';
+                                    }
+
+                                }, 300); // Wait for animation to finish
+                            }
+                            
+                            window.dispatchEvent(new CustomEvent('show-flash-message', { detail: { type: 'success', message: data.message }}));
+                        } else {
+                            throw new Error(data.message || 'An unknown error occurred.');
+                        }
+
+                    } catch (error) {
+                        window.dispatchEvent(new CustomEvent('show-flash-message', { detail: { type: 'error', message: error.message }}));
+                    } finally {
+                        this.close();
                     }
-                    this.close();
                 }
             }
         }

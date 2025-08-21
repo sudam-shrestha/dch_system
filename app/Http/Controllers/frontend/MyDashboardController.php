@@ -187,36 +187,67 @@ public function search(Request $request)
     return response()->json(['error' => 'Invalid type.'], 400);
 }
 
-     public function cancelCarBooking(CarBooking $booking)
-    {
-        // Authorization: Ensure the user owns this booking
-     
+   
 
-        // Logic: Only allow cancellation for pending or confirmed bookings
-        if (in_array($booking->status, ['pending','rejected','booked'])) {
-            $booking->delete();
-           
-            return redirect()->route('my-dashboard.main')->with('success', 'Vehicle booking has deleted.');
+// ... your other methods ...
+
+public function cancelCarBooking(Request $request, CarBooking $booking) // Add Request
+{
+    // Authorization: You should add a policy or gate here for security
+    // For example: Gate::authorize('cancel', $booking);
+
+    if (in_array($booking->status, ['pending', 'rejected', 'booked'])) {
+        $booking->delete();
+        
+        // THE AJAX CHANGE: Check if the request is AJAX
+        if ($request->ajax()) {
+            return response()->json([
+                'status' => 'success',
+                'message' => 'Vehicle booking has been deleted.'
+            ]);
         }
-
-        return redirect()->route('my-dashboard.main')->with('error', 'This booking cannot be cancelled.');
+        
+        return redirect()->route('my-dashboard.main')->with('success', 'Vehicle booking has been deleted.');
     }
 
-    /**
-     * Cancel a specific driver booking for the authenticated user.
-     */
-    public function cancelDriverBooking(DriverBooking $booking)
-    {
-        // Authorization: Ensure the user owns this booking
-      
+    // Handle error case for AJAX
+    if ($request->ajax()) {
+        return response()->json([
+            'status' => 'error',
+            'message' => 'This booking cannot be deleted.'
+        ], 422); // 422 Unprocessable Entity is a good status code here
+    }
 
-        // Logic: Only allow cancellation for pending or confirmed bookings
-        if (in_array($booking->status, ['pending','booked','rejected'])) {
-            $booking->delete();
-            return redirect()->route('my-dashboard.main')->with('success', 'Driver booking has been deleted');
+    return redirect()->route('my-dashboard.main')->with('error', 'This booking cannot be deleted.');
+}
+
+public function cancelDriverBooking(Request $request, DriverBooking $booking) // Add Request
+{
+    // Authorization check
+    
+    if (in_array($booking->status, ['pending', 'booked', 'rejected'])) {
+        $booking->delete();
+
+        // THE AJAX CHANGE: Check if the request is AJAX
+        if ($request->ajax()) {
+            return response()->json([
+                'status' => 'success',
+                'message' => 'Driver booking has been deleted.'
+            ]);
         }
 
-
-        return redirect()->route('my-dashboard.main')->with('error', 'This booking cannot be deleted.');
+        return redirect()->route('my-dashboard.main')->with('success', 'Driver booking has been deleted.');
     }
+
+    // Handle error case for AJAX
+    if ($request->ajax()) {
+        return response()->json([
+            'status' => 'error',
+            'message' => 'This booking cannot be deleted.'
+        ], 422);
+    }
+
+    return redirect()->route('my-dashboard.main')->with('error', 'This booking cannot be deleted.');
+}
+
 }
