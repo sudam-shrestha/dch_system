@@ -21,6 +21,7 @@ class ContactRequest extends FormRequest
      */
     public function rules(): array
     {
+      
         return [
             //
             'first_name' => ['required', 'string', 'max:255'],
@@ -29,4 +30,7 @@ class ContactRequest extends FormRequest
             'message' => ['required', 'string', 'max:255'],
         ];
     }
+
+
+ 
 }

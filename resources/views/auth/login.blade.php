@@ -82,7 +82,8 @@
             <!-- reCAPTCHA -->
             <div class="relative">
                
-                <div class="relative mt-1">
+                @if(config('services.recaptcha.secret_key'))
+                    <div class="relative mt-1">
                     <div class="g-recaptcha" data-sitekey="{{ config('services.recaptcha.site_key') }}"
                         data-callback="onRecaptchaSuccess" data-expired-callback="onRecaptchaExpired"></div>
                     <div class="min-h-[3px] mt-1">
@@ -90,6 +91,7 @@
                         <x-input-error :messages="$errors->get('g-recaptcha-response')" class="text-red-500 text-sm" />
                     </div>
                 </div>
+                @endif
             </div>
 
             <!-- Remember Me and Forgot Password -->

@@ -18,7 +18,11 @@
 
                         <!-- Car Image -->
                         <div class="lg:w-1/2 flex justify-center lg:justify-end z-10">
-                            <img src="{{ Storage::url($home_page->register_cta_image) }}" alt="White Pickup Truck" class="w-full max-w-lg">
+                          @if($home_page && $home_page->register_cta_image)
+                              <img src="{{ Storage::url($home_page->register_cta_image) }}" alt="White Pickup Truck" class="w-full max-w-lg">
+                           @else
+                              <img src="{{ asset('images/register-cta.png') }}" alt="White Pickup Truck" class="w-full max-w-lg">
+                          @endif
                         </div>
                     </div>
                     

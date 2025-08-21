@@ -38,6 +38,6 @@
 
   </div>
  @empty
-   <div class="max-w-6xl mx-auto px-4 text-3xl font-bold text-center sm:px-6 lg:px-8 my-24">No faqs found</div>
+   <div class="max-w-6xl mx-auto px-4 text-3xl font-bold text-center sm:px-6 lg:px-8 my-16 lg:my-24">No faqs found</div>
  @endforelse
 </section>

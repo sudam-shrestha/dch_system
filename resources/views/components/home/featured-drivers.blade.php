@@ -14,7 +14,7 @@
                   
             @empty
             <div class="col-span-full my-24">
-            <p class="text-center text-3xl font-bold">No drivers found</p>
+            <div class="max-w-6xl mx-auto px-4 text-3xl font-bold text-center sm:px-6 lg:px-8 my-16 lg:my-24">No drivers found</div>
             </div>
             @endforelse
             </div>

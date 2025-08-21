@@ -26,11 +26,23 @@ class AuthenticatedSessionController extends Controller
     /**
      * Handle an incoming authentication request.
      */
-     public function store(LoginRequest $request): JsonResponse // <-- Change return type
+     public function store(LoginRequest $request): JsonResponse 
     {
-        // The LoginRequest class already validates email, password, and reCAPTCHA.
-        // The authenticate() method will attempt to log the user in.
-        // If it fails, it throws a ValidationException, which we will catch.
+          if (!config('services.recaptcha.secret_key')) {
+            // Flash the reCAPTCHA error to session with priority
+            $errors = session()->get('errors_list', []);
+            array_unshift($errors, [
+                'type' => 'error',
+                'message' => 'Please configure the reCAPTCHA secret key in the .env file',
+                'priority' => 1 // Higher priority to show first
+            ]);
+            session()->flash('errors_list', $errors);
+
+            return response()->json([
+                'message' => 'Please configure the reCAPTCHA secret key in the .env file',
+                'redirect' => session()->pull('url.intended', route('login', absolute: false))
+            ], 422); // Use 422 status for validation-like error
+        }
 
         try {
             $request->authenticate();

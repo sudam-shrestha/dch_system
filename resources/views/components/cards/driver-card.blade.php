@@ -138,6 +138,7 @@ x-data="{
         <div class="flex justify-between items-center w-full">
             <div class="flex gap-4 w-[281px] h-[40px]">
                 <x-main-button href="{{ route('driver.details',$driver->slug) }}">Hire Now</x-main-button>
+                
 <!-- Outer DIV for background, layout, and spacing -->
 <div class="flex items-center justify-center bg-[#EBEBEB] rounded-[5px] w-[48px] h-[40px]">
 
@@ -169,12 +170,12 @@ x-data="{
     class="w-full h-full flex items-center justify-center rounded-[5px] focus:outline-none focus:ring-2 focus:ring-primary focus:ring-opacity-50"
     aria-label="Like this driver">
 
-        <!-- The visual SVG ICON. It changes based on the 'isLiked' state. -->
+        
         <svg class="block transition-all duration-200 ease-out cursor-pointer"
              :class="{
-                'fill-red-500 stroke-red-500 transform scale-110': isLiked, /* Liked State: Filled, Red, Bigger */
-                'fill-none stroke-gray-600': !isLiked,                      /* Unliked State: Outline only */
-                'animate-heartbeat': isLiking                               /* Click Animation */
+                'fill-red-500 stroke-red-500 transform scale-110': isLiked, 
+                'fill-none stroke-gray-600': !isLiked,                     
+                'animate-heartbeat': isLiking                             
              }"
              xmlns="http://www.w3.org/2000/svg" width="20" height="18" viewBox="0 0 24 24"
              stroke-width="2" 

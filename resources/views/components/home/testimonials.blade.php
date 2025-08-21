@@ -18,7 +18,8 @@
     </div>
 
     <!-- Testimonial Slider Container -->
-    <div class="testimonial-slider">
+  @if($testimonials->count() > 0)
+  <div class="testimonial-slider">
         <!-- Testimonial Card 1 -->
         @forelse($testimonials as $key => $testimonial)
         <div class="px-3">
@@ -48,11 +49,15 @@
             </div>
         </div>
         @empty
-        <p class="text-center text-3xl font-bold">No testimonials found.</p>
+        <div class="max-w-6xl mx-auto px-4 text-3xl font-bold text-center sm:px-6 lg:px-8 my-16 lg:my-24">No testimonials found</div>
         @endforelse
 
 
 
 
     </div>
+    
+    @else
+ <div class="max-w-6xl mx-auto px-4 text-3xl font-bold text-center sm:px-6 lg:px-8 my-16 lg:my-24">No testimonials found</div>
+  @endif
 </section>
