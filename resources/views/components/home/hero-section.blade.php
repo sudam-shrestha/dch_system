@@ -6,7 +6,6 @@
           <p class="font-bold text-gray-800 text-[32px] sm:text-[38px] md:text-[48px] whitespace-wrap">
     {!! $home_page->hero_title ?? 'Find <span class="text-primary">Cars, Drivers and Passenger</span> at same place' !!}
 </p>
-
             <p class="mt-4 whitespace-wrap font-normal text-[18px]">{!! $home_page->hero_description ?? 'We offer wide range of cars and drivers that suits
                 your needs.' !!} </p>
             
@@ -57,11 +56,7 @@
         <!-- Right Column: Image Slider - FINAL STABLE VERSION -->
         <div class="order-first md:order-last overflow-hidden">
             <div class="hero-image-slider md:-mr-32">
-
-
-
-            
-              
+                          
               @if($home_page && $home_page->hero_images)
                   @forelse($home_page->hero_images as $key => $image)
                 <div>
@@ -72,17 +67,10 @@
                 </div>
                 @empty
                 <p class="text-center text-[#585858] text-3xl font-bold">No hero images</p>
-                @endforelse
                 @else
                <img src="{{ asset('images/header_car.png') }}" alt="{{ __('My-Hero Image') }}">
                 
               @endif
-
-
-
-
-
-
             </div>
         </div>
     </div>

@@ -1,7 +1,9 @@
 <?php
 
+use App\Http\Controllers\frontend\DriverListController;
 use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\Frontend\DriverLikeController;
+use App\Http\Controllers\frontend\CarListController;
 use App\Http\Controllers\frontend\MyDashboardController;
 use App\Http\Controllers\frontend\PageController;
 use App\Http\Controllers\frontend\ReserveController;
@@ -24,8 +26,6 @@ Route::get('/',[PageController::class,'home'])
 
 require __DIR__.'/auth.php';
 
-Route::get('/reservation', [ReserveController::class, 'book'])->name('reservation');
-Route::post('/reservation/reserve', [ReserveController::class, 'reserve'])->name('reserve');
 Route::get('/terms-conditions', [PageController::class, 'terms_conditions'])->name('terms');
 Route::get('/privacy-policy', [PageController::class, 'privacy_policy'])->name('privacy-policy');
 Route::get('/about-us',[PageController::class,'about_us'])->name('about-us');
@@ -53,3 +53,11 @@ Route::middleware('auth')->group(function () {
 Route::get('/test-flash',function(){
     return view('test.flash');
 });
+Route::get('/reservation/{id?}', [ReserveController::class, 'book'])->name('reservation');
+Route::post('/reservation/reserve', [ReserveController::class, 'reserve'])->name('reserve');
+Route::get('/drivers', [DriverListController::class, 'index'])->name('drivers.index');
+Route::get('/drivers/filter', [DriverListController::class, 'filter'])->name('drivers.filter');
+Route::get('/drivers/sort', [DriverListController::class, 'sort'])->name('drivers.sort');
+Route::get('/cars', [CarListController::class, 'index'])->name(('cars.index'));
+Route::get('/cars/filter', [CarListController::class, 'filter'])->name('cars.filter');
+Route::get('/cars/sort', [CarListController::class, 'sort'])->name('cars.sort');

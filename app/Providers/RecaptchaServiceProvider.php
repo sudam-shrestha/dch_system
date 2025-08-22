@@ -21,7 +21,7 @@ class RecaptchaServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        
         $recaptchaConfig = Recaptcha::first();
       
         if ($recaptchaConfig !== null) {
