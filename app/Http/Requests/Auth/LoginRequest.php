@@ -12,6 +12,7 @@ use Illuminate\Validation\ValidationException;
 
 class LoginRequest extends FormRequest
 {
+  
     /**
      * Determine if the user is authorized to make this request.
      */
@@ -27,6 +28,8 @@ class LoginRequest extends FormRequest
      */
     public function rules(): array
     {
+       
+       
         return [
             'email' => ['required', 'string', 'email'],
             'password' => ['required', 'string'],
@@ -37,6 +40,7 @@ class LoginRequest extends FormRequest
     }
     public function messages()
     {
+        
         return [
             'g-recaptcha-response.required' => 'Please verify that you are not a robot.',
         ];
@@ -49,6 +53,7 @@ class LoginRequest extends FormRequest
      */
     public function authenticate(): void
     {
+        
         $this->ensureIsNotRateLimited();
 
         if (! Auth::attempt($this->only('email', 'password'), $this->boolean('remember'))) {

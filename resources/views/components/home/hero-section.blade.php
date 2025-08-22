@@ -56,12 +56,9 @@
         <!-- Right Column: Image Slider - FINAL STABLE VERSION -->
         <div class="order-first md:order-last overflow-hidden">
             <div class="hero-image-slider md:-mr-32">
-
-
-
-            
-              @isset($home_page)
-                @forelse($home_page->hero_images as $key => $image)
+                          
+              @if($home_page && $home_page->hero_images)
+                  @forelse($home_page->hero_images as $key => $image)
                 <div>
                     <div class="aspect-w-4 aspect-h-3">
                         <img class="w-full h-full object-cover" src="{{ Storage::url($image) }}"
@@ -70,15 +67,12 @@
                 </div>
                 @empty
                 <p class="text-center text-[#585858] text-3xl font-bold">No hero images</p>
-                @endforelse
-                @endisset
-
-
-
-
-
-
+                @else
+               <img src="{{ asset('images/header_car.png') }}" alt="{{ __('My-Hero Image') }}">
+                
+              @endif
             </div>
         </div>
     </div>
+    
 </section>

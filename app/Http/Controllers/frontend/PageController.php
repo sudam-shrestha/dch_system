@@ -43,17 +43,19 @@ class PageController extends Controller
     public function terms_conditions()
     {
         $term_policy = TermPolicy::first();
-        if (!$term_policy) {
-            return redirect()->route('home')->with('error', 'Terms and conditions not found!');
-        }
+        // if (!$term_policy) {
+        //     return redirect()->route('home')->with('error', 'Terms and conditions not found!');
+        // }
         return view('frontend.terms-conditions', compact('term_policy'));
     }
     public function privacy_policy()
     {
+
         $term_policy = TermPolicy::first();
-        if (!$term_policy) {
-            return redirect()->route('home')->with('error', 'Privacy policy not found!');
-        }
+        // if (!$term_policy) {
+        //     return redirect()->route('home')->with('error', 'Privacy policy not found!');
+        // }
+       
         return view('frontend.privacy-policies', compact('term_policy'));
     }
     public function about_us()
@@ -114,7 +116,7 @@ class PageController extends Controller
         $meta_keywords = implode(', ', json_decode($driver->meta_keywords) ?? []);
         $meta_description = $driver->meta_description;
         $user = User::where('id', $driver->user_id)->first();
-        $driver_feedbacks = Feedback::where('driver_or_car_owner_id', $user->id)->where('status', 1)->get();
+        $driver_feedbacks = Feedback::where('driver_or_car_owner_id', $user?->id)->where('status', 1)->get() ?? [];
         return view('frontend.driver-details', [
             'driver' => $driver,
             'bookedDates' => $bookedDates,
@@ -124,27 +126,35 @@ class PageController extends Controller
             'driver_feedbacks' => $driver_feedbacks
         ]);
     }
-    public function contact_us(ContactRequest $request)
-    {
-        $validated = $request->validated();
-        $contact = new Contact();
-        $contact->first_name = $validated['first_name'];
-        $contact->last_name = $validated['last_name'];
-        $contact->email = $validated['email'];
-        $contact->message = $validated['message'];
-        $contact->save();
-        $mailData = [
-            'first_name' => $validated['first_name'],
-            'last_name' => $validated['last_name'],
-            'email' => $validated['email'],
-            'message' => $validated['message'],
-        ];
-        foreach (Admin::all() as $admin) {
-            Mail::to($admin->email)->send(new ContactMail($mailData));
+   public function contact_us(ContactRequest $request)
+{
+    $validated = $request->validated();
+
+    // If mail is not configured
+    if (!config('mail.mailer')) {
+        if ($request->expectsJson()) {
+          return response()->json(['message' => 'Mail settings are not configured.'], 422);
+
         }
-       
-        return redirect()->route('home')->with('success', 'Your message has been sent successfully!');
-        
+        return redirect()->route('home')->with('notice', 'Mail settings are not configured.');
     }
+
+    // Save contact
+    $contact = new Contact($validated);
+    $contact->save();
+
+    // Send mails
+    $mailData = $validated;
+    foreach (Admin::all() as $admin) {
+        Mail::to($admin->email)->send(new ContactMail($mailData));
+    }
+
+    // Success response
+    if ($request->expectsJson()) {
+        return response()->json(['message' => 'Your message has been sent successfully!']);
+    }
+
+    return redirect()->route('home')->with('success', 'Your message has been sent successfully!');
+}
 
 }

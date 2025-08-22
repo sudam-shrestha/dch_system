@@ -28,6 +28,7 @@ return new class extends Migration
             $table->integer('final_amount')->nullable();
             $table->string('payment_type')->nullable();
             $table->string('status')->default('pending');
+            $table->text('notes')->nullable();
             $table->text('message')->nullable();
             $table->timestamps();
         });

@@ -37,15 +37,15 @@
             {{ $slot }}
         </div>
 
-        {{--
-        <x-flash-message postion="top-right" /> --}}
+        
+        <x-flash-message postion="top-right" />
 
         <!-- THIS IS THE NEW COMPONENT FOR JAVASCRIPT/AJAX ALERTS -->
          <div id="toast-container" class="fixed z-[9999] w-full max-w-[400px] top-4 right-4 space-y-3">
         <!-- Client-side toasts will be dynamically added here -->
     </div>
 
-     <x-flash-message postion="top-right" />
+     {{-- <x-flash-message postion="top-right" /> --}}
 
 
 

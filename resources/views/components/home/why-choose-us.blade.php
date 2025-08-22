@@ -4,7 +4,11 @@
     <div class="grid grid-cols-1 lg:grid-cols-3">
 
         <div class="flex justify-center lg:justify-start">
-            <img src="{{ Storage::url($home_page->why_us_images[0]) }}" alt="Taxi illustration">
+            @if($home_page && $home_page->why_us_images)
+                <img src="{{ Storage::url($home_page->why_us_images[0])  }}" alt="Taxi illustration">
+            @else
+                <img src="{{ asset('images/front-car2.png') }}" alt="Taxi illustration">
+            @endif
         </div>
 
 
@@ -21,13 +25,14 @@
 
     <div class="mt-12 lg:mt-0 lg:relative ">
 
-
+   @if($home_page && $home_page->whyUs)
         <div
-            class="grid grid-cols-1 md:grid-cols-2 gap-12 px-6 lg:px-[205px] lg:gap-y-3 lg:gap-x-7 lg:absolute lg:-top-[30px] lg:right-[100px]">
+            class="grid grid-cols-1 md:grid-cols-2 gap-14 px-6 lg:pr-[170px] lg:pl-[248px] lg:gap-y-3 lg:gap-x-14 lg:absolute lg:-top-[30px] lg:right-[100px]">
 
             <!-- Feature 1: 24 Hour Support -->
-            @forelse($home_page->whyUs as $key => $service)
-                <div class="flex items-start gap-4 lg:w-[452px] lg:pr-14">
+         
+                @forelse($home_page->whyUs as $key => $service)
+                <div class="flex items-start gap-6 lg:w-[452px] lg:pr-20">
                 <div class="flex-shrink-0 text-lg text-white flex items-center justify-center p-2 w-10 h-10 bg-primary rounded-md shadow-sm">
                    
                     {!! $service->svg ?? '<i class="fa-solid fa-phone "></i>' !!}
@@ -35,7 +40,7 @@
                 </div>
                 <div >
                     <h3 class="font-semibold text-lg text-[#000000]">{{ $service->title }}</h3>
-                    <p class="text-sm text-gray-600 mt-1 whitespace-wrap ">
+                    <p class="text-sm text-gray-600 mt-1 whitespace-wrap flex flex-wrap ">
                        {!! $service->description ?? 'We offer wide range of cars and drivers that suits
                 your needs..' !!}
                     </p>
@@ -45,13 +50,21 @@
             @empty
             <p class="text-center text-3xl font-bold">No services found</p>
             @endforelse
+          
         
         </div>
+          @else
+            <div class="max-w-6xl mx-auto px-4 text-3xl font-bold text-center sm:px-6 lg:px-8 my-24">No services found</div>
+            @endif
 
 
         <div
             class="flex justify-center mt-12 lg:mt-0 lg:justify-end lg:absolute lg:top-[45px] lg:right-0 overflow-x-hidden">
-            <img class="max-w-full h-auto" src="{{ Storage::url($home_page->why_us_images[1]) }}" alt="Car illustration">
+            @if($home_page && $home_page->why_us_images)
+                 <img class="max-w-full h-auto" src="{{ Storage::url($home_page->why_us_images[1]) }}" alt="Car illustration">
+            @else
+             <img class="max-w-full h-auto" src="{{ asset('images/front-car1.png') }}" alt="Car illustration">
+            @endif
         </div>
 
     </div>

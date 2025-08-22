@@ -20,7 +20,9 @@ class ReserveController extends Controller
     public $vehicle;
     public function book($id = null)
     {
-
+ }
+   public function driver_booking_store(Request $request) 
+    {
         $vehicle = Vehicle::find($id);
         $this->vehicle = $vehicle;
         
@@ -83,34 +85,47 @@ class ReserveController extends Controller
         $user = Auth::user();
 
         if (!$user) {
-            return redirect()->route('login')->with('error', 'Please login first');
+            // For AJAX, it's better to return a 401 Unauthorized status
+            return response()->json(['message' => 'Unauthenticated. Please login first.'], 401);
         }
+
         if ($user->role == 'driver' || $user->role == 'car_owner') {
-            return redirect()->back()->with('warning', 'You are not allowed to book a driver.');
+            // Return a 403 Forbidden status
+            return response()->json(['message' => 'You are not allowed to book a driver.'], 403);
         }
-        $validated = request()->validate([
+
+        $validated = $request->validate([
             'passenger_id' => 'required|exists:passengers,id',
             'driver_id' => 'required|exists:drivers,id',
-            'date' => 'required|date',
+            'date' => 'required|date|after_or_equal:today', // Added a server-side date check
             'departure_time' => 'required',
-            'finish_time' => 'nullable',
-            'from' => 'required',
-            'to' => 'required',
+            'from' => 'required|string|max:255',
+            'to' => 'required|string|max:255',
             'payment_type' => 'required|string|in:cash,online',
             'booking_type' => 'required|string|in:one-way,round-trip,tour',
             'notes' => 'nullable|string',
+            // 'finish_time' is not in the form, so removed from validation
         ]);
-        $exists_date = DriverBooking::where('driver_id', $validated['driver_id'])->where('status', 'booked')->whereDate('date', $validated['date'])->exists();
+
+        $exists_date = DriverBooking::where('driver_id', $validated['driver_id'])
+                                    ->where('status', 'booked')
+                                    ->whereDate('date', $validated['date'])
+                                    ->exists();
+        
         if ($exists_date) {
-            return redirect()->back()->with('error', 'This date is already reserved. Please choose another date.');
+            // Return a 409 Conflict error, which is more specific for this case
+            return response()->json([
+                'message' => 'This date is already booked.',
+                'errors' => ['date' => ['This date is already reserved. Please choose another date.']]
+            ], 422); // Using 422 to let the JS handle it like a validation error
         }
+
         try {
             $driver_booking = new DriverBooking();
             $driver_booking->driver_id = $validated['driver_id'];
             $driver_booking->passenger_id = $validated['passenger_id'];
             $driver_booking->date = $validated['date'];
             $driver_booking->departure_time = $validated['departure_time'];
-            $driver_booking->finish_time = $validated['finish_time'] ?? null;
             $driver_booking->from = $validated['from'];
             $driver_booking->to = $validated['to'];
             $driver_booking->payment_type = $validated['payment_type'];
@@ -118,48 +133,52 @@ class ReserveController extends Controller
             $driver_booking->notes = $validated['notes'];
             $driver_booking->status = 'pending';
             $driver_booking->save();
-            return redirect()->back()->with('success', 'Driver booking request sent successfully');
-        } catch (\Exception $e) {
 
-            return redirect()->back()->with('error-session', 'Failed to create driver booking' . $e->getMessage());
+            // Return a success JSON response with a 201 Created status
+            return response()->json(['message' => 'Driver booking request sent successfully!'], 201);
+
+        } catch (\Exception $e) {
+            Log::error('Driver Booking Failed: ' . $e->getMessage());
+            // Return a generic server error
+            return response()->json(['message' => 'An unexpected error occurred. Please try again later.'], 500);
         }
     }
-    public function vehicle_booking_store(Request $request)
+     public function vehicle_booking_store(Request $request)
     {
         $user = Auth::user();
         if (!$user) {
-            return redirect()->route('login')->with('error', 'Please login first');
+            return response()->json(['message' => 'Unauthenticated. Please login first.'], 401);
         }
         if ($user->role == 'driver' || $user->role == 'car_owner') {
-            return redirect()->back()->with('warning', 'You are not allowed to book a vehicle.');
+            return response()->json(['message' => 'You are not allowed to book a vehicle.'], 403);
         }
-
 
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'passengers' => 'required|numeric|min:1',
-            'date' => 'required|date',
+            'date' => 'required|date|after_or_equal:today',
             'from' => 'required|string|max:255',
             'to' => 'required|string|max:255',
             'departure_time' => 'required',
-            'luggages' => 'required|numeric|min:1',
+            'luggages' => 'required|numeric|min:0', // Can be 0
             'notes' => 'nullable|string',
             'passenger_id' => 'required|exists:passengers,id',
-            'car_owner_id' => 'required|exists:users,id',
+            'car_owner_id' => 'required|exists:car_owners,id',
             'vehicle_id' => 'required|exists:vehicles,id',
             'vehicle_type_id' => 'required|exists:vehicle_types,id',
-
         ]);
 
-      
-        $exists_date = CarBooking::where('vehicle_id', $validated['vehicle_id'])->where('status', 'booked')->whereDate('date', $validated['date'])->exists();
+        $exists_date = CarBooking::where('vehicle_id', $validated['vehicle_id'])
+                                 ->whereIn('status', ['booked', 'pending']) // Check for pending requests too
+                                 ->whereDate('date', $validated['date'])
+                                 ->exists();
+
         if ($exists_date) {
-            return redirect()->back()->with('error', 'This date is already reserved. Please choose another date.');
+            return response()->json([
+                'message' => 'This date is already booked or has a pending request.',
+                'errors' => ['date' => ['This date is already reserved. Please choose another date.']]
+            ], 422); // Use 422 to handle like a validation error
         }
-
-       
-
-     
 
         try {
             $car_booking = new CarBooking();
@@ -174,15 +193,16 @@ class ReserveController extends Controller
             $car_booking->to = $validated['to'];
             $car_booking->bag_luggage_count = $validated['luggages'];
             $car_booking->passenger_count = $validated['passengers'];
-            $car_booking->payment_type = "online";
+            $car_booking->payment_type = "online"; // Default or could be a form field
             $car_booking->status = "pending";
             $car_booking->notes = $request->notes;
             $car_booking->save();
 
-            return redirect()->back()->with('success', 'Booking Request sent successfully');
+            return response()->json(['message' => 'Vehicle booking request sent successfully!'], 201);
+
         } catch (\Exception $e) {
-            Log::error($e);
-            return redirect()->back()->with('error-session', 'Something went wrong' . $e->getMessage());
+            Log::error('Vehicle Booking Failed: ' . $e->getMessage());
+            return response()->json(['message' => 'An unexpected error occurred. Please try again later.'], 500);
         }
 
     }

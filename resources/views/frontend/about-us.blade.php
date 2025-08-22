@@ -12,7 +12,11 @@
 
             </div>
             <div class="order-first md:order-last  ">
-                <img class="w-full h-auto " src="{{ Storage::url($about->image) ?? asset('images/header_car.png') }}" alt="{{ __('Hero Image') }}">
+               @if($about && $about->image)
+                 <img class="w-full h-auto " src="{{ Storage::url($about->image) }}" alt="{{ __('Hero Image') }}">
+                @else
+                <img class="w-full h-auto " src="{{ asset('images/header_car.png') }}" alt="{{ __('Hero Image') }}"> 
+               @endif
             </div>
 
         </div>
@@ -30,7 +34,7 @@
         </div>
         <div class="my-1 ">
             {{-- Box start --}}
-            <div class="bg-[#E8F1FF]  py-[40px] gap-[24px]  grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 px-[80px] ">
+            <div class="bg-[var(--light-primary)]  py-[40px] gap-[24px]  grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 px-[80px] ">
 
                 <div class="box px-[58px] py-[30px] gap-[10px]">
                     <div class="flex gap-1">
@@ -67,8 +71,13 @@
     {{-- CEO image --}}
     <section class="my-1 flex flex-col justify-center items-center selection:bg-[var(--primary)] selection:text-white">
         <div class="flex flex-col items-center gap-[50px] text-center mb-[30px]">
-            <img src="{{ Storage::url($about->CEO_image) }}" class="rounded-full w-[181px] h-[186px] object-contain"
+           @if($about && $about->CEO_image)
+             <img src="{{ Storage::url($about->CEO_image) }}" class="rounded-full w-[181px] h-[186px] object-contain"
                 alt="CEO-img">
+            @else
+            <img src="{{ asset('images/CEO.png') }}" class="rounded-full w-[181px] h-[186px] object-contain"
+                alt="CEO-img">
+           @endif
 
             <p class="font-normal text-[18px]">
                 {{ $about->CEO_title ?? 'A word from our CEO' }} - <span class="font-bold">{{ $about->CEO_name ?? 'John Doe' }}</span>
@@ -76,7 +85,7 @@
         </div>
         <div class="text-center flex justify-center items-center whitespace-nowrap">
             <div class="text-center">
-                @if($about->CEO_quotes && is_array($about->CEO_quotes))
+                @if($about && $about->CEO_quotes && is_array($about->CEO_quotes))
         @foreach($about->CEO_quotes as $quote)
             <p>"{!! nl2br(e($quote)) !!}"</p>
         @endforeach
@@ -91,8 +100,9 @@
     <section
         class="my-1  flex flex-col justify-center py-[40px] px-[80px] items-center selection:bg-[var(--primary)] selection:text-white">
         <h3 class="text-[32px]  font-medium mt-[40px]">Meet Our Team</h3>
+        @if($about && $about->teamMembers)
         <div class="w-full grid grid-col-1 md:grid-cols-2 lg:grid-cols-3 gap-[40px] mt-[40px]">
-         @forelse($about->teamMembers as $key => $teamMember)
+            @forelse($about->teamMembers as $key => $teamMember)
                   {{-- Team member --}}
             <div class="team-member flex flex-col items-center">
                 <div class="mb-1">
@@ -106,11 +116,13 @@
             </div>
             {{-- End Team member --}}
          @empty
-            <p class="text-center text-3xl font-bold">No Team Members</p>
+            <div class="max-w-6xl mx-auto px-4 text-3xl font-bold text-center sm:px-6 lg:px-8 my-16 lg:my-24">No testimonials found</div>
          @endforelse
-          
-       
+         
         </div>
+        @else
+           <div class="max-w-6xl mx-auto px-4 text-3xl font-bold text-center sm:px-6 lg:px-8 my-16 lg:my-24">No testimonials found</div>
+        @endif
 
     </section>
     {{-- End Meet Our Team --}}
@@ -118,11 +130,12 @@
     <section
         class="my-1  flex flex-col justify-center py-[40px] px-[80px] items-center selection:bg-[var(--primary)] selection:text-white mb-[80px]">
         <h3 class="text-[32px]  font-medium mt-[40px]">Our services</h3>
+        @if($about && $about->services)
         <div class="w-full grid grid-col-1  lg:grid-cols-2 gap-[24px] mt-[40px]">
-          @forelse($about->services as $key => $service)
+            @forelse($about->services as $key => $service)
                 <div class=" flex flex-col items-start gap-[20px] flex-wrap">
                 <div class="flex gap-[10px] items-center justify-start">
-                    <div>
+                    <div class="text-primary">
                         {!! $service->svg !!}
                     </div>
                     <h3 class="font-medium text-[24px] border-b-2 border-spacing-1 border-[#000000]  leading-tight pb-0 cursor-pointer">{{ $service->title }}</h3>
@@ -134,11 +147,14 @@
                 </div>
             </div>
           @empty
-            <p class="text-center text-3xl font-bold">No Services</p>
+           <div class="max-w-6xl mx-auto px-4 text-3xl font-bold text-center sm:px-6 lg:px-8 my-16 lg:my-24">No testimonials found</div>
           @endforelse
           
-
+          
         </div>
+        @else
+          <div class="max-w-6xl mx-auto px-4 text-3xl font-bold text-center sm:px-6 lg:px-8 my-16 lg:my-24">No services found</div>
+        @endif
 
     </section>
     @push('scripts')
@@ -163,10 +179,10 @@ document.addEventListener("DOMContentLoaded", () => {
         requestAnimationFrame(animate);
     }
 
-    counter("years-of-services", 0, {{ $about->years_of_services }}, 2000);
-    counter("secure-percent", 0, {{ $about->secure_percent }}, 2000);
-    counter("postive-review", 0, {{ $about->postive_reviews_count }}, 2000);
-    counter("rider-count", 0, {{ $about->riders_count }}, 2000);
+    counter("years-of-services", 0, {{ $about->years_of_services ?? 10 }}, 2000);
+    counter("secure-percent", 0, {{ $about->secure_percent ?? 100 }}, 2000);
+    counter("postive-review", 0, {{ $about->postive_reviews_count ?? 200 }}, 2000);
+    counter("rider-count", 0, {{ $about->riders_count ?? 1000 }}, 2000);
 });
 
 

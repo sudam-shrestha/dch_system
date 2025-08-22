@@ -30,74 +30,67 @@
     <x-home.contact />
      {{-- End Contact --}}
 @push('scripts')
-
-<script>
-      // Place this script at the bottom of your Blade file or in your main app.js
-$(document).ready(function(){
-
-  $('.hero-image-slider').slick({
-    // --- DESKTOP SETTINGS (default) ---
-    dots: false,
-    arrows: false,
-    infinite: true,
-    speed: 500,
-    fade: true,
-    cssEase: 'linear',
-    autoplay: true,
-    autoplaySpeed: 5000,
-    
-    // --- RESPONSIVE SETTINGS ---
-    responsive: [
-      {
-        breakpoint: 768, // This is the 'md' breakpoint in Tailwind
-        settings: {
-          dots: false,
-          arrows: false,
-          infinite: true,
-          speed: 500,
-          fade: true,
-          cssEase: 'linear',
-          autoplay: true,
-          autoplaySpeed: 5000,
-        }
-      }
-    ]
-  });
-
-});
-</script>
     <script>
-      
-    // Initialize the Slick Slider
-
-
-        $(document).ready(function(){
-          $('.testimonial-slider').slick({
-            slidesToShow: 3,
-            slidesToScroll: 1,
-            autoplay: true,
-            autoplaySpeed: 3000,
-            arrows: false,
-            dots: true,
-            pauseOnHover: true,
-            responsive: [
-              {
-                breakpoint: 1024, // for tablets
-                settings: {
-                  slidesToShow: 2,
-                  slidesToScroll: 1,
-                }
-              },
-              {
-                breakpoint: 768, // for mobile
-                settings: {
-                  slidesToShow: 1,
-                  slidesToScroll: 1,
-                }
-              }
-            ]
-          });
+       $(document).ready(function(){
+        $('.testimonial-slider').slick({
+        slidesToShow: 3,
+        slidesToScroll: 1,
+        autoplay: true,
+        autoplaySpeed: 3000,
+        arrows: false,
+        dots: true,
+        pauseOnHover: true,
+        responsive: [
+            {
+            breakpoint: 1024, // for tablets
+            settings: {
+                slidesToShow: 2,
+                slidesToScroll: 1,
+            }
+            },
+            {
+            breakpoint: 768, // for mobile
+            settings: {
+                slidesToShow: 1,
+                slidesToScroll: 1,
+            }
+            }
+        ]
         });
+     
+    });
+      
+         // Initialize the Slick Slider
+    $('.hero-image-slider').slick({
+        // --- DESKTOP SETTINGS (default) ---
+        dots: false,
+        arrows: false,
+        infinite: true,
+        speed: 500,
+        fade: true,
+        // cssEase: 'linear', // This was commented out here, which is correct.
+        autoplay: true,
+        autoplaySpeed: 5000,
+        
+        // --- RESPONSIVE SETTINGS ---
+        responsive: [
+          {
+            breakpoint: 768, // This is the 'md' breakpoint in Tailwind
+            settings: {
+              dots: false,
+              arrows: false,
+              infinite: true,
+              speed: 500,
+              fade: true,
+              // cssEase: 'linear', // REMOVE THIS LINE
+              autoplay: true,
+              autoplaySpeed: 5000,
+            }
+          }
+        ]
+    });
+
+   
     </script>
 @endpush
 

@@ -30,5 +30,13 @@ class GeminiAiServiceProvider extends ServiceProvider
             Config::set('gemini.base_url', $geminiAiConfig->gemini_base_url);
             Config::set('gemini.request_timeout', $geminiAiConfig->request_timeout);
         }
+        // else{
+        //     view()->composer(['auth.login', 'auth.register'], function ($view) {
+        //         // Append error message to a session array with error type
+        //         $errors = session()->get('errors_list', []);
+        //         $errors[] = ['type' => 'error', 'message' => 'Gemini settings are not configured.'];
+        //         session()->flash('errors_list', $errors);
+        //     });
+        // }
     }
 }
