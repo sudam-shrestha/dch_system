@@ -136,7 +136,7 @@ class DriverResource extends Resource
     {
         return $table
            ->columns([
-        Tables\Columns\ImageColumn::make('driving_licences.0')
+        Tables\Columns\ImageColumn::make('driving_licence.0')
             ->width(100)
             ->height(100)
             ->extraAttributes(['class' => 'rounded-lg'])

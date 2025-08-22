@@ -14,9 +14,16 @@ class VehicleLikeController extends Controller
     {
         $user = Auth::user();
 
-        if (!$user || !$user->passenger) {
-            return response()->json(['error' => 'Authentication required.'], 401);
-        }
+        // if (!$user || !$user->passenger) {
+        //     return response()->json(['error' => 'Authentication required.'], 401);
+        // }
+          if (!Auth::check() || !$user->passenger) {
+        return response()->json([
+            'success' => false,
+            
+            'message' => 'Please login first to like a vehicle.'
+        ], 401);
+    }
 
         $passenger = $user->passenger;
         

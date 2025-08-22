@@ -50,14 +50,11 @@ Route::middleware('auth')->group(function () {
     Route::post('/vehicles/{vehicle}/like', [VehicleLikeController::class, 'toggleLike'])->name('vehicle.toggle-like');
     Route::post('/drivers/{driver}/like', [DriverLikeController::class, 'toggleLike'])->name('driver.toggle-like');
 });
-Route::get('/test-flash',function(){
-    return view('test.flash');
-});
+
 Route::get('/reservation/{id?}', [ReserveController::class, 'book'])->name('reservation');
 Route::post('/reservation/reserve', [ReserveController::class, 'reserve'])->name('reserve');
 Route::get('/drivers', [DriverListController::class, 'index'])->name('drivers.index');
 Route::get('/drivers/filter', [DriverListController::class, 'filter'])->name('drivers.filter');
 Route::get('/drivers/sort', [DriverListController::class, 'sort'])->name('drivers.sort');
-Route::get('/cars', [CarListController::class, 'index'])->name(('cars.index'));
-Route::get('/cars/filter', [CarListController::class, 'filter'])->name('cars.filter');
-Route::get('/cars/sort', [CarListController::class, 'sort'])->name('cars.sort');
+Route::match(['get', 'post'], '/cars', [CarListController::class, 'index'])->name('cars.index');
+

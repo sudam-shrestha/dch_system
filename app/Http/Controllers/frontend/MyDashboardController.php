@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\CarBooking;
 use App\Models\DriverBooking;
 use App\Models\Passenger;
+use App\Models\Vehicle;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
@@ -15,7 +16,7 @@ class MyDashboardController extends Controller
     /**
      * Display the user's dashboard with their bookings.
      */
-     public function dashboard()
+public function dashboard()
 {
     // Your existing dashboard function remains the same.
     $perPage = 6;
@@ -46,6 +47,7 @@ class MyDashboardController extends Controller
     $likedVehicles = $passenger->likedVehicles()
         ->latest()
         ->paginate($perPage, ['*'], 'likedPage');
+       
 
     $likedDrivers = $passenger->likedDrivers()
         ->latest()

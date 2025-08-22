@@ -157,7 +157,19 @@ x-data="{
                     'Accept': 'application/json'
                 },
             })
-            .then(res => res.ok ? res.json() : Promise.reject(res))
+             .then(res => 
+    res.ok
+        ? res.json()
+        : res.status === 401
+            ? res.json().then(data => {
+                showToast('error', data.message);
+                {{-- window.location.href = data.redirect; --}}
+                return Promise.reject(res);
+              })
+            : Promise.reject(res)
+)
+           
+            
             .then(data => {
                 if(data.success) { isLiked = data.isLiked; } 
                 else { isLiked = originalState; }

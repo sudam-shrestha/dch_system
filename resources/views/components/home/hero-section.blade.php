@@ -1,7 +1,7 @@
 @props(['home_page'])
 <section class="mt-10 md:mt-[60px] selection:bg-[var(--primary)] selection:text-white">
     <div class="hero-section grid md:grid-cols-2 items-center">
-        <!-- Left Column: Text Content (Unchanged) -->
+        
         <div class="ml-4 md:ml-16 order-last md:order-first flex justify-center flex-col">
           <p class="font-bold text-gray-800 text-[32px] sm:text-[38px] md:text-[48px] whitespace-wrap">
     {!! $home_page->hero_title ?? 'Find <span class="text-primary">Cars, Drivers and Passenger</span> at same place' !!}
@@ -66,10 +66,10 @@
                     </div>
                 </div>
                 @empty
-                <p class="text-center text-[#585858] text-3xl font-bold">No hero images</p>
+                <img src="{{ asset('images/header_car.png') }}" alt="{{ __('My-Hero Image') }}">
                 @else
                <img src="{{ asset('images/header_car.png') }}" alt="{{ __('My-Hero Image') }}">
-                
+                @endforelse
               @endif
             </div>
         </div>
