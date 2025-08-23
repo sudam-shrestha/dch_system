@@ -53,8 +53,9 @@ Route::middleware('auth')->group(function () {
 
 Route::get('/reservation/{id?}', [ReserveController::class, 'book'])->name('reservation');
 Route::post('/reservation/reserve', [ReserveController::class, 'reserve'])->name('reserve');
-Route::get('/drivers', [DriverListController::class, 'index'])->name('drivers.index');
-Route::get('/drivers/filter', [DriverListController::class, 'filter'])->name('drivers.filter');
-Route::get('/drivers/sort', [DriverListController::class, 'sort'])->name('drivers.sort');
-Route::match(['get', 'post'], '/cars', [CarListController::class, 'index'])->name('cars.index');
+// Route::get('/drivers', [DriverListController::class, 'index'])->name('drivers.index');
+// Route::get('/drivers/filter', [DriverListController::class, 'filter'])->name('drivers.filter');
+// Route::get('/drivers/sort', [DriverListController::class, 'sort'])->name('drivers.sort');
+Route::match(['get', 'post'], '/vehicles', [CarListController::class, 'index'])->name('cars.index');
+Route::match(['get', 'post'], '/drivers', [DriverListController::class, 'index'])->name('drivers.index');
 

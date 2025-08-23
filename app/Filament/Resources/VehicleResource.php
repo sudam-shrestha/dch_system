@@ -139,6 +139,11 @@ class VehicleResource extends Resource
                         ->required()
                         ->step(0.1)
                         ->numeric(),
+                    
+                    Forms\Components\TextInput::make('price')
+                        ->required()
+                        ->minValue(500)
+                        ->numeric(),
                     Forms\Components\Select::make('status')
                         ->options([
                             'active' => 'Active',
@@ -558,6 +563,10 @@ class VehicleResource extends Resource
                         'active' => 'Active',
                         'inactive' => 'Inactive',
                     ]),
+                Tables\Columns\TextColumn::make('price')
+                    ->sortable()
+                    ->searchable()
+                    ->icon('heroicon-o-currency-dollar'),
                 Tables\Columns\ToggleColumn::make('suv')
                     ->onIcon('heroicon-o-check-circle')
                     ->offIcon('heroicon-o-x-circle')

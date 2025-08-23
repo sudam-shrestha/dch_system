@@ -24,6 +24,8 @@ return new class extends Migration
             $table->string('experience')->nullable();
             $table->string('age')->nullable();
             $table->float('rating')->default(0);
+            $table->float('price')->default(500);
+             $table->foreignId('vehicle_type_id')->nullable()->constrained('vehicle_types');
             $table->json('language')->nullable();
             $table->string('status')->default('inactive');
             $table->boolean('due')->default(false);

@@ -126,8 +126,8 @@
 
         {{-- Button  Part --}}
         <div class="flex justify-between items-center w-full">
-            <div class="flex gap-4 w-[281px] h-[40px]">
-                 <x-main-button href="{{ route('vehicle.details',$vehicle->slug) }}" >Reserve Now</x-main-button>
+            <div class="flex gap-4 w-full h-[40px]">
+                 <x-main-button class="!w-[215px]" href="{{ route('vehicle.details',$vehicle->slug) }}" >Reserve Now</x-main-button>
                  
                 </a>
                 <!-- Outer DIV for background, layout, and spacing -->

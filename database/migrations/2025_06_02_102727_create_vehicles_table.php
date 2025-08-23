@@ -20,6 +20,7 @@ return new class extends Migration
             $table->string('short_description');
             $table->longText('description');
             $table->string('seat');
+            $table->float('price')->default(500);
             $table->string('wheel_drive');
             $table->string('fuel_type')->nullable();
             $table->boolean('ac')->default(0);
