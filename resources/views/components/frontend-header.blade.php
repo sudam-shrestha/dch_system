@@ -12,8 +12,7 @@
                 <a href="{{ route('home') }}" class="{{ Route::is('home') ? 'text-primary' : '' }}">Home</a>
                 <a href="{{ route('cars.index') }}" class="{{ Route::is('cars.index') ? 'text-primary' : '' }}">List of vehicles</a>
                 <a href="{{ route('drivers.index') }}" class="{{ Route::is('drivers.index') ? 'text-primary' : ''  }}">List of Drivers</a>
-                <a href="{{ route('reservation') }}"
-                    class="{{ Route::is('reservation') ? 'text-primary' : '' }}">Reservation</a>
+                
                 <a href="{{ route('about-us') }}" class="{{ Route::is('about-us') ? 'text-primary' : '' }}">How it
                     works</a>
                 <a href="{{ route('terms') }}" class="{{ Route::is('terms') ? 'text-primary' : '' }}">Terms and

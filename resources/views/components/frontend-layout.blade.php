@@ -57,6 +57,19 @@
         </button>
     </div>
 
+    {{-- <div id="global-loader-container">
+    <div class="loader-content">
+        <!-- You can use an SVG for a crisp, scalable icon -->
+        <svg class="loader-car" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+            <path fill="#FFC107" d="M192 32c0 17.7 14.3 32 32 32h64c17.7 0 32-14.3 32-32s-14.3-32-32-32h-64c-17.7 0-32 14.3-32 32zM48 192c-26.5 0-48 21.5-48 48v96c0 26.5 21.5 48 48 48h32v-80c0-8.8 7.2-16 16-16h32c8.8 0 16 7.2 16 16v80h160v-80c0-8.8 7.2-16 16-16h32c8.8 0 16 7.2 16 16v80h32c26.5 0 48-21.5 48-48v-96c0-26.5-21.5-48-48-48H48zM80 432c-26.5 0-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48s-21.5-48-48-48zm352 0c-26.5 0-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48s-21.5-48-48-48zM432 128H80c-17.7 0-32 14.3-32 32v64H464v-64c0-17.7-14.3-32-32-32z"/>
+        </svg>
+        <div class="loader-road">
+            <div class="road-lines"></div>
+        </div>
+        <p class="loader-text">Searching for Cabs...</p>
+    </div>
+</div> --}}
+
   
     <script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.js"></script>
     <script src="{{ asset('assets/js/nepali_date.js') }}" type="text/javascript"></script>
@@ -73,6 +86,50 @@
                 }
             });
         });
+        // Make sure jQuery is loaded before this script
+$(function() {
+
+    // Create a global loader object
+    window.loader = {
+        show: function(message) {
+            // Use flex display to show and center
+            $('#global-loader-container').css('display', 'flex'); 
+          
+            // Set default message if not provided
+            const defaultMessage = "Searching for Cabs...";
+            
+            if (message) {
+                $('.loader-text').text(message);
+            } else {
+                $('.loader-text').text(defaultMessage);
+            }
+            // Use opacity for a smooth fade-in
+            $('#global-loader-container').stop().animate({ opacity: 1 }, 300);
+        },
+        hide: function() {
+            $('#global-loader-container').stop().animate({ opacity: 0 }, 300, function() {
+                // Once faded out, hide it completely
+                $(this).css('display', 'none');
+            });
+        }
+    };
+
+    // ====================================================================
+    //  AUTOMATIC AJAX LOADER
+    //  This is the magic part! The loader will automatically show
+    //  and hide for any AJAX request made with jQuery.
+    // ====================================================================
+    $(document).on({
+        ajaxStart: function() {
+            // You can pass a default message for all AJAX calls
+            window.loader.show("Processing your request...");
+        },
+        ajaxStop: function() {
+            window.loader.hide();
+        }
+    });
+
+});
     </script>
     @stack('scripts')
     <script src="{{ asset('assets/js/flatpicker.js') }}"></script>

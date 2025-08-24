@@ -51,8 +51,8 @@ Route::middleware('auth')->group(function () {
     Route::post('/drivers/{driver}/like', [DriverLikeController::class, 'toggleLike'])->name('driver.toggle-like');
 });
 
-Route::get('/reservation/{id?}', [ReserveController::class, 'book'])->name('reservation');
-Route::post('/reservation/reserve', [ReserveController::class, 'reserve'])->name('reserve');
+// Route::get('/reservation/{id?}', [ReserveController::class, 'book'])->name('reservation');
+// Route::post('/reservation/reserve', [ReserveController::class, 'reserve'])->name('reserve');
 // Route::get('/drivers', [DriverListController::class, 'index'])->name('drivers.index');
 // Route::get('/drivers/filter', [DriverListController::class, 'filter'])->name('drivers.filter');
 // Route::get('/drivers/sort', [DriverListController::class, 'sort'])->name('drivers.sort');

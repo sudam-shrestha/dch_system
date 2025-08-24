@@ -1,5 +1,10 @@
   @props(['home_page'])
-    <section class=" py-0 md:py-10 selection:bg-[var(--primary)] selection:text-white">
+  <div id="register-cta-skeleton">
+    @include('frontend.partials.register-cta-skeleton')
+</div>
+
+
+    <section id="register-cta-content" style="display: none;" class=" py-0 md:py-10 selection:bg-[var(--primary)] selection:text-white">
         <div class="container mx-auto px-1">
             <div class="border-2 border-primary rounded-2xl ">
                 <div class="bg-primary rounded-2xl p-8 md:p-12 relative overflow-hidden">

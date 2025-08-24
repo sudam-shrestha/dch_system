@@ -97,9 +97,9 @@
                                                @mouseleave="showTooltip = false"
                                                class="w-full h-1 bg-[var(--secondary)] rounded-lg appearance-none cursor-pointer
                                                       [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-4 
-                                                      [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:bg-primary 
+                                                      [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:bg-[var(--primary)] 
                                                       [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:shadow-md
-                                                      [&::-moz-range-thumb]:bg-primary [&::-moz-range-thumb]:rounded-full 
+                                                      [&::-moz-range-thumb]:bg-[var(--primary)] [&::-moz-range-thumb]:rounded-full 
                                                       [&::-moz-range-thumb]:w-4 [&::-moz-range-thumb]:h-4">
                                     </div>
                                     <div class="flex justify-between items-center mt-2">
@@ -128,7 +128,7 @@
                                 <!-- Language -->
                                 <div class="flex flex-col mb-6">
                                     <p class="font-semibold py-2 text-gray-700">Language</p>
-                                    @foreach (['English', 'Spanish', 'French', 'German'] as $lang)
+                                    @foreach (['English', 'Hindi','Nepali'] as $lang)
                                         <label class="flex py-2 items-center hover:bg-gray-100 rounded-md transition cursor-pointer">
                                             <input type="radio" name="language" value="{{ $lang }}" class="hidden peer">
                                             <div class="flex justify-center items-center w-5 h-5 rounded border border-gray-400 peer-checked:border-[var(--primary)] peer-checked:bg-[var(--primary)] bg-white transition">
