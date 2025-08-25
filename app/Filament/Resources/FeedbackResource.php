@@ -41,12 +41,13 @@ class FeedbackResource extends Resource
                     ->columns(2)
                     ->schema([
             Forms\Components\Select::make('driver_or_car_owner_id')
-                            ->label('Driver/Car Owner')
+                            ->label('Driver')
                             ->options(
-                                User::whereIn('role', ['driver', 'car_owner'])
-                                    ->select('id', DB::raw("CONCAT(name, ' (', role, ')') as display_name"))
-                                    ->pluck('display_name', 'id')
-                                    ->toArray()
+                                // User::whereIn('role', ['driver', 'car_owner'])
+                                //     ->select('id', DB::raw("CONCAT(name, ' (', role, ')') as display_name"))
+                                //     ->pluck('display_name', 'id')
+                                //     ->toArray()
+                                \App\Models\Driver::pluck('name','id')->toArray()
                             )
                             ->searchable()
                             ->preload()

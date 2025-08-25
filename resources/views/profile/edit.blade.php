@@ -51,4 +51,175 @@
             </div>
         </div>
     </div>
+
+@push('scripts')
+<script>
+$(document).ready(function () {
+    // Helper function to clear validation errors
+    function clearErrors(form) {
+        $(form).find('[id$="_error"]').html('');
+    }
+
+    // --- Profile Information Update ---
+    $('#profile-update-form').on('submit', function (e) {
+        e.preventDefault();
+        var form = this;
+        var formData = new FormData(form);
+        var submitButton = $(form).find('button[type="submit"]');
+        var originalButtonText = submitButton.html();
+
+        $.ajax({
+            url: $(form).attr('action'),
+            type: 'POST',
+            data: formData,
+            processData: false,
+            contentType: false,
+            beforeSend: function () {
+                clearErrors(form);
+                submitButton.prop('disabled', true).html('Saving...');
+            },
+            success: function (response) {
+                showToast('success', response.message || 'Profile updated successfully!');
+                if (response.profile_picture) {
+                    $('#profile-picture-display').attr('src', response.profile_picture);
+                }
+                $('#profile_picture').val(''); // Clear the file input
+
+                 const event = new CustomEvent('profileUpdated', { 
+                    detail: {
+                        name: formData.get('name'),
+                        profilePictureUrl: response.profile_picture
+                    }
+                });
+                document.dispatchEvent(event);
+                
+            },
+            error: function (xhr) {
+                if (xhr.status === 422) {
+                    var errors = xhr.responseJSON.errors;
+                    $.each(errors, function (key, messages) {
+                        $('#' + key + '_error').html(messages.join('<br>'));
+                    });
+                    showToast('error', 'Please correct the errors in the form.');
+                } else {
+                    showToast('error', xhr.responseJSON.message || 'An error occurred.');
+                }
+            },
+            complete: function () {
+                submitButton.prop('disabled', false).html(originalButtonText);
+            }
+        });
+    });
+
+      // --- Password Update --- (ROBUST AND CORRECTED VERSION)
+    $('#password-update-form').on('submit', function (e) {
+        // 1. Prevent the default form submission (page reload)
+        console.log('Password form submit handler triggered');
+        e.preventDefault();
+
+        var form = this;
+        var formData = new FormData(form);
+        var submitButton = $(form).find('button[type="submit"]');
+        var originalButtonText = submitButton.html();
+
+        // 2. Add the PUT method for Laravel's routing. This is crucial.
+        formData.append('_method', 'PUT');
+
+        $.ajax({
+            url: $(form).attr('action'),
+            // 3. The HTTP method must be POST for FormData to work with method spoofing.
+            type: 'POST',
+            data: formData,
+            processData: false,
+            contentType: false,
+            headers: {
+        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') // Add CSRF token
+    },
+            beforeSend: function () {
+                // Clear any previous errors to avoid confusion
+                $(form).find('[id$="_error"]').html('');
+                // Provide user feedback (loading state)
+                submitButton.prop('disabled', true).html('Saving...');
+            },
+            success: function (response) {
+                // Reset the form fields on success
+                $(form)[0].reset();
+                // Show a success toast
+                showToast('success', response.message || 'Password updated successfully!');
+            },
+            error: function (xhr) {
+                // Check if it's a validation error
+                if (xhr.status === 422) {
+                    var errors = xhr.responseJSON.errors;
+                    
+                    // 4. Correctly map Laravel's validation keys to the element IDs
+                    // Laravel key: 'current_password' -> Element ID: 'current_password_error'
+                    // Laravel key: 'password' -> Element ID: 'password_error'
+                    if (errors.current_password) {
+                        $('#current_password_error').html(errors.current_password.join('<br>'));
+                    }
+                    if (errors.password) {
+                        $('#password_error').html(errors.password.join('<br>'));
+                    }
+                    // The password confirmation error is part of the 'password' key message
+                    // so no separate check is needed for 'password_confirmation'.
+
+                    showToast('error', 'Please correct the errors in the form.');
+                } else {
+                    // Handle other server errors (500, 403, etc.)
+                    showToast('error', xhr.responseJSON.message || 'An error occurred while updating the password.');
+                }
+            },
+            complete: function () {
+                // Always re-enable the button after the request is complete
+                submitButton.prop('disabled', false).html(originalButtonText);
+            }
+        });
+    });
+
+    // --- Account Deletion ---
+    $('#delete-account-form').on('submit', function(e) {
+        e.preventDefault();
+        var form = this;
+        var formData = new FormData(form);
+        var submitButton = $(form).find('button[type="submit"]');
+        var originalButtonText = submitButton.html();
+
+        $.ajax({
+            url: $(form).attr('action'),
+            type: 'POST',
+            data: formData,
+            processData: false,
+            contentType: false,
+            beforeSend: function () {
+                clearErrors(form);
+                submitButton.prop('disabled', true).html('Deleting...');
+            },
+            success: function (response) {
+                showToast('success', response.message || 'Account deleted successfully.');
+                // Redirect after a short delay to allow user to see the toast
+                setTimeout(function() {
+                    window.location.href = '/';
+                }, 2000);
+            },
+            error: function (xhr) {
+                if (xhr.status === 422) {
+                     var errors = xhr.responseJSON.errors;
+                     $.each(errors, function (key, messages) {
+                        $('#delete_' + key + '_error').html(messages.join('<br>'));
+                    });
+                    showToast('error', 'Please enter your correct password.');
+                } else {
+                    showToast('error', xhr.responseJSON.message || 'An error occurred.');
+                }
+            },
+            complete: function() {
+                 submitButton.prop('disabled', false).html(originalButtonText);
+            }
+        });
+    });
+
+});
+</script>
+@endpush
 </x-frontend-layout>

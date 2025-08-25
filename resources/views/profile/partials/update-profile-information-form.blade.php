@@ -12,38 +12,26 @@
     <form id="send-verification" method="post" action="{{ route('verification.send') }}">
         @csrf
     </form>
-    <!-- Success Alert -->
+    
+    {{-- Session alerts are kept for non-JS fallbacks or other actions, but AJAX will use toasts. --}}
     @if(Session::has('success-session'))
-    <div x-data="{ show: true }" x-show="show"
-        class="relative bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4">
+    <div x-data="{ show: true }" x-show="show" class="relative bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4">
         <span>{{ Session::get('success-session') }}</span>
-        <button @click="show = false"
-            class="absolute top-0 right-2 mt-2 ml-3 mb-2  mr-3 text-green-700 hover:text-green-900 text-lg font-bold">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-x-lg"
-                viewBox="0 0 16 16">
-                <path
-                    d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z" />
-            </svg>
+        <button @click="show = false" class="absolute top-0 right-2 mt-2 ml-3 mb-2 mr-3 text-green-700 hover:text-green-900 text-lg font-bold">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-x-lg" viewBox="0 0 16 16"><path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z" /></svg>
+        </button>
+    </div>
+    @endif
+    @if(Session::has('error-session'))
+    <div x-data="{ show: true }" x-show="show" class="relative bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
+        <span>{{ Session::get('error-session') }}</span>
+        <button @click="show = false" class="absolute top-0 -right-2 mt-2 mb-2 ml-3 mr-3 text-red-700 hover:text-red-900 text-lg font-bold">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-x-lg" viewBox="0 0 16 16"><path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z" /></svg>
         </button>
     </div>
     @endif
 
-    <!-- Error Alert -->
-    @if(Session::has('error-session'))
-    <div x-data="{ show: true }" x-show="show"
-        class="relative bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
-        <span>{{ Session::get('error-session') }}</span>
-        <button @click="show = false"
-            class="absolute top-0 -right-2 mt-2 mb-2  ml-3 mr-3 text-red-700 hover:text-red-900 text-lg font-bold">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-x-lg"
-                viewBox="0 0 16 16">
-                <path
-                    d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z" />
-            </svg>
-        </button>
-    </div>
-    @endif
-    <form method="post" action="{{ route('profile.update') }}" class="mt-6 space-y-6" enctype="multipart/form-data">
+    <form id="profile-update-form" method="post" action="{{ route('profile.update') }}" class="mt-6 space-y-6" enctype="multipart/form-data">
         @csrf
         @method('patch')
         <div x-data="{photoName: null, photoPreview: null}" class="col-span-6 sm:col-span-4">
@@ -62,7 +50,7 @@
 
             <!-- Current Profile Photo -->
             <div class="mt-2" x-show="! photoPreview">
-                <img src="{{ auth()->user()->profile_picture ? Storage::url(auth()->user()->profile_picture) : asset('images/default-avatar.webp') }}"
+                <img id="profile-picture-display" src="{{ auth()->user()->profile_picture ? Storage::url(auth()->user()->profile_picture) : asset('images/default-avatar.webp') }}"
                     alt="{{ $user->name }}" class="rounded-full h-20 w-20 object-cover">
             </div>
 
@@ -77,34 +65,31 @@
                 {{ __('Select A New Photo') }}
             </x-secondary-button>
 
-            {{-- This correctly displays the error for the 'profile_picture' field --}}
-            <x-input-error :messages="$errors->get('profile_picture')" class="mt-2" />
+            <x-input-error :messages="$errors->get('profile_picture')" class="mt-2" id="profile_picture_error" />
         </div>
 
         <div>
             <x-input-label for="name" :value="__('Name')" />
             <x-text-input id="name" name="name" type="text" class="mt-1 block w-full" :value="old('name', $user->name)"
                 required autofocus autocomplete="name" />
-            <x-input-error class="mt-2" :messages="$errors->get('name')" />
+            <x-input-error class="mt-2" :messages="$errors->get('name')" id="name_error" />
         </div>
 
         <div>
             <x-input-label for="email" :value="__('Email')" />
             <x-text-input id="email" name="email" type="email" class="mt-1 block w-full"
                 :value="old('email', $user->email)" required autocomplete="username" />
-            <x-input-error class="mt-2" :messages="$errors->get('email')" />
+            <x-input-error class="mt-2" :messages="$errors->get('email')" id="email_error" />
 
             @if ($user instanceof \Illuminate\Contracts\Auth\MustVerifyEmail && ! $user->hasVerifiedEmail())
             <div>
                 <p class="text-sm mt-2 text-gray-800">
                     {{ __('Your email address is unverified.') }}
-
                     <button form="send-verification"
                         class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
                         {{ __('Click here to re-send the verification email.') }}
                     </button>
                 </p>
-
                 @if (session('status') === 'verification-link-sent')
                 <p class="mt-2 font-medium text-sm text-green-600">
                     {{ __('A new verification link has been sent to your email address.') }}
@@ -115,12 +100,8 @@
         </div>
 
         <div class="flex items-center gap-4">
-            <x-primary-button>{{ __('Save') }}</x-primary-button>
-
-            @if (session('status') === 'profile-updated')
-            <p x-data="{ show: true }" x-show="show" x-transition x-init="setTimeout(() => show = false, 2000)"
-                class="text-sm text-gray-600">{{ __('Saved.') }}</p>
-            @endif
+            <x-primary-button type="submit">{{ __('Save') }}</x-primary-button>
+            <p id="profile-updated-message" class="text-sm text-gray-600" style="display: none;">{{ __('Saved.') }}</p>
         </div>
     </form>
 </section>

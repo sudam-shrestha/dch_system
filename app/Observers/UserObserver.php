@@ -46,29 +46,20 @@ class UserObserver
      * @return void
      */
     public function updated(User $user): void
-    {
-        // Handle profile picture update if a new file is provided
-        if (request()->hasFile('profile_picture')) {
-            $file = request()->file('profile_picture');
-            $folder = 'profile_pictures';
-            $existingFile = $user->getOriginal('profile_picture'); // Get the original profile picture path
-            $path = $this->uploadFile($file, $folder, $existingFile);
-
-            if ($path) {
-                $user->update(['profile_picture' => $path]);
-                Log::info('Profile picture updated for user', [
-                    'user_id' => $user->id,
-                    'new_path' => $path,
-                    'old_path' => $existingFile
-                ]);
-            } else {
-                Log::warning('Failed to update profile picture for user', [
-                    'user_id' => $user->id
-                ]);
-            }
+{
+    // Handle profile picture cleanup if necessary
+    if ($user->isDirty('profile_picture') && $user->getOriginal('profile_picture')) {
+        $existingFile = $user->getOriginal('profile_picture');
+        $filePath = ltrim(parse_url($existingFile, PHP_URL_PATH), '/') ?: $existingFile;
+        if (Storage::disk('public')->exists($filePath)) {
+            Storage::disk('public')->delete($filePath);
+            Log::info('Old profile picture deleted for user', [
+                'user_id' => $user->id,
+                'old_path' => $filePath
+            ]);
         }
     }
-
+}
     /**
      * Handle the User "deleted" event.
      *

@@ -176,9 +176,8 @@
 
         function onRecaptchaExpired() {
             // Show expiration error via flash message
-            window.dispatchEvent(new CustomEvent('show-flash-message', {
-                detail: { type: 'error', message: 'reCAPTCHA verification expired. Please try again.' }
-            }));
+          
+            showToast('error', 'reCAPTCHA verification expired. Please try again.');
             $('#g-recaptcha-response-error').addClass('hidden').text('');
         }
         $(document).ready(function() {
@@ -208,9 +207,8 @@
                     // Clear all error messages on success
                     $('.error-message').addClass('hidden').text('');
                     // Show success message via flash message
-                    window.dispatchEvent(new CustomEvent('show-flash-message', {
-                        detail: { type: 'success', message: response.message || 'Login successful!' }
-                    }));
+               
+                    showToast('success', response.message || 'Login successful!');
                     // Redirect to intended URL or home
                     setTimeout(() => {
                         window.location.href = response.redirect || '{{ route('home') }}';
@@ -228,9 +226,8 @@ error: function(xhr) {
 
         // A) Handle the "Invalid Credentials" case specifically with a toast
         if (response.message && response.message.includes('These credentials do not match')) {
-            window.dispatchEvent(new CustomEvent('show-flash-message', {
-                detail: { type: 'error', message: response.message }
-            }));
+                  
+                    showToast('error', response.message);
         }
 
         // B) Handle all other field-level validation errors (including reCAPTCHA)
@@ -247,17 +244,15 @@ error: function(xhr) {
                 } else {
                     // Fallback to a toast if a dedicated error field isn't found
                     // This is good for unexpected errors.
-                    window.dispatchEvent(new CustomEvent('show-flash-message', {
-                        detail: { type: 'error', message: messages.join(' ') }
-                    }));
+                 
+                    showToast('error', messages.join(' '));
                 }
             });
         }
     } else {
         // Fallback for non-JSON errors or network issues
-        window.dispatchEvent(new CustomEvent('show-flash-message', {
-            detail: { type: 'error', message: 'An unexpected error occurred. Please try again.' }
-        }));
+         
+            showToast('error', 'An unexpected error occurred. Please try again.');
     }
     
     // Restore scroll position

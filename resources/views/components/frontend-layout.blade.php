@@ -130,7 +130,35 @@ $(function() {
     });
 
 });
+     document.addEventListener('profileUpdated', function (event) {
+                const { name, profilePictureUrl } = event.detail;
+
+                // Find the header elements by their new IDs
+                const headerPic = document.getElementById('header-profile-picture');
+                const headerName = document.getElementById('header-user-name');
+
+                // Update the name if it exists in the event detail
+                if (headerName && name) {
+                    headerName.textContent = name;
+                }
+
+                // Update the profile picture src if it exists in the event detail
+                if (headerPic && profilePictureUrl) {
+                    headerPic.src = profilePictureUrl;
+                }
+            });
+   
+    
     </script>
+    <script type="text/javascript">
+            $(function () {
+                $.ajaxSetup({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    }
+                });
+            });
+        </script>
     @stack('scripts')
     <script src="{{ asset('assets/js/flatpicker.js') }}"></script>
 </body>

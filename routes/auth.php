@@ -37,9 +37,12 @@ Route::middleware('guest')->group(function () {
         ->name('password.store');
  
 });
-Route::middleware('auth')->group(function () {
+
+
+Route::middleware(['auth'])->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    // Route::put('/profile/password', [ProfileController::class, 'updatePassword'])->name('password.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
@@ -63,8 +66,7 @@ Route::middleware('auth')->group(function () {
        
 
 
-    Route::post('confirm-password', [ConfirmablePasswordController::class, 'store'])
-    ->name('password.confirm.store');
+    Route::post('confirm-password', [ConfirmablePasswordController::class, 'store']);
 
     Route::put('password', [PasswordController::class, 'update'])->name('password.update');
 

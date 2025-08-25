@@ -28,11 +28,11 @@
                 <div class="w-[2px] h-9 bg-primary  "></div>
                 <button class="flex items-center gap-2 w-full whitespace-nowrap"
                     @click="showProfileMenu = !showProfileMenu">
-                    <img class="w-[40px] h-[40px] rounded-full" 
+                    <img id="header-profile-picture" class="w-[40px] h-[40px] rounded-full" 
                         src="{{ auth()->user()->profile_picture ? Storage::url(auth()->user()->profile_picture) : asset('images/default-avatar.webp') }}"
                         alt="user-image">
 
-                    <h2 class="font-normal text-[16px]">{{ auth()->user()->name }}</h2>
+                    <h2 id="header-user-name" class="font-normal text-[16px]">{{ auth()->user()->name }}</h2>
                 </button>
                 @else
                 <x-main-button href="{{ route('login') }}" class="!w-[200px]  !gap-2 !whitespace-nowrap">

@@ -26,6 +26,8 @@ class User extends Authenticatable implements MustVerifyEmail
         'email',
         'password',
         'phone',
+        'profile_picture',
+        'role',
         'two_factor_code',
         'two_factor_expires_at',
     ];

@@ -24,7 +24,7 @@ test('password can be confirmed', function () {
 
 
     // now confirm password
-    $response = $this->actingAs($this->user)->post(route('password.confirm.store'), [
+    $response = $this->actingAs($this->user)->post('/confirm-password', [
         'password' => 'password',
     ]);
 

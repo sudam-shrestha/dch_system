@@ -22,6 +22,6 @@
             </div>
         </div>
         <div class="flex justify-center pt-8 rounded-lg text-white text-center {{ $featured_rides->count() == 0 ? 'hidden' : '' }}">
-            <x-main-button class="!font-semibold">View all Rides</x-main-button>
+            <x-main-button href="{{route('cars.index')}}" class="!font-semibold">View all Rides</x-main-button>
         </div>
     </section>

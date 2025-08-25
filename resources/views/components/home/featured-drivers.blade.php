@@ -22,6 +22,6 @@
             </div>
         </div>
         <div class="flex justify-center pt-8 rounded-lg text-white text-center {{ $featured_drivers->count() == 0 ? 'hidden' : '' }}">
-            <x-main-button class="!font-semibold">View all Drivers</x-main-button>
+            <x-main-button  href="{{route('drivers.index')}}" class="!font-semibold">View all Drivers</x-main-button>
         </div>
     </section>
