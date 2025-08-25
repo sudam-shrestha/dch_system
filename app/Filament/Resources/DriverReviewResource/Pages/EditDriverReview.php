@@ -1,15 +1,15 @@
 <?php
 
-namespace App\Filament\Resources\FeedbackResource\Pages;
+namespace App\Filament\Resources\DriverReviewResource\Pages;
 
-use App\Filament\Resources\FeedbackResource;
+use App\Filament\Resources\DriverReviewResource;
 use Filament\Actions;
 use Filament\Notifications\Notification;
 use Filament\Resources\Pages\EditRecord;
 
-class EditFeedback extends EditRecord
+class EditDriverReview extends EditRecord
 {
-    protected static string $resource = FeedbackResource::class;
+    protected static string $resource = DriverReviewResource::class;
 
     protected function getHeaderActions(): array
     {
@@ -17,7 +17,7 @@ class EditFeedback extends EditRecord
             Actions\DeleteAction::make(),
         ];
     }
-    protected function getRedirectUrl(): string
+     protected function getRedirectUrl(): string
     {
         return $this->getResource()::getUrl('index');
     }
@@ -26,6 +26,6 @@ class EditFeedback extends EditRecord
     {
         return Notification::make()
             ->success()
-            ->title('Feedback updated successfully');
+            ->title('Driver Review updated successfully');
     }
 }

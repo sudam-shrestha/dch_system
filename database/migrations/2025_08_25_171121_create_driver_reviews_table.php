@@ -11,9 +11,9 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('feedbacks', function (Blueprint $table) {
+        Schema::create('driver_reviews', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('driver_or_car_owner_id')->nullable()->constrained('users')->cascadeOnDelete();
+            $table->foreignId('driver_id')->nullable()->constrained('drivers')->cascadeOnDelete();
             $table->foreignId('passenger_id')->nullable()->constrained('passengers')->cascadeOnDelete();
             $table->text('message');
             $table->float('rating');
@@ -27,6 +27,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('feedback');
+        Schema::dropIfExists('driver_reviews');
     }
 };
