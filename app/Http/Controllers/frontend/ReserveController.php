@@ -9,28 +9,16 @@ use App\Models\CarOwner;
 use App\Models\Passenger;
 use App\Models\Vehicle;
 use App\Models\VehicleType;
+use Illuminate\Console\View\Components\Alert;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use Pratiksh\Nepalidate\Services\EnglishDate;
-use RealRashid\SweetAlert\Facades\Alert;
+
 
 class ReserveController extends Controller
 {
-    public $vehicle;
-    public function book($id = null)
-    {
- }
-   public function driver_booking_store(Request $request) 
-    {
-        $vehicle = Vehicle::find($id);
-        $this->vehicle = $vehicle;
-        
-        $types = VehicleType::all();
-        // dd($type);
-        return view('frontend.reservation', compact('vehicle', 'types'));
-    }
-    
+   
     public function reserve(Request $request)
     {
        
@@ -75,11 +63,11 @@ class ReserveController extends Controller
         
         //status default pending
         $car_booking->save();
-        Alert::success('Booking Successful', 'Booking request sent successfully');
+        // Alert::success('Booking Successful', 'Booking request sent successfully');
         return redirect()->route('reservation');
 
     }
-    public function driver_booking_store()
+    public function driver_booking_store(Request $request)
     {
 
         $user = Auth::user();

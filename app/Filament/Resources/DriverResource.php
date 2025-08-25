@@ -84,6 +84,17 @@ class DriverResource extends Resource
             Forms\Components\TextInput::make('address')
                 ->required()
                 ->maxLength(255),
+                Forms\Components\Select::make('vehicle_type_id')
+                ->label('Vehicle that driver drives')
+                ->required()
+                        ->relationship('vehicleType', 'name')
+                        ->preload()
+                        ->searchable()
+                        ->createOptionForm([
+                            Forms\Components\TextInput::make('name')
+                                ->required()
+                                ->maxLength(255),
+                        ]),
             Forms\Components\FileUpload::make('driving_licence')
                 ->required()
                 ->image()
@@ -116,6 +127,12 @@ class DriverResource extends Resource
                 ->required()
                 ->numeric()
                 ->default(0),
+            Forms\Components\TextInput::make('price')
+                ->required()
+                ->numeric()
+              
+                ->minValue(500)
+                ->maxValue(2000),
             Forms\Components\Select::make('language')
                 ->options([
                     'English' => 'English',
@@ -136,7 +153,7 @@ class DriverResource extends Resource
     {
         return $table
            ->columns([
-        Tables\Columns\ImageColumn::make('driving_licences.0')
+        Tables\Columns\ImageColumn::make('driving_licence.0')
             ->width(100)
             ->height(100)
             ->extraAttributes(['class' => 'rounded-lg'])
@@ -161,6 +178,18 @@ class DriverResource extends Resource
             ->suffix(' years')
             ->sortable()
             ->icon('heroicon-o-trophy'),
+        Tables\Columns\TextColumn::make('rating')
+            ->searchable()
+            ->sortable()
+            ->icon('heroicon-o-star'),
+        Tables\Columns\TextColumn::make('vehicleType.name')
+          ->searchable()
+            ->sortable()
+            ->icon('heroicon-o-truck'),
+        Tables\Columns\TextColumn::make('price')
+            ->searchable()
+            ->sortable()
+            ->icon('heroicon-o-currency-dollar'),
         Tables\Columns\TextColumn::make('age')
             ->searchable()
             ->sortable()

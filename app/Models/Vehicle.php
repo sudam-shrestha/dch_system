@@ -51,6 +51,7 @@ class Vehicle extends Model
     public function isLikedByCurrentUser(): bool
     {
         $user = Auth::user();
+    
 
         // If no user is logged in, or the user is not a passenger, they can't have liked it.
         if (!$user || !$user->passenger) {

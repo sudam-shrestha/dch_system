@@ -65,6 +65,7 @@ class PageController extends Controller
     }
     public function vehicle_details(Vehicle $vehicle)
     {
+        
         if (!$vehicle) {
             return redirect()->route('home')->with('error', 'Vehicle not found!');
         }

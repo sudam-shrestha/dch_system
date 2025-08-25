@@ -1,5 +1,10 @@
 @props(['faqs'])
-<section class="container  py-10 selection:bg-[var(--primary)] selection:text-white">
+<div id="faq-skeleton">
+  @include('frontend.partials.faq-skeleton')
+</div>
+
+
+<section id="faq-content" style="display: none;" class="container  py-10 selection:bg-[var(--primary)] selection:text-white">
   <h2 class="font-bold text-[32px] text-[#000000] text-center my-10">Frequently Asked <span
       class="text-primary">Questions</span></h2>
 

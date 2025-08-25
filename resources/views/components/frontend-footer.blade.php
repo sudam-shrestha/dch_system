@@ -23,9 +23,9 @@
                 <div class="md:text-left">
                     <h3 class="font-bold text-lg tracking-wider uppercase whitespace-nowrap">Quick Links</h3>
                     <div class="flex flex-col gap-3 mt-4 text-gray-200">
-                        <a href="#" class="hover:text-white">Find Cars</a>
-                        <a href="#" class="hover:text-white">Find Drivers</a>
-                        <a href="#" class="hover:text-white">Book a Ride</a>
+                        <a href="{{ route('cars.index') }}" class="hover:text-white">Find Cars</a>
+                        <a href="{{ route('drivers.index') }}" class="hover:text-white">Find Drivers</a>
+                      
                         <a href="{{ route('about-us') }}" class="hover:text-white">How It Works</a>
                     </div>
                 </div>

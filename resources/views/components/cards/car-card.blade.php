@@ -126,9 +126,9 @@
 
         {{-- Button  Part --}}
         <div class="flex justify-between items-center w-full">
-            <div class="flex gap-4 w-[281px] h-[40px]">
-                 {{-- <x-main-button href="{{ route('vehicle.details',$vehicle->slug) }}" >Reserve Now</x-main-button> --}}
-                 <x-main-button href="{{route('reservation', $vehicle->id)}}">Reserve Now</x-main-button>
+            <div class="flex gap-4 w-full h-[40px]">
+                 <x-main-button class="!w-[215px]" href="{{ route('vehicle.details',$vehicle->slug) }}" >Reserve Now</x-main-button>
+                 
                 </a>
                 <!-- Outer DIV for background, layout, and spacing -->
 <div class="flex items-center justify-center bg-[#EBEBEB] rounded-[5px] w-[48px] h-[40px]">
@@ -149,7 +149,20 @@
                     'Accept': 'application/json'
                 },
             })
-            .then(res => res.ok ? res.json() : Promise.reject(res))
+            
+           .then(res => 
+    res.ok
+        ? res.json()
+        : res.status === 401
+            ? res.json().then(data => {
+                showToast('error', data.message);
+                {{-- window.location.href = data.redirect; --}}
+                return Promise.reject(res);
+              })
+            : Promise.reject(res)
+)
+
+           
             .then(data => {
                 if(data.success) { isLiked = data.isLiked; } 
                 else { isLiked = originalState; }

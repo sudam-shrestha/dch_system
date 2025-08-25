@@ -533,7 +533,7 @@ input[type="number"] {
     }
 }
 .recaptcha-wrapper {
-    transform: scale(0.9); /* Adjust the scale as needed */
+    transform: scale(0.8); /* Adjust the scale as needed */
     transform-origin: 0 0; /* Ensures it scales from the top-left */
 }
 
@@ -548,4 +548,139 @@ input[type="number"] {
     opacity: 1 !important;        /* Ensures it's not transparent */
 }
 
+#global-loader-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(23, 29, 41, 0.85); /* Dark, semi-transparent overlay */
+    z-index: 9999;
+    display: none; /* Hidden by default */
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(5px); /* Awesome frosted glass effect */
+    -webkit-backdrop-filter: blur(5px);
+}
 
+.loader-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* The Car SVG */
+.loader-car {
+    width: 100px;
+    height: 100px;
+    animation: bounce 0.8s infinite ease-in-out;
+}
+
+/* The Road */
+.loader-road {
+    width: 150px;
+    height: 10px;
+    background-color: #444;
+    border-radius: 5px;
+    position: relative;
+    overflow: hidden;
+    margin-top: 15px;
+    border: 2px solid #555;
+}
+
+/* The moving dashed lines on the road */
+.road-lines {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 200%; /* Twice the width to create a seamless loop */
+    background: repeating-linear-gradient(
+        90deg,
+        var(--primary), /* Taxi yellow lines */
+        var(--primary) 15px,
+        transparent 15px,
+        transparent 30px
+    );
+    animation: move-lines 0.5s linear infinite;
+}
+
+/* The Text */
+.loader-text {
+    margin-top: 20px;
+    color: #fff;
+    font-family: 'Arial', sans-serif;
+    font-size: 1.2em;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-shadow: 0 0 10px rgba(7, 102, 255, 0.5);
+    animation: pulse-text 1.5s infinite ease-in-out;
+}
+
+/* =================================================
+   ANIMATION KEYFRAMES
+   ================================================= */
+
+/* Car bouncing animation */
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Road lines moving animation */
+@keyframes move-lines {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-30px); /* Moves by the size of one pattern cycle */
+    }
+}
+
+/* Text pulsing animation */
+@keyframes pulse-text {
+    0%, 100% {
+        opacity: 0.8;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+
+ .hero-image-slider {
+                width: 100%;
+                max-width: 100%;
+                margin: 0;
+            }
+            .hero-image-slider .slide {
+                position: relative;
+                width: 100%;
+                aspect-ratio: 4 / 3;
+            }
+            .hero-image-slider .slide img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+            .hero-image-slider .slick-slide {
+                opacity: 0 !important;
+                transition: opacity 0.5s ease !important;
+            }
+            .hero-image-slider .slick-active {
+                opacity: 1 !important;
+            }
+            .hero-image-slider .slick-dots {
+                bottom: -30px;
+            }
+            .hero-image-slider .slick-dots li button:before {
+                color: var(--primary);
+                font-size: 12px;
+            }
+            .hero-image-slider .slick-dots li.slick-active button:before {
+                color: var(--primary);
+            }

@@ -136,8 +136,8 @@ x-data="{
 
         {{-- Start Button Part --}}
         <div class="flex justify-between items-center w-full">
-            <div class="flex gap-4 w-[281px] h-[40px]">
-                <x-main-button href="{{ route('driver.details',$driver->slug) }}">Hire Now</x-main-button>
+            <div class="flex gap-4 w-full h-[40px]">
+                <x-main-button class="!w-[215px]" href="{{ route('driver.details',$driver->slug) }}">Hire Now</x-main-button>
                 
 <!-- Outer DIV for background, layout, and spacing -->
 <div class="flex items-center justify-center bg-[#EBEBEB] rounded-[5px] w-[48px] h-[40px]">
@@ -157,7 +157,19 @@ x-data="{
                     'Accept': 'application/json'
                 },
             })
-            .then(res => res.ok ? res.json() : Promise.reject(res))
+             .then(res => 
+    res.ok
+        ? res.json()
+        : res.status === 401
+            ? res.json().then(data => {
+                showToast('error', data.message);
+                {{-- window.location.href = data.redirect; --}}
+                return Promise.reject(res);
+              })
+            : Promise.reject(res)
+)
+           
+            
             .then(data => {
                 if(data.success) { isLiked = data.isLiked; } 
                 else { isLiked = originalState; }
