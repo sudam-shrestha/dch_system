@@ -25,7 +25,7 @@ class ProfileUpdateRequest extends FormRequest
                 'max:255',
                 Rule::unique(User::class)->ignore($this->user()->id),
             ],
-            'profile_picture' => ['sometimes', 'image',    'max:10240',  'mimes:jpeg,png,jpg'],
+            'profile_picture' => ['sometimes', 'max:2048',  'mimes:jpeg,png,jpg,webp,avif'],
         ];
     }
 }

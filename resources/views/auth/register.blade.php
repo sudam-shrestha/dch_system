@@ -281,7 +281,7 @@
                         Enter Verification code!
                     </h1>
                 </div>
-                <p class="mb-4 text-center text-[16px] text-[#000000] whitespace-break-spaces">
+                <p class="mb-4 flex justify-center items-center text-center text-[16px] text-[#000000] whitespace-break-spaces">
                     Please enter the verification code sent to your registered
                     email/phone number to complete your verification.
                 </p>
@@ -318,11 +318,11 @@
                 </div>
                 <div class="space-y-4">
                     <button type="button"
-                        class="next-btn w-full bg-primary text-white font-bold py-3 px-4 rounded-lg mt-8 hover:bg-blue-700 transition-colors">
+                        class="next-btn w-full bg-primary text-white font-bold py-3 px-4 rounded-lg mt-8  transition-colors">
                         Verify Code
                     </button>
                     <button type="button"
-                        class="cancel-btn w-full bg-primary text-white font-bold py-3 px-4 rounded-lg mt-8 hover:bg-blue-700 transition-colors">
+                        class="cancel-btn w-full bg-primary text-white font-bold py-3 px-4 rounded-lg mt-8  transition-colors">
                         Cancel
                     </button>
                 </div>

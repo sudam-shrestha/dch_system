@@ -100,7 +100,7 @@ $(document).ready(function () {
                     $.each(errors, function (key, messages) {
                         $('#' + key + '_error').html(messages.join('<br>'));
                     });
-                    showToast('error', 'Please correct the errors in the form.');
+                    showToast('error', errors[Object.keys(errors)[0]][0] || 'Please correct the errors in the form.');
                 } else {
                     showToast('error', xhr.responseJSON.message || 'An error occurred.');
                 }

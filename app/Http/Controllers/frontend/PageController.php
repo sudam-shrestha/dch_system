@@ -11,6 +11,7 @@ use App\Models\CarBooking;
 use App\Models\Contact;
 use App\Models\Driver;
 use App\Models\DriverBooking;
+use App\Models\DriverReview;
 use App\Models\Faq;
 use App\Models\Feedback;
 use App\Models\HomePage;
@@ -117,7 +118,7 @@ class PageController extends Controller
         $meta_keywords = implode(', ', json_decode($driver->meta_keywords) ?? []);
         $meta_description = $driver->meta_description;
         $user = User::where('id', $driver->user_id)->first();
-        $driver_feedbacks = Feedback::where('driver_or_car_owner_id', $user?->id)->where('status', 1)->get() ?? [];
+        $driver_feedbacks = DriverReview::where('driver_id', $driver?->id)->where('status', 1)->get() ?? [];
         return view('frontend.driver-details', [
             'driver' => $driver,
             'bookedDates' => $bookedDates,

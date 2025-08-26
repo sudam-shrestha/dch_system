@@ -245,12 +245,7 @@ input[type="number"] {
 
 /* Custom styles for Slick Slider arrows and dots */
 /* Simplified Slick Slider Styles */
-#driver-review-slider {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 2rem 0;
-}
-#vehicle-review-slider {
+.review-slider .vehicle-review-slider {
     max-width: 1200px;
     margin: 0 auto;
     padding: 2rem 0;

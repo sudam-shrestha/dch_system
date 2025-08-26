@@ -70,6 +70,7 @@ class DriverReviewResource extends Resource
                 ->label('Status')
                 ->onIcon('heroicon-o-check-circle')
                 ->offIcon('heroicon-o-x-circle')
+                ->onColor('primary')
                 ->default(true)
                 ->required(),
         ];
@@ -79,17 +80,28 @@ class DriverReviewResource extends Resource
     {
         return $table
             ->columns([
-                Tables\Columns\TextColumn::make('driver_id')
+                Tables\Columns\TextColumn::make('driver.name')
                     ->numeric()
-                    ->sortable(),
-                Tables\Columns\TextColumn::make('passenger_id')
+                    ->sortable()
+                    ->searchable()
+                    ->icon('heroicon-o-user'),
+                Tables\Columns\TextColumn::make('passenger.name')
                     ->numeric()
-                    ->sortable(),
+                    ->sortable()
+                    ->searchable()
+                    ->icon('heroicon-o-user'),
                 Tables\Columns\TextColumn::make('rating')
                     ->numeric()
-                    ->sortable(),
-                Tables\Columns\IconColumn::make('status')
-                    ->boolean(),
+                    ->sortable()
+                    ->searchable()
+                    ->icon('heroicon-o-star'),
+                Tables\Columns\ToggleColumn::make('status')
+                  
+                    
+                   ->onIcon('heroicon-o-check-circle')
+                    ->offIcon('heroicon-o-x-circle')
+                    ->onColor('primary')
+                    ->offColor('gray'),
                 Tables\Columns\TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()

@@ -33,7 +33,7 @@
                     </span>
 
                     <input type="email" id="email" name="email"
-                        class="w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary transition duration-300 ease-in-out"
+                        class="w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[var(--primary)] transition duration-300 ease-in-out"
                         placeholder="name@email.com" value="{{ old('email') }}" />
                 </div>
                 <x-input-error :messages="$errors->get('email')" class="mt-2" />

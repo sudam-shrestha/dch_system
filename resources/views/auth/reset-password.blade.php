@@ -69,7 +69,7 @@
                     </span>
                     
                     <input type="email" id="email" name="email"
-                        class="w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary transition duration-300 ease-in-out"
+                        class="w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[var(--primary)] transition duration-300 ease-in-out"
                         placeholder="name@email.com" value="{{ old('email', $request->email) }}" />
                 </div>
                  <x-input-error :messages="$errors->get('email')" class="mt-2" />
@@ -86,7 +86,7 @@
                         </svg>
                     </span>
                     <input type="password" name="password" id="password-input"
-                        class="w-full pl-10 pr-10 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary transition duration-300 ease-in-out"
+                        class="w-full pl-10 pr-10 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[var(--primary)] transition duration-300 ease-in-out"
                         placeholder="********" />
                     <button type="button" class="toggle-password absolute inset-y-0 right-0 flex items-center pr-3 cursor-pointer">
                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
@@ -113,7 +113,7 @@
                         </svg>
                     </span>
                     <input type="password" name="password_confirmation" id="password-input"
-                        class="w-full pl-10 pr-10 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary transition duration-300 ease-in-out"
+                        class="w-full pl-10 pr-10 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[var(--primary)] transition duration-300 ease-in-out"
                         placeholder="********" />
                     <button type="button" class="toggle-password absolute inset-y-0 right-0 flex items-center pr-3 cursor-pointer">
                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"

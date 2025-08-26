@@ -44,7 +44,6 @@
                 <div>
                     <h2 class="text-xl font-semibold text-gray-800 mb-4">Vehicle Features:</h2>
                     <div class="grid grid-cols-2 md:grid-cols-3 gap-x-4 gap-y-5 text-gray-700">
-                        {{-- Feature Icons Here --}}
                         @if($vehicle->seat)
                         <div class="flex items-center gap-2"> <svg class="h-6 w-6 text-primary" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8.482 18h9.49c1.12 0 2.028-.892 2.028-1.993c0-1.507-2.028-1.993-2.028-1.993S14.284 12.596 10 14c0 0-.139-5.127-2.29-10.83c-.425-1.124-1.809-1.508-2.825-.843a1.94 1.94 0 0 0-.846 2.01l2.454 12.06A2.02 2.02 0 0 0 8.482 18m4.018-7.5H18M16 18l-3 4m0 0H8m5 0h5"/></svg> <span>{{ $vehicle->seat }} Seaters</span> </div>
                         @endif
@@ -57,7 +56,6 @@
                          @if($vehicle->ac)
                         <div class="flex items-center gap-2"> <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-primary" width="16" height="16" viewBox="0 0 16 16"><path fill="currentColor" d="M13 4v8h-2V6H9v4H5v2H3V8h4V4z"/></svg> <span>AC</span> </div>
                         @endif
-                        {{-- Add other features similarly --}}
                     </div>
                 </div>
             </div>
@@ -154,11 +152,15 @@
             </div>
         </div>
 
+        <div id="vehicle-reviews-skeleton">
+            @include('frontend.partials.review-skeleton')
+        </div>
+        
         <!-- Recent Reviews Section -->
-        <section class="py-16 px-4 sm:px-10 bg-gray-50 relative">
+        <section id="vehicle-reviews-content" style="display: none;" class="py-16 px-4 sm:px-10 bg-gray-50 relative">
             <h2 class="text-3xl font-bold text-center text-gray-800 mb-8">Recent <span class="text-primary">Reviews</span></h2>
-          @if($vehicle_reviews->count() > 0)
-              <div id="vehicle-review-slider" class="review-slider mt-8">
+            @if($vehicle_reviews->count() > 0)
+            <div class="review-slider vehicle-review-slider mt-8">
                 @forelse ($vehicle_reviews as $review)
                 <div class="px-2 py-4">
                     <div class="bg-white rounded-lg shadow-md p-6 text-center border border-gray-100 hover:shadow-lg transition-shadow duration-300">
@@ -174,15 +176,15 @@
                                 $fullStars = floor($review->rating);
                                 $hasHalfStar = $review->rating - $fullStars >= 0.5;
                                 @endphp
-                                @for ($i = 1; $i <= 5; $i++)
-                                    @if ($i <= $fullStars)
-                                        ★
-                                    @elseif ($hasHalfStar && $i == $fullStars + 1)
-                                        ⯪
-                                    @else
-                                        ☆
-                                    @endif
-                                @endfor
+                                @for ($i = 1; $i <= 5; $i++) 
+                                    @if ($i <= $fullStars) 
+                                        ★ 
+                                    @elseif ($hasHalfStar && $i == $fullStars + 1) 
+                                        ⯪ 
+                                    @else 
+                                        ☆ 
+                                    @endif 
+                                @endfor 
                             </span>
                         </div>
                         <p class="text-gray-600 text-sm leading-relaxed">"{{ $review->message }}"</p>
@@ -194,142 +196,166 @@
                 @endforelse
             </div>
             @else
-            <div class="max-w-6xl mx-auto px-4 text-3xl font-bold text-center sm:px-6 lg:px-8 my-16 lg:my-24">No reviews yet for this vehicle.</div>
-          @endif
+            <div class="max-w-6xl mx-auto px-4 text-3xl font-bold text-center sm:px-6 lg:px-8 my-16 lg:my-24">No reviews found for this vehicle.</div>
+            @endif
         </section>
-
 
     </section>
 
+    @push('styles')
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick-theme.min.css" />
+    @endpush
+
     @push('scripts')
-    {{-- Make sure these assets are loaded in your main layout or here --}}
-     <script src="{{ asset('assets/js/custom/vehicle-details.js') }}"></script>
-    <script src="{{ asset('assets/js/jquery.js') }}"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.js"></script>
-    <script src="{{ asset('assets/js/flatpicker.js') }}"></script>
+        <script src="{{ asset('assets/js/jquery.js') }}"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.js"></script>
+        <script src="{{ asset('assets/js/flatpicker.js') }}"></script>
+        <script src="{{ asset('assets/js/custom/vehicle-details.js') }}"></script>
 
-    <script>
-      
+        <script>
+            (function($) {
+                // Hide reviews content initially
+                $('#vehicle-reviews-content').hide();
 
-        $(document).ready(function () {
-            // Initialize Flatpickr for departure time
-            flatpickr("#flatpickr-departure-time", {
-                enableTime: true,
-                noCalendar: true,
-                dateFormat: "H:i:S",
-                altInput: true,
-                altFormat: "h:i K",
-                time_24hr: false
-            });
+                // Show content after minimum loader time
+                $(window).on('load', function() {
+                    const minimumLoaderTime = 2000;
 
-            // Initialize Slick Slider for reviews
-            try {
-            if ($('#vehicle-review-slider').length) {
-                $('#vehicle-review-slider').slick({
-                    slidesToShow: 3,
-                    slidesToScroll: 1,
-                    autoplay: true,
-                    autoplaySpeed: 3000,
-                    arrows: true,
-                    dots: true,
-                    infinite: true,
-                    pauseOnHover: true,
-                    centerMode: true,
-                    centerPadding: '20px',
-                   prevArrow: `
-  <button type="button" class="slick-prev custom-slick-arrow">
-    <svg class="w-10 h-10 text-[var(--primary)]" fill="none"  stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
-    </svg>
-  </button>`,
-nextArrow: `
-  <button type="button" class="slick-next custom-slick-arrow">
-    <svg class="w-10 h-10 text-[var(--primary)]" stroke="currentColor" fill="none"  stroke-width="2" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
-    </svg>
-  </button>`,
-
-                    responsive: [
-                        {
-                            breakpoint: 1024,
-                            settings: {
-                                slidesToShow: 2,
-                                slidesToScroll: 1,
-                                centerMode: true,
-                                centerPadding: '15px'
-                            }
-                        },
-                        {
-                            breakpoint: 640,
-                            settings: {
-                                slidesToShow: 1,
-                                slidesToScroll: 1,
-                                centerMode: true,
-                                centerPadding: '10px',
-                                arrows: false,
-                                fade: true
-                            }
+                    setTimeout(function() {
+                        function showContent() {
+                            $('[id$="-skeleton"]').fadeOut(300);
+                            $('#vehicle-reviews-content').fadeIn(500, initializeVehicleReviewSlider);
                         }
-                    ]
-                }).on('init', function() {
-                    console.log('Slick Slider initialized');
-                }).on('reInit', function() {
-                    console.log('Slick Slider reinitialized');
+                        showContent();
+                    }, minimumLoaderTime);
                 });
-            } else {
-                console.error('Slick Slider container #vehicle-review-slider not found');
-            }
-        } catch (e) {
-            console.error('Slick Slider initialization failed:', e);
-        }
-        
 
-            // AJAX form submission
-            const form = $('#vehicleBookingForm');
-            const submitButton = form.find('button[type="submit"]');
-            const originalButtonText = submitButton.html();
-
-            form.on('submit', function (e) {
-                e.preventDefault();
-                submitButton.prop('disabled', true).html(`<svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white inline-block" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> Processing...`);
-                clearErrors();
-
-                $.ajax({
-                    url: "{{ route('vehicle-booking.store') }}",
-                    method: 'POST',
-                    data: form.serialize(),
-                    dataType: 'json',
-                    success: function (response) {
-                        form[0].reset();
-                        $('#flatpickr-departure-time').val('');
-                        showToast('success', response.message);
-                    },
-                    error: function (jqXHR) {
-                        let errorMessage = 'An unexpected error occurred.';
-                        if (jqXHR.status === 422) {
-                            displayErrors(jqXHR.responseJSON.errors);
-                            errorMessage = jqXHR.responseJSON.message || 'Please check the form for errors.';
+                // Initialize Slick Slider for vehicle reviews
+                function initializeVehicleReviewSlider() {
+                    try {
+                        if ($('.vehicle-review-slider').length && $('.vehicle-review-slider').children().length > 0) {
+                            $('.vehicle-review-slider').slick({
+                                slidesToShow: 3,
+                                slidesToScroll: 1,
+                                autoplay: true,
+                                autoplaySpeed: 3000,
+                                arrows: true,
+                                dots: true,
+                                infinite: true,
+                                pauseOnHover: true,
+                                centerMode: true,
+                                centerPadding: '20px',
+                                prevArrow: `
+                                    <button type="button" class="slick-prev custom-slick-arrow">
+                                        <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+                                        </svg>
+                                    </button>`,
+                                nextArrow: `
+                                    <button type="button" class="slick-next custom-slick-arrow">
+                                        <svg class="w-10 h-10 text-white" stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                                        </svg>
+                                    </button>`,
+                                responsive: [
+                                    {
+                                        breakpoint: 1024,
+                                        settings: {
+                                            slidesToShow: 2,
+                                            slidesToScroll: 1,
+                                            centerMode: true,
+                                            centerPadding: '15px'
+                                        }
+                                    },
+                                    {
+                                        breakpoint: 640,
+                                        settings: {
+                                            slidesToShow: 1,
+                                            slidesToScroll: 1,
+                                            centerMode: true,
+                                            centerPadding: '10px',
+                                            arrows: false,
+                                            fade: true
+                                        }
+                                    }
+                                ]
+                            }).on('init', function() {
+                                console.log('Vehicle Review Slider initialized');
+                            }).on('reInit', function() {
+                                console.log('Vehicle Review Slider reinitialized');
+                            });
                         } else {
-                            errorMessage = jqXHR.responseJSON?.message || errorMessage;
+                            console.warn('Vehicle Review Slider container not found or has no slides');
                         }
-                        showToast('error', errorMessage);
-                    },
-                    complete: function () {
-                        submitButton.prop('disabled', false).html(originalButtonText);
+                    } catch (e) {
+                        console.error('Vehicle Review Slider initialization failed:', e);
+                    }
+                }
+
+                $(document).ready(function () {
+                    // Initialize Flatpickr for departure time
+                    flatpickr("#flatpickr-departure-time", {
+                        enableTime: true,
+                        noCalendar: true,
+                        dateFormat: "H:i:S",
+                        altInput: true,
+                        altFormat: "h:i K",
+                        time_24hr: false
+                    });
+
+                    // AJAX form submission
+                    const form = $('#vehicleBookingForm');
+                    const submitButton = form.find('button[type="submit"]');
+                    const originalButtonText = submitButton.html();
+
+                    form.on('submit', function (e) {
+                        e.preventDefault();
+                        submitButton.prop('disabled', true).html(`
+                            <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white inline-block" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                            </svg> Processing...
+                        `);
+                        clearErrors();
+
+                        $.ajax({
+                            url: "{{ route('vehicle-booking.store') }}",
+                            method: 'POST',
+                            data: form.serialize(),
+                            dataType: 'json',
+                            success: function (response) {
+                                form[0].reset();
+                                $('#flatpickr-departure-time').val('');
+                                showToast('success', response.message);
+                            },
+                            error: function (jqXHR) {
+                                let errorMessage = 'An unexpected error occurred.';
+                                if (jqXHR.status === 422) {
+                                    displayErrors(jqXHR.responseJSON.errors);
+                                    errorMessage = jqXHR.responseJSON.message || 'Please check the form for errors.';
+                                } else {
+                                    errorMessage = jqXHR.responseJSON?.message || errorMessage;
+                                }
+                                showToast('error', errorMessage);
+                            },
+                            complete: function () {
+                                submitButton.prop('disabled', false).html(originalButtonText);
+                            }
+                        });
+                    });
+
+                    function displayErrors(errors) {
+                        for (const field in errors) {
+                            $(`#${field}-error`).text(errors[field][0]);
+                        }
+                    }
+
+                    function clearErrors() {
+                        form.find('span[id$="-error"]').text('');
                     }
                 });
-            });
-
-            function displayErrors(errors) {
-                for (const field in errors) {
-                    $(`#${field}-error`).text(errors[field][0]);
-                }
-            }
-
-            function clearErrors() {
-                form.find('span[id$="-error"]').text('');
-            }
-        });
-    </script>
+            })(jQuery);
+        </script>
     @endpush
 </x-frontend-layout>
