@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Models\GoogleSetting;
 use Illuminate\Support\Facades\Config;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\ServiceProvider;
 
 class GoogleServiceProvider extends ServiceProvider
@@ -22,7 +23,8 @@ class GoogleServiceProvider extends ServiceProvider
     public function boot(): void
     {
         //
-        $googleConfig = GoogleSetting::first();
+        if(Schema::hasTable('google_settings')){
+            $googleConfig = GoogleSetting::first();
 
         if($googleConfig) {
             Config::set('services.google.client_id', $googleConfig->google_client_id);
@@ -36,6 +38,7 @@ class GoogleServiceProvider extends ServiceProvider
                 session()->flash('errors_list', $errors);
             });
         
+        }
         }
     }
 }

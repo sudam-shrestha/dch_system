@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Models\GeminiAi;
 use Illuminate\Support\Facades\Config;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\ServiceProvider;
 
 class GeminiAiServiceProvider extends ServiceProvider
@@ -23,7 +24,8 @@ class GeminiAiServiceProvider extends ServiceProvider
     public function boot(): void
     {
         //
-        $geminiAiConfig = GeminiAi::first();
+       if(Schema::hasTable('gemini_ais')){
+         $geminiAiConfig = GeminiAi::first();
 
         if ($geminiAiConfig) {
             Config::set('gemini.api_key', $geminiAiConfig->gemini_api_key);
@@ -38,5 +40,6 @@ class GeminiAiServiceProvider extends ServiceProvider
         //         session()->flash('errors_list', $errors);
         //     });
         // }
+       }
     }
 }

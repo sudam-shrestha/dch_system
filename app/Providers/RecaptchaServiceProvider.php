@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Models\Recaptcha;
 use Illuminate\Support\Facades\Config;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\ServiceProvider;
 
 class RecaptchaServiceProvider extends ServiceProvider
@@ -22,7 +23,8 @@ class RecaptchaServiceProvider extends ServiceProvider
     public function boot(): void
     {
         
-        $recaptchaConfig = Recaptcha::first();
+       if(Schema::hasTable('recaptchas')){
+         $recaptchaConfig = Recaptcha::first();
       
         if ($recaptchaConfig !== null) {
             Config::set('services.recaptcha.site_key', $recaptchaConfig->recaptcha_site_key);
@@ -36,6 +38,7 @@ class RecaptchaServiceProvider extends ServiceProvider
                 session()->flash('errors_list', $errors);
             });
     }
+       }
         
     }
 }

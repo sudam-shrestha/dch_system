@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Models\MailSetting;
 use Illuminate\Support\Facades\Config;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\ServiceProvider;
 
 class MailServiceProvider extends ServiceProvider
@@ -21,7 +22,8 @@ class MailServiceProvider extends ServiceProvider
      */
   public function boot(): void
 {
-    $mailConfig = MailSetting::first();
+    if(Schema::hasTable('mail_settings')){
+        $mailConfig = MailSetting::first();
 
     if ($mailConfig) {
         Config::set('mail.default', $mailConfig->mail_mailer);
@@ -43,6 +45,7 @@ class MailServiceProvider extends ServiceProvider
                 $errors[] = ['type' => 'error', 'message' => 'Mail settings are not configured.'];
                 session()->flash('errors_list', $errors);
             });
+    }
     }
 }
 
