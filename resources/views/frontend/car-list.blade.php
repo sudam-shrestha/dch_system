@@ -115,7 +115,7 @@
                                 <!-- Rating -->
                                 <div class="flex flex-col mb-6">
                                     <p class="font-semibold py-2 text-gray-700">Rating</p>
-                                    @foreach ([5, 4, 3, 2.5, 2, 1.5, 1] as $rating)
+                                    @foreach ([5, 4, 3, 2, 1] as $rating)
                                         <label class="flex py-2 items-center hover:bg-gray-100 rounded-md transition cursor-pointer">
                                             <input type="radio" name="rating" value="{{ $rating }}" class="hidden peer">
                                             <div class="flex justify-center items-center w-5 h-5 rounded border border-gray-400 peer-checked:border-[var(--primary)] peer-checked:bg-[var(--primary)] bg-white transition">
@@ -148,7 +148,7 @@
                              
 
                                 <!-- Status -->
-                                <div class="flex flex-col mb-6">
+                                {{-- <div class="flex flex-col mb-6">
                                     <p class="font-semibold py-2 text-gray-700">Status</p>
                                     @foreach (['active' => 'Active', 'inactive' => 'Inactive'] as $value => $label)
                                         <label class="flex py-2 items-center hover:bg-gray-100 rounded-md transition cursor-pointer">
@@ -161,7 +161,7 @@
                                             </div>
                                         </label>
                                     @endforeach
-                                </div>
+                                </div> --}}
 
                                 <!-- Buttons -->
                                 <div class="flex justify-between mt-4">

@@ -142,7 +142,7 @@
                                 </div>
 
                                 <!-- Status -->
-                                <div class="flex flex-col mb-6">
+                                {{-- <div class="flex flex-col mb-6">
                                     <p class="font-semibold py-2 text-gray-700">Status</p>
                                     @foreach (['active' => 'Active', 'inactive' => 'Inactive'] as $value => $label)
                                         <label class="flex py-2 items-center hover:bg-gray-100 rounded-md transition cursor-pointer">
@@ -155,7 +155,7 @@
                                             </div>
                                         </label>
                                     @endforeach
-                                </div>
+                                </div> --}}
 
                                 <!-- Buttons -->
                                 <div class="flex justify-between mt-4">
