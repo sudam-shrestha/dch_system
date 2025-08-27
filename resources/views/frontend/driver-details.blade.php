@@ -20,8 +20,8 @@
                 </div>
 
                 <!-- Content Area -->
-                <!-- Content Area (REDESIGNED) -->
-                <!-- Content Area (REDESIGNED) -->
+               
+               
                 <div class="p-4 sm:p-6">
 
                     <!-- Section 1: Header -->
@@ -282,7 +282,7 @@
                                 <input name="date" x-ref="dateInput" id="date-picker"
                                     value="{{ old('date', $defaultDate) }}" type="text" placeholder="Select a date"
                                     class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 
-                      focus:outline-none focus:ring-primary focus:border-primary cursor-pointer">
+                      focus:outline-none focus:ring-[var(--primary)] focus:border-[var(--primary)] cursor-pointer">
 
                                 <div
                                     class="absolute inset-y-0 right-0 top-1 flex items-center px-3 pointer-events-none">

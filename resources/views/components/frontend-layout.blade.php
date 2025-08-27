@@ -150,7 +150,7 @@ $(function() {
    
     
     </script>
-    <script type="text/javascript">
+    {{-- <script type="text/javascript">
             $(function () {
                 $.ajaxSetup({
                     headers: {
@@ -158,7 +158,7 @@ $(function() {
                     }
                 });
             });
-        </script>
+        </script> --}}
     @stack('scripts')
     <script src="{{ asset('assets/js/flatpicker.js') }}"></script>
 </body>

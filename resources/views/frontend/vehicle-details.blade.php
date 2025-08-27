@@ -86,7 +86,7 @@
                         {{-- Full Name --}}
                         <div>
                             <label for="name" class="text-sm font-medium">Full Name <span class="text-red-500">*</span></label>
-                            <input type="text" name="name" value="{{ old('name', Auth::user()->name ?? '') }}" placeholder="Enter your full name" id="name" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">
+                            <input type="text" name="name" value="{{ old('name', Auth::user()->name ?? '') }}" placeholder="Enter your full name" id="name" class="mt-1 block w-full border-gray-300 focus:ring-[var(--primary)] rounded-md shadow-sm">
                             <span id="name-error" class="text-red-500 text-sm mt-1"></span>
                         </div>
 
@@ -94,12 +94,12 @@
                         <div class="grid grid-cols-2 gap-4">
                             <div>
                                 <label for="passengers" class="text-sm font-medium">Passengers <span class="text-red-500">*</span></label>
-                                <input type="number" name="passengers" value="{{ old('passengers') }}" placeholder="e.g: 4" id="passengers" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">
+                                <input type="number" name="passengers" value="{{ old('passengers') }}" placeholder="e.g: 4" id="passengers" class="mt-1 block w-full border-gray-300 focus:ring-[var(--primary)] rounded-md shadow-sm">
                                 <span id="passengers-error" class="text-red-500 text-sm mt-1"></span>
                             </div>
                             <div>
                                 <label for="luggages" class="text-sm font-medium">Luggages <span class="text-red-500">*</span></label>
-                                <input type="number" name="luggages" placeholder="e.g: 2" value="{{ old('luggages') }}" id="luggages" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">
+                                <input type="number" name="luggages" placeholder="e.g: 2" value="{{ old('luggages') }}" id="luggages" class="mt-1 block w-full border-gray-300 focus:ring-[var(--primary)] rounded-md shadow-sm">
                                 <span id="luggages-error" class="text-red-500 text-sm mt-1"></span>
                             </div>
                         </div>
@@ -108,7 +108,7 @@
                         <div>
                             <label for="date-picker" class="text-sm font-medium">Select Date <span class="text-red-500">*</span></label>
                             <div x-data="{ bookedDates: {{ json_encode($bookedDates) }} }" x-init="flatpickr($refs.dateInput, { altInput: true, altFormat: 'F j, Y', dateFormat: 'Y-m-d', minDate: 'today', disable: bookedDates, defaultDate: '{{ $defaultDate }}' })" class="relative">
-                                <input name="date" x-ref="dateInput" id="date-picker" value="{{ old('date', $defaultDate) }}" type="text" placeholder="Select a date" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm cursor-pointer">
+                                <input name="date" x-ref="dateInput" id="date-picker" value="{{ old('date', $defaultDate) }}" type="text" placeholder="Select a date" class="mt-1 block w-full border-gray-300 focus:ring-[var(--primary)] rounded-md shadow-sm cursor-pointer">
                                 <div class="absolute inset-y-0 right-0 top-1 flex items-center px-3 pointer-events-none">
                                     <svg class="h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
                                 </div>
@@ -120,12 +120,12 @@
                         <div class="grid grid-cols-2 gap-4">
                             <div>
                                 <label for="from" class="text-sm font-medium">From <span class="text-red-500">*</span></label>
-                                <input type="text" name="from" value="{{ old('from') }}" placeholder="Source" id="from" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">
+                                <input type="text" name="from" value="{{ old('from') }}" placeholder="Source" id="from" class="mt-1 block w-full border-gray-300 focus:ring-[var(--primary)] rounded-md shadow-sm">
                                 <span id="from-error" class="text-red-500 text-sm mt-1"></span>
                             </div>
                             <div>
                                 <label for="to" class="text-sm font-medium">To <span class="text-red-500">*</span></label>
-                                <input type="text" name="to" placeholder="Destination" value="{{ old('to') }}" id="to" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">
+                                <input type="text" name="to" placeholder="Destination" value="{{ old('to') }}" id="to" class="mt-1 block w-full border-gray-300 focus:ring-[var(--primary)] rounded-md shadow-sm">
                                 <span id="to-error" class="text-red-500 text-sm mt-1"></span>
                             </div>
                         </div>
@@ -133,14 +133,14 @@
                         {{-- Departure Time --}}
                         <div>
                             <label for="flatpickr-departure-time" class="text-sm font-medium">Departure Time <span class="text-red-500">*</span></label>
-                            <input id="flatpickr-departure-time" name="departure_time" value="{{ old('departure_time') }}" type="text" placeholder="HH:MM AM/PM" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">
+                            <input id="flatpickr-departure-time" name="departure_time" value="{{ old('departure_time') }}" type="text" placeholder="HH:MM AM/PM" class="mt-1 block w-full border-gray-300 focus:ring-[var(--primary)] rounded-md shadow-sm">
                             <span id="departure_time-error" class="text-red-500 text-sm mt-1"></span>
                         </div>
                         
                         {{-- Notes --}}
                         <div>
                             <label for="notes" class="text-sm font-medium">Notes</label>
-                            <textarea rows="3" name="notes" placeholder="Any special requests?" id="notes" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">{{ old('notes') }}</textarea>
+                            <textarea rows="3" name="notes" placeholder="Any special requests?" id="notes" class="mt-1 block w-full border-gray-300 focus:ring-[var(--primary)] rounded-md shadow-sm">{{ old('notes') }}</textarea>
                             <span id="notes-error" class="text-red-500 text-sm mt-1"></span>
                         </div>
 

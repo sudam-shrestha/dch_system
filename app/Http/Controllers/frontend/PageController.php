@@ -133,7 +133,7 @@ class PageController extends Controller
     $validated = $request->validated();
 
     // If mail is not configured
-    if (!config('mail.mailer')) {
+    if (!config('mail.mailers')) {
         if ($request->expectsJson()) {
           return response()->json(['message' => 'Mail settings are not configured.'], 422);
 
