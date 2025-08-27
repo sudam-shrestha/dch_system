@@ -55,8 +55,6 @@
 </div>
 
 {{-- Wrapper for pagination. Initially hidden if the collection is empty. --}}
-<div id="driver-booking-pagination" @if($driverBookings->isEmpty()) style="display: none;" @endif>
-    <div class="mt-5">
-        {{ $driverBookings->withQueryString()->links() }}
-    </div>
-</div>
+ <div id="driver-booking-pagination" class="pagination flex justify-center my-8 text-sm mb-8" @if($driverBookings->isEmpty()) style="display: none;" @endif>
+                            @include('frontend.dashboard.partials.pagination', ['paginator' => $driverBookings, 'type' => 'driver_bookings'])
+                        </div>

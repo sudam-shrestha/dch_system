@@ -21,6 +21,6 @@
                             </div>
                             @endforelse
                         </div>
-                        <div class="mt-5">
-                            {{ $likedVehicles->links() }}
+                         <div id="liked-vehicle-pagination" class="pagination flex justify-center text-sm my-8 mb-8" @if($likedVehicles->isEmpty()) style="display: none;" @endif>
+                            @include('frontend.dashboard.partials.pagination', ['paginator' => $likedVehicles, 'type' => 'liked_vehicles'])
                         </div>

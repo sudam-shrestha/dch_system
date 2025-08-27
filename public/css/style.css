@@ -74,13 +74,6 @@ body {
     width: 80%;
     margin: auto;
 }
-/* Chrome, Safari, Edge, Opera */
-input[type="number"]::-webkit-outer-spin-button,
-input[type="number"]::-webkit-inner-spin-button {
-    -webkit-appearance: none;
-    margin: 0;
-}
-
 /* Firefox */
 input[type="number"] {
     -moz-appearance: textfield;
@@ -245,7 +238,7 @@ input[type="number"] {
 
 /* Custom styles for Slick Slider arrows and dots */
 /* Simplified Slick Slider Styles */
-.review-slider .vehicle-review-slider {
+.driver-review-slider {
     max-width: 1200px;
     margin: 0 auto;
     padding: 2rem 0;
@@ -253,26 +246,16 @@ input[type="number"] {
 
 
 
+
 .review-slider .slick-slide {
     padding: 0 8px;
-    opacity: 1 !important;
     transition: opacity 0.3s ease, transform 0.3s ease;
 }
 
 .review-slider .slick-slide.slick-center {
-    opacity: 1 !important;
     transform: scale(1.05) !important;
 }
-.slick-slide{
-      padding: 0 8px !important;
-    opacity: 1 !important;
-    transition: opacity 0.3s ease, transform 0.3s ease !important;
 
-}
-.slick-slide .slick-active{
-      opacity: 1 !important;
-    transform: scale(1.05) !important;
-}
 /* Add this to the end of resources/css/app.css */
 @layer utilities {
   .animate-heartbeat {
@@ -400,20 +383,6 @@ input[type="number"] {
   background: 0 0;
 }
 
-/* CSS Arrow Icons */
-.custom-slick-arrow::before {
-    display: none; /* disable CSS pseudo arrow */
-}
-
-
-.slick-prev::before {
-    transform: translate(-50%, -50%) rotate(135deg);
-}
-
-.slick-next::before {
-    transform: translate(-50%, -50%) rotate(-45deg);
-}
-
 /* Dots Styles */
 .slick-dots {
     display: flex;
@@ -426,9 +395,9 @@ input[type="number"] {
 }
 
 .slick-dots li button {
-    width: 12px;
-    height: 12px;
-    background: #d1d5db;
+    width: 20px;
+    height: 20px;
+    background: transparent;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
     border-radius: 50%;
     transition: all 0.2s ease;
@@ -509,6 +478,9 @@ input[type="number"] {
         font-weight: 600;
         margin-bottom: 0.5rem;
     }
+    /* ul > li{
+        list-style-type: disc;
+    } */
 }
 .my-term-policy {
     & h2 {
@@ -526,6 +498,9 @@ input[type="number"] {
         font-weight: 600;
         margin-bottom: 0.5rem;
     }
+     /* ul > li{
+        list-style-type: disc;
+    } */
 }
 .recaptcha-wrapper {
     transform: scale(0.8); /* Adjust the scale as needed */
@@ -648,18 +623,14 @@ input[type="number"] {
 
 
  .hero-image-slider {
-    width: 100%;
-    max-width: 100%;
-    margin: 0;
-    overflow: hidden;
-    position: relative;
-}
-
+                width: 100%;
+                max-width: 100%;
+                margin: 0;
+            }
             .hero-image-slider .slide {
                 position: relative;
                 width: 100%;
-                aspect-ratio: 3 / 2;
-                 overflow: hidden; 
+                aspect-ratio: 4 / 3;
             }
             .hero-image-slider .slide img {
                 width: 100%;
@@ -683,3 +654,177 @@ input[type="number"] {
             .hero-image-slider .slick-dots li.slick-active button:before {
                 color: var(--primary);
             }
+
+            .vehicle-review-slider {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 0;
+        }
+
+        .vehicle-review-slider .owl-item {
+            padding: 0 8px;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .vehicle-review-slider .owl-item.center {
+            transform: scale(1.05) !important;
+        }
+
+        .vehicle-review-slider .owl-item > div:hover {
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .vehicle-review-slider img {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto;
+        }
+
+        .vehicle-review-slider h3 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: #1f2937;
+            margin-top: 1rem;
+        }
+
+        .vehicle-review-slider .text-yellow-400 {
+            font-size: 1.125rem;
+            display: flex;
+            justify-content: center;
+            margin: 0.75rem 0;
+        }
+
+        .vehicle-review-slider p.text-gray-600 {
+            font-size: 0.875rem;
+            line-height: 1.5;
+            min-height: 4rem;
+            color: #4b5563;
+        }
+
+        .vehicle-review-slider p.text-gray-500 {
+            font-size: 0.75rem;
+            color: #6b7280;
+            margin-top: 1rem;
+        }
+
+        /* Custom Arrow Styles */
+        .owl-nav .owl-prev,
+        .owl-nav .owl-next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px !important;
+            height: 50px !important;
+            background: rgba(255, 255, 255, 0.8) !important; /* White transparent background */
+            border-radius: 50%;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            transition: background 0.3s ease;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .owl-nav .owl-prev:hover,
+        .owl-nav .owl-next:hover {
+            background: rgba(255, 255, 255, 1) !important; /* Fully opaque white on hover */
+        }
+
+        .owl-nav .owl-prev {
+            left: -60px;
+        }
+
+        .owl-nav .owl-next {
+            right: -60px;
+        }
+
+        /* Hide nested buttons */
+        .owl-nav .owl-prev > button.owl-prev,
+        .owl-nav .owl-next > button.owl-next {
+            display: none !important; /* Hide the inner buttons */
+        }
+
+        /* Hide default Owl Carousel spans (if any) */
+        .owl-nav .owl-prev span,
+        .owl-nav .owl-next span {
+            display: none;
+        }
+
+        /* SVG icons for arrows */
+        .owl-nav .owl-prev::before {
+            content: '';
+            display: block;
+            width: 30px;
+            height: 30px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="%237402ff" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>') no-repeat center;
+            background-size: contain;
+        }
+
+        .owl-nav .owl-next::before {
+            content: '';
+            display: block;
+            width: 30px;
+            height: 30px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="%237402ff" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>') no-repeat center;
+            background-size: contain;
+        }
+
+        /* Dots Styles */
+        .owl-dots {
+            display: flex;
+            justify-content: center;
+            margin-top: 1.5rem;
+        }
+
+        .owl-dots .owl-dot {
+            margin: 0 4px;
+        }
+
+        .owl-dots .owl-dot span {
+            width: 20px;
+            height: 20px;
+            background: transparent;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            border-radius: 50%;
+            transition: all 0.2s ease;
+            display: block;
+        }
+
+        .owl-dots .owl-dot.active span {
+            background: var(--primary);
+            transform: scale(1.25);
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 1024px) {
+            .owl-nav .owl-prev,
+            .owl-nav .owl-next {
+                width: 36px !important;
+                height: 36px !important;
+            }
+
+            .owl-nav .owl-prev {
+                left: -40px;
+            }
+
+            .owl-nav .owl-next {
+                right: -40px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .vehicle-review-slider .owl-item > div {
+                padding: 1rem;
+            }
+
+            .vehicle-review-slider p.text-gray-600 {
+                min-height: 3rem;
+            }
+
+            .owl-nav {
+                display: none; /* Hide arrows on mobile */
+            }
+        }

@@ -35,6 +35,15 @@
             <x-primary-button>{{ __('Save') }}</x-primary-button>
 
             @if (session('status') === 'password-updated')
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            showToast('success', 'Password updated successfully!');
+        });
+    </script>
+@endif
+
+
+            @if (session('status') === 'password-updated')
                 <p
                     x-data="{ show: true }"
                     x-show="show"

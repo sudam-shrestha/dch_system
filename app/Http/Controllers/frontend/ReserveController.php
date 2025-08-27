@@ -157,7 +157,7 @@ class ReserveController extends Controller
         ]);
 
         $exists_date = CarBooking::where('vehicle_id', $validated['vehicle_id'])
-                                 ->whereIn('status', ['booked', 'pending']) // Check for pending requests too
+                                 ->where('status', 'booked') // Check for pending requests too
                                  ->whereDate('date', $validated['date'])
                                  ->exists();
 

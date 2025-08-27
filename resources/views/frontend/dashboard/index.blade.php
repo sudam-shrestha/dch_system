@@ -64,7 +64,9 @@
                         <div id="vehicle-bookings-content">
                             @include('frontend.dashboard.partials.vehicle_bookings_list')
                         </div>
-                       
+                       {{-- <div id="vehicle-booking-pagination" class="pagination flex justify-center text-sm mb-8" @if($carBookings->isEmpty()) style="display: none;" @endif>
+                            @include('frontend.dashboard.partials.pagination', ['paginator' => $carBookings, 'type' => 'vehicle_bookings'])
+                        </div> --}}
                        
                     </div>
 
@@ -78,6 +80,9 @@
                         <div id="driver-bookings-content">
                             @include('frontend.dashboard.partials.driver_bookings_list')
                         </div>
+                        {{-- <div id="driver-booking-pagination" class="pagination flex justify-center text-sm mb-8" @if($driverBookings->isEmpty()) style="display: none;" @endif>
+                            @include('frontend.dashboard.partials.pagination', ['paginator' => $driverBookings, 'type' => 'driver_bookings'])
+                        </div> --}}
                         
                     </div>
 
@@ -93,6 +98,9 @@
                         <div id="liked-vehicles-content">
                              @include('frontend.dashboard.partials.liked_vehicles_list')
                         </div>
+                        {{-- <div id="liked-vehicle-pagination" class="pagination flex justify-center text-sm mb-8" @if($likedVehicles->isEmpty()) style="display: none;" @endif>
+                            @include('frontend.dashboard.partials.pagination', ['paginator' => $likedVehicles, 'type' => 'liked_vehicles'])
+                        </div> --}}
                        
                     </div>
 
@@ -108,7 +116,9 @@
                         <div id="liked-drivers-content">
                             @include('frontend.dashboard.partials.liked_drivers_list')
                         </div>
-                        
+                        {{-- <div id="liked-driver-pagination" class="pagination flex justify-center text-sm mb-8" @if($likedDrivers->isEmpty()) style="display: none;" @endif>
+                            @include('frontend.dashboard.partials.pagination', ['paginator' => $likedDrivers, 'type' => 'liked_drivers'])
+                        </div> --}}
                     </div>
                     {{-- End Driver Liked --}}
                 </div>
@@ -160,17 +170,15 @@
         </div>
     </div>
 
-    @push('scripts')
+ @push('scripts')
     <script>
-        // This is the JavaScript that powers the global modal
-             function confirmDialog() {
+        function confirmDialog() {
             return {
                 show: false,
                 title: 'Are you sure?',
                 message: 'This action cannot be undone.',
                 actionUrl: null,
                 cardToRemoveId: null,
-                // NEW properties for managing UI state
                 gridWrapperId: null,
                 emptyStateId: null,
                 paginationId: null,
@@ -180,7 +188,6 @@
                     this.message = detail.message || this.message;
                     this.actionUrl = detail.action;
                     this.cardToRemoveId = detail.cardId;
-                    // Store the new IDs
                     this.gridWrapperId = detail.gridWrapperId;
                     this.emptyStateId = detail.emptyStateId;
                     this.paginationId = detail.paginationId;
@@ -211,28 +218,19 @@
                             const gridWrapper = document.getElementById(this.gridWrapperId);
                             
                             if (card) {
-                                // Animate and remove the card
                                 card.style.transition = 'opacity 0.3s, transform 0.3s';
                                 card.style.opacity = '0';
                                 card.style.transform = 'scale(0.9)';
                                 setTimeout(() => {
                                     card.remove();
-
-                                    // THE UPDATE: Check if the grid is now empty
-                                    // We check the first child of the wrapper, which is the grid itself
                                     if (gridWrapper && gridWrapper.children[0] && gridWrapper.children[0].children.length === 0) {
                                         const emptyState = document.getElementById(this.emptyStateId);
                                         const pagination = document.getElementById(this.paginationId);
-
-                                        // Hide the grid wrapper and pagination
                                         gridWrapper.style.display = 'none';
                                         if (pagination) pagination.style.display = 'none';
-
-                                        // Show the empty state message
                                         if (emptyState) emptyState.style.display = 'block';
                                     }
-
-                                }, 300); // Wait for animation to finish
+                                }, 300);
                             }
                             
                             window.dispatchEvent(new CustomEvent('show-flash-message', { detail: { type: 'success', message: data.message }}));
@@ -243,74 +241,74 @@
                     } catch (error) {
                         window.dispatchEvent(new CustomEvent('show-flash-message', { detail: { type: 'error', message: error.message }}));
                     } finally {
-                        this.close();
+                        this(stats) this.close();
                     }
                 }
             }
         }
     </script>
-    {{-- ADDED: jQuery AJAX Search Script --}}
-        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-        <script>
-            $(document).ready(function() {
-                let searchTimeout;
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            let searchTimeout;
 
-                function performSearch(url, data, target) {
-                    $.ajax({
-                        url: url,
-                        type: 'GET',
-                        data: data,
-                        success: function(response) {
-                            $(target).html(response);
-                        },
-                        error: function(xhr) {
-                            console.error('An error occurred:', xhr.responseText);
-                            // Optionally show an error message to the user
-                        }
-                    });
-                }
-
-                // Debounce function to prevent API call on every keystroke
-                function debounceSearch(input, type, target) {
-                    clearTimeout(searchTimeout);
-                    searchTimeout = setTimeout(() => {
-                        const query = $(input).val();
-                        const url = "{{ route('dashboard.search') }}";
-                        performSearch(url, { query: query, type: type }, target);
-                    }, 500); // 500ms delay
-                }
-
-                // Event listeners for each search input
-                $('#vehicle-booking-search').on('keyup', function() {
-                    debounceSearch(this, 'vehicle_bookings', '#vehicle-bookings-content');
+            function performSearch(url, data, target, paginationTarget) {
+                $.ajax({
+                    url: url,
+                    type: 'GET',
+                    data: data,
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),
+                        'X-Requested-With': 'XMLHttpRequest'
+                    },
+                    success: function(response) {
+                        $(target).html(response.content);
+                        $(paginationTarget).html(response.pagination);
+                    },
+                    error: function(xhr) {
+                        console.error('An error occurred:', xhr.responseText);
+                    }
                 });
-                $('#driver-booking-search').on('keyup', function() {
-                    debounceSearch(this, 'driver_bookings', '#driver-bookings-content');
-                });
-                $('#liked-vehicle-search').on('keyup', function() {
-                    debounceSearch(this, 'liked_vehicles', '#liked-vehicles-content');
-                });
-                $('#liked-driver-search').on('keyup', function() {
-                    debounceSearch(this, 'liked_drivers', '#liked-drivers-content');
-                });
+            }
 
-                // --- Handle AJAX Pagination ---
-                // We use event delegation to capture clicks on pagination links that are loaded via AJAX
-                function handlePagination(containerSelector, inputSelector, type) {
-                    $(document).on('click', `${containerSelector} .pagination a`, function(e) {
-                        e.preventDefault();
-                        const url = $(this).attr('href');
-                        const query = $(inputSelector).val();
-                        performSearch(url, { query: query, type: type }, containerSelector);
-                    });
-                }
+            function debounceSearch(input, type, target, paginationTarget) {
+                clearTimeout(searchTimeout);
+                searchTimeout = setTimeout(() => {
+                    const query = $(input).val();
+                    const url = "{{ route('dashboard.search') }}";
+                    performSearch(url, { query: query, type: type }, target, paginationTarget);
+                }, 500);
+            }
 
-                handlePagination('#vehicle-bookings-content', '#vehicle-booking-search', 'vehicle_bookings');
-                handlePagination('#driver-bookings-content', '#driver-booking-search', 'driver_bookings');
-                handlePagination('#liked-vehicles-content', '#liked-vehicle-search', 'liked_vehicles');
-                handlePagination('#liked-drivers-content', '#liked-driver-search', 'liked_drivers');
-
+            $('#vehicle-booking-search').on('keyup', function() {
+                debounceSearch(this, 'vehicle_bookings', '#vehicle-bookings-content', '#vehicle-booking-pagination');
             });
-        </script>
+            $('#driver-booking-search').on('keyup', function() {
+                debounceSearch(this, 'driver_bookings', '#driver-bookings-content', '#driver-booking-pagination');
+            });
+            $('#liked-vehicle-search').on('keyup', function() {
+                debounceSearch(this, 'liked_vehicles', '#liked-vehicles-content', '#liked-vehicle-pagination');
+            });
+            $('#liked-driver-search').on('keyup', function() {
+                debounceSearch(this, 'liked_drivers', '#liked-drivers-content', '#liked-driver-pagination');
+            });
+
+            function attachPaginationListeners(containerSelector, inputSelector, type, paginationSelector) {
+                $(document).on('click', `${containerSelector} .pagination a, ${paginationSelector} .pagination-link`, function(e) {
+                    e.preventDefault();
+                    const url = $(this).attr('href') || $(this).data('url');
+                    const query = $(inputSelector).val();
+                    if (url) {
+                        performSearch(url, { query: query, type: type }, containerSelector, paginationSelector);
+                    }
+                });
+            }
+
+            attachPaginationListeners('#vehicle-bookings-content', '#vehicle-booking-search', 'vehicle_bookings', '#vehicle-booking-pagination');
+            attachPaginationListeners('#driver-bookings-content', '#driver-booking-search', 'driver_bookings', '#driver-booking-pagination');
+            attachPaginationListeners('#liked-vehicles-content', '#liked-vehicle-search', 'liked_vehicles', '#liked-vehicle-pagination');
+            attachPaginationListeners('#liked-drivers-content', '#liked-driver-search', 'liked_drivers', '#liked-driver-pagination');
+        });
+    </script>
     @endpush
 </x-frontend-layout>

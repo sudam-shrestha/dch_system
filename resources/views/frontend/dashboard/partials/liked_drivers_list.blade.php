@@ -21,6 +21,6 @@
                             </div>
                             @endforelse
                         </div>
-                        <div class="mt-5">
-                            {{ $likedDrivers->links() }}
+                        <div id="liked-driver-pagination" class="pagination flex justify-center text-sm my-8 mb-8" @if($likedDrivers->isEmpty()) style="display: none;" @endif>
+                            @include('frontend.dashboard.partials.pagination', ['paginator' => $likedDrivers, 'type' => 'liked_drivers'])
                         </div>

@@ -36,7 +36,9 @@ class PasswordController extends Controller
             return response()->json(['message' => 'Password updated successfully!']);
         }
 
+
         // If it's not an AJAX request, return the original redirect for browsers without JavaScript.
         return back()->with('status', 'password-updated');
+        // return to_route('profile')->with('sucess','Password updated sucessfully!');
     }
 }

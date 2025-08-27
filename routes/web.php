@@ -2,14 +2,14 @@
 
 use App\Http\Controllers\frontend\DriverListController;
 use App\Http\Controllers\Auth\RegisteredUserController;
-use App\Http\Controllers\Frontend\DriverLikeController;
+use App\Http\Controllers\frontend\DriverLikeController;
 use App\Http\Controllers\frontend\CarListController;
 use App\Http\Controllers\frontend\MyDashboardController;
 use App\Http\Controllers\frontend\PageController;
 use App\Http\Controllers\frontend\ReserveController;
 use App\Http\Controllers\frontend\SocialController;
 use App\Http\Controllers\frontend\TwoFactorCodeController;
-use App\Http\Controllers\Frontend\VehicleLikeController;
+use App\Http\Controllers\frontend\VehicleLikeController;
 use App\Http\Controllers\ProfileController;
 use Filament\Pages\Page;
 use Illuminate\Support\Facades\Route;
@@ -45,8 +45,8 @@ Route::get('/my-dashboard',[MyDashboardController::class,'dashboard'])->name('my
 Route::post('/my-bookings/car/{booking}/cancel', [MyDashboardController::class, 'cancelCarBooking'])->name('car-booking.cancel');
 Route::post('/my-bookings/driver/{booking}/cancel', [MyDashboardController::class, 'cancelDriverBooking'])->name('driver-booking.cancel');
 Route::post('/contact-us', [PageController::class, 'contact_us'])->name('contact-us');
-Route::get('/dashboard/search', [MyDashboardController::class, 'search'])->name('dashboard.search');
 Route::middleware('auth')->group(function () {
+    Route::get('/dashboard/search', [MyDashboardController::class, 'search'])->name('dashboard.search');
     Route::post('/vehicles/{vehicle}/like', [VehicleLikeController::class, 'toggleLike'])->name('vehicle.toggle-like');
     Route::post('/drivers/{driver}/like', [DriverLikeController::class, 'toggleLike'])->name('driver.toggle-like');
 });

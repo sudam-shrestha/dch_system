@@ -52,8 +52,6 @@
 </div>
 
 {{-- Wrapper for pagination. Initially hidden if the collection is empty. --}}
-<div id="vehicle-booking-pagination" @if($carBookings->isEmpty()) style="display: none;" @endif>
-    <div class="mt-5">
-        {{ $carBookings->withQueryString()->links() }}
-    </div>
-</div>
+   <div id="vehicle-booking-pagination" class="pagination flex justify-center my-8 text-sm mb-8" @if($carBookings->isEmpty()) style="display: none;" @endif>
+                            @include('frontend.dashboard.partials.pagination', ['paginator' => $carBookings, 'type' => 'vehicle_bookings'])
+                        </div>

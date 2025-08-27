@@ -131,6 +131,13 @@ class DriverBookingResource extends Resource
                     ->searchable()
                     ->sortable()
                     ->icon('heroicon-o-user'),
+                    Tables\Columns\SelectColumn::make('status')
+                    ->options([
+                        'pending' => 'Pending',
+                        'booked' => 'Booked',
+                        'rejected' => 'Rejected',
+                        'completed'=>'Completed'
+                    ]),
                 Tables\Columns\TextColumn::make('date')
                     ->date()
                     ->sortable()
@@ -188,13 +195,7 @@ class DriverBookingResource extends Resource
                     ->numeric()
                     ->sortable()
                     ->icon('heroicon-o-currency-rupee'),
-                Tables\Columns\SelectColumn::make('status')
-                    ->options([
-                        'pending' => 'Pending',
-                        'booked' => 'Booked',
-                        'rejected' => 'Rejected',
-                        'completed'=>'Completed'
-                    ]),
+                
                 Tables\Columns\TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()
