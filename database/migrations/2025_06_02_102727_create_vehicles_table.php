@@ -17,7 +17,6 @@ return new class extends Migration
             $table->foreignId('vehicle_type_id')->nullable()->constrained('vehicle_types');
             $table->string('name');
             $table->string('slug')->unique()->nullable();
-            $table->string('short_description');
             $table->longText('description');
             $table->string('seat');
             $table->float('price')->default(500);

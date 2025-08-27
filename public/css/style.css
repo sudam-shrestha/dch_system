@@ -648,14 +648,18 @@ input[type="number"] {
 
 
  .hero-image-slider {
-                width: 100%;
-                max-width: 100%;
-                margin: 0;
-            }
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    overflow: hidden;
+    position: relative;
+}
+
             .hero-image-slider .slide {
                 position: relative;
                 width: 100%;
-                aspect-ratio: 4 / 3;
+                aspect-ratio: 3 / 2;
+                 overflow: hidden; 
             }
             .hero-image-slider .slide img {
                 width: 100%;

@@ -16,6 +16,7 @@ class Driver extends Model
      */
     protected $casts = [
         'language' => 'array',
+        'driving_licence'=>'array',
         'experience' => 'integer', // Added: Cast experience to integer on the PHP side (though DB queries still need CAST for comparisons).
         'age' => 'integer', // Optional: If age is used similarly.
     ];

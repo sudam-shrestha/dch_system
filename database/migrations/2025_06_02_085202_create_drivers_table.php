@@ -19,7 +19,7 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->string('phone')->nullable();
             $table->string('address')->nullable();
-            $table->string('driving_licence')->nullable();
+            $table->json('driving_licence')->nullable();
             $table->string('profile_picture')->nullable();
             $table->string('experience')->nullable();
             $table->string('age')->nullable();

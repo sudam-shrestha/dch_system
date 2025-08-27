@@ -4,8 +4,15 @@
         isLiked: {{ $vehicle->isLikedByCurrentUser() ? 'true' : 'false' }} 
      }" >
     <div class="relative overflow-hidden bg-gray-600 aspect-[5/3] rounded-t-3xl w-full">
+          @if(isset($vehicle->pictures[0]))
         <img class="absolute inset-0 w-full h-full object-cover"
-            src="{{ asset(Storage::url($vehicle->pictures[0])) }}" alt="car-image">
+             src="{{ Storage::url($vehicle->pictures[0]) }}"
+             alt="Car Image">
+    @else
+        <img class="absolute inset-0 w-full h-full object-cover"
+             src="{{ asset('images/front-car1.png') }}"
+             alt="Default Car Image">
+    @endif
     </div>
   
 

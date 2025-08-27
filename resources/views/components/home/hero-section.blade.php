@@ -1,12 +1,12 @@
 
    @props(['home_page'])
    <!-- Hero Section -->
-    <section class="mt-10  md:mt-[50px] selection:bg-[var(--primary)] selection:text-white">
+    <section class="mt-10  md:mt-[100px] selection:bg-[var(--primary)] selection:text-white">
         <!-- Skeleton Loader -->
         @include('frontend.partials.hero-skeleton')
         <!-- Content -->
         <div class="hero-section grid md:grid-cols-2 items-center pb-5" id="hero-content" style="display: none;">
-            <div class="ml-4 md:ml-16 order-last md:order-first flex justify-center flex-col mt-[-50px]">
+            <div class="ml-4 md:ml-16 order-last md:order-first flex justify-center flex-col ">
                 <p class="font-bold text-gray-800 text-[32px] sm:text-[38px] md:text-[48px] whitespace-wrap">
                     {!! $home_page->hero_title ?? 'Find <span class="text-primary">Cars, Drivers and Passenger</span> at same place' !!}
                 </p>
@@ -38,21 +38,28 @@
                     @endauth
                 </div>
             </div>
-            <div class="order-first md:order-last overflow-hidden md:-mr-32 mt-[-50px]">
-                <div class="hero-image-slider">
-                    @if(is_array($home_page?->hero_images) && count($home_page->hero_images) > 0)
-                        @foreach($home_page->hero_images as $key => $image)
-                            <div class="slide">
-                                <img class="w-full h-auto object-cover" src="{{ Storage::url($image) }}" alt="Hero Image {{ $key + 1 }}" onerror="this.src='{{ asset('images/header_car.png') }}'">
-                            </div>
-                        @endforeach
-                    @else
-                        <div class="slide">
-                            <img class="w-full h-auto object-cover" src="{{ asset('images/header_car.png') }}" alt="My-Hero Image">
+           {{-- MODIFIED PART START --}}
+        <div class="order-first md:order-last -mt-10 overflow-hidden">
+            <div class="hero-image-slider w-full max-w-full m-0 relative">
+                @if(is_array($home_page?->hero_images) && count($home_page->hero_images) > 0)
+                    @foreach($home_page->hero_images as $key => $image)
+                        <div class="slide relative w-full aspect-[3/2] overflow-hidden">
+                            <img class="w-full h-full object-cover"
+                                 src="{{ Storage::url($image) }}"
+                                 alt="Hero Image {{ $key + 1 }}"
+                                 onerror="this.src='{{ asset('images/header_car.png') }}'">
                         </div>
-                    @endif
-                </div>
+                    @endforeach
+                @else
+                    <div class="slide relative w-full aspect-[3/2] overflow-hidden">
+                        <img class="w-full h-full object-cover"
+                             src="{{ asset('images/header_car.png') }}"
+                             alt="My-Hero Image">
+                    </div>
+                @endif
             </div>
+        </div>
+
         </div>
     </section>
  

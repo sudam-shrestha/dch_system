@@ -6,6 +6,7 @@ use App\Filament\Resources\RecaptchaResource\Pages;
 use App\Filament\Resources\RecaptchaResource\RelationManagers;
 use App\Models\Recaptcha;
 use Filament\Forms;
+use Filament\Forms\Components\Section;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
@@ -40,12 +41,16 @@ class RecaptchaResource extends Resource
     {
         return $form
             ->schema([
-                Forms\Components\TextInput::make('recaptcha_site_key')
+               Section::make('Recaptcha Configuration')
+               ->columns(2)
+               ->schema([
+                 Forms\Components\TextInput::make('recaptcha_site_key')
                     ->maxLength(255)
                     ->default(null),
                 Forms\Components\TextInput::make('recaptcha_secret_key')
                     ->maxLength(255)
                     ->default(null),
+               ])
             ]);
     }
 

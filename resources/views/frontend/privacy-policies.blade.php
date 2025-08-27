@@ -11,7 +11,7 @@
               </div>
     @else 
        <div class="grid  my-24">
-             <div class="max-w-6xl mx-auto px-4 text-3xl font-bold text-center sm:px-6 lg:px-8 my-16 lg:my-24">No testimonials found</div>
+             <div class="max-w-6xl mx-auto px-4 text-3xl font-bold text-center sm:px-6 lg:px-8 my-16 lg:my-24">No privacy and policy found</div>
             </div>
      @endif
     </div>
