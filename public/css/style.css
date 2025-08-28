@@ -245,10 +245,10 @@ input[type="number"] {
 }
 
 
-
+.slick
 
 .review-slider .slick-slide {
-    padding: 0 8px;
+    padding: 0 5px;
     transition: opacity 0.3s ease, transform 0.3s ease;
 }
 
@@ -620,17 +620,20 @@ input[type="number"] {
         opacity: 1;
     }
 }
-
+.svg-icon > svg{
+width: 32px;
+height: 32px;
+}
 
  .hero-image-slider {
-                width: 100%;
+                width: 110%;
                 max-width: 100%;
-                margin: 0;
+              
             }
             .hero-image-slider .slide {
                 position: relative;
                 width: 100%;
-                aspect-ratio: 4 / 3;
+                aspect-ratio: 4/ 2.5;
             }
             .hero-image-slider .slide img {
                 width: 100%;
@@ -645,7 +648,7 @@ input[type="number"] {
                 opacity: 1 !important;
             }
             .hero-image-slider .slick-dots {
-                bottom: -30px;
+                bottom: -10px;
             }
             .hero-image-slider .slick-dots li button:before {
                 color: var(--primary);

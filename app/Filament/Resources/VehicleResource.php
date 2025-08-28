@@ -98,9 +98,9 @@ class VehicleResource extends Resource
                         ->disabled()
                         ->dehydrated()
                         ->maxLength(255),
-                    Forms\Components\TextInput::make('short_description')
-                        ->required()
-                        ->maxLength(255),
+                    // Forms\Components\TextInput::make('short_description')
+                    //     ->required()
+                    //     ->maxLength(255),
                     Forms\Components\Select::make('car_owner_id')
                         ->relationship('carOwner', 'name')
                         ->preload()

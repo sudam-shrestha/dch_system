@@ -1,6 +1,6 @@
 <x-frontend-layout>
     <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto sm:px-6 lg:px-24">
             <h1 class="text-3xl font-bold text-gray-800 mb-4 px-4 sm:px-0">My Bookings</h1>
 
             <!-- Session Messages -->

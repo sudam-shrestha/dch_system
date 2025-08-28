@@ -1,15 +1,16 @@
 <x-frontend-layout>
 
+
     {{-- ====================================================== --}}
     {{-- Block 1: Hero Section                                  --}}
     {{-- ====================================================== --}}
-    <div class="relative">
+    <div class="relative ml-5 md:ml-9">
         {{-- Real Content --}}
         <div id="hero-content">
             <section class="mt-10 md:mt-[50px] selection:bg-[var(--primary)] selection:text-white">
                 <div class="hero-section grid md:grid-cols-2 items-center pb-5">
                     <div class="ml-4 md:ml-16 order-last md:order-first flex justify-center flex-col">
-                        <p class="font-bold text-gray-800 text-[32px] sm:text-[38px] md:text-[48px] whitespace-wrap">
+                        <p class="font-bold text-gray-800 text-[32px] sm:text-[38px] md:text-[48px] whitespace-wrap text-primary">
                             {!! $about->hero_title ?? 'About Us' !!}
                         </p>
                         <p class="mt-4 whitespace-wrap font-normal text-[18px]">
@@ -28,10 +29,12 @@
                     </div>
                     <div class="order-first md:order-last overflow-hidden px-4 md:px-0">
                         <div class="hero-image-slider">
-                            @if(is_array($about?->hero_images) && count($about->hero_images) > 0)
-                                @foreach($about->hero_images as $key => $image)
+                            @if(is_array($about?->images) && count($about->images) > 0)
+                                @foreach($about->images as $key => $image)
                                 <div class="slide"><img class="w-full h-auto object-cover" src="{{ Storage::url($image) }}" alt="Hero Image {{ $key + 1 }}" onerror="this.src='{{ asset('images/header_car.png') }}'"></div>
                                 @endforeach
+                            @elseif($about?->image)
+                                  <div class="slide"><img class="w-full h-auto object-cover" src="{{ Storage::url($about->image) }}" alt="Hero Image 1" onerror="this.src='{{ Storage::url($about->image) }}'"></div>
                             @else
                                 <div class="slide"><img class="w-full h-auto object-cover" src="{{ asset('images/header_car.png') }}" alt="Hero Image"></div>
                             @endif
@@ -55,8 +58,10 @@
             <section class="my-10 selection:bg-[var(--primary)] selection:text-white">
                 <div class="gap-[30px] mb-6">
                     <h2 class="text-[32px] font-medium text-center">Our Vision</h2>
-                    <p class="text-center text-[18px]">
-                        <div class="text-center">{!! $about->vision_description ?? 'Our vision is to revolutionize the way people travel...' !!}</div>
+                    <p class="text-center  text-[18px] my-2">
+                       <div class="max-w-4xl mx-auto prose prose-lg text-center">
+    {!! $about->vision_description ?? 'Our vision is to revolutionize the way people travel...' !!}
+</div>
                     </p>
                 </div>
                 <div class="my-1">
@@ -91,7 +96,7 @@
                     <p class="font-normal text-[18px]">{{ $about->CEO_title ?? 'A word from our CEO' }} - <span class="font-bold">{{ $about->CEO_name ?? 'John Doe' }}</span></p>
                 </div>
                 <div class="text-center flex justify-center items-center whitespace-nowrap">
-                    <div class="text-center">
+                   <div class="max-w-4xl mx-auto prose prose-lg text-center gap-2">
                         @if($about && $about->CEO_quotes && is_array($about->CEO_quotes))
                             @foreach($about->CEO_quotes as $quote)
                                 <p>"{!! nl2br(e($quote)) !!}"</p>
@@ -139,7 +144,7 @@
                     @forelse($about->services as $key => $service)
                     <div class="flex flex-col items-start gap-[20px] flex-wrap">
                         <div class="flex gap-[10px] items-center justify-start">
-                            <div class="text-primary">{!! $service->svg !!}</div>
+                            <div class="text-primary svg-icon">{!! $service->svg !!}</div>
                             <h3 class="font-medium text-[24px] border-b-2 border-spacing-1 border-[#000000] leading-tight pb-0 cursor-pointer">{{ $service->title }}</h3>
                         </div>
                         <div class="flex gap-[10px] items-center justify-start"><p class="text-justify">{!! $service->description !!}</p></div>
@@ -158,6 +163,7 @@
             @include('frontend.partials.about-services-skeleton')
         </div>
     </div>
+
 
 
     {{-- ====================================================== --}}

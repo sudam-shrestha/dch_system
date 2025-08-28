@@ -1,7 +1,25 @@
 @props(['paginator', 'type'])
 
-<div class="flex justify-center text-sm mb-8">
-    <nav aria-label="Pagination">
+<div class="flex flex-col md:flex-row items-center md:justify-between mb-8 w-full">
+    <!-- Item count display -->
+    <div class="text-md font-semibold text-gray-700 flex self-end">
+        Showing {{ $paginator->firstItem() }} to {{ $paginator->lastItem() }} of {{ $paginator->total() }} 
+        {{-- {{ Str::plural($type, $paginator->total()) }} --}}
+         @if ($type === 'liked_vehicles')
+            Liked Vehicles
+         @elseif ($type==='liked_drivers')
+         Liked Drivers
+        @elseif($type==='driver_bookings')
+        Driver Bookings
+        @elseif ($type==='vehicle_bookings')
+        Vehicle Bookings
+        @else 
+            {{ Str::plural($type, $paginator->total()) }}
+        @endif
+    </div>
+
+    <!-- Pagination links -->
+    <nav class="flex" aria-label="Pagination">
         <ul class="inline-flex items-center space-x-1">
             <!-- Previous Page Link -->
             @if ($paginator->onFirstPage())
