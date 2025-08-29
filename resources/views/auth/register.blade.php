@@ -54,8 +54,9 @@
                         <label for="full-name" class="font-bold text-[18px] text-[#000000]">Full Name</label>
                         <div class="relative mt-1">
                             <span class="absolute inset-y-0 left-0 flex items-center pl-3">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
-                                    class="bi bi-person-plus-fill w-5 h-5 text-gray-400" viewBox="0 0 16 16">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                    fill="currentColor" class="bi bi-person-plus-fill w-5 h-5 text-gray-400"
+                                    viewBox="0 0 16 16">
                                     <path d="M1 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6" />
                                     <path fill-rule="evenodd"
                                         d="M13.5 5a.5.5 0 0 1 .5.5V7h1.5a.5.5 0 0 1 0 1H14v1.5a.5.5 0 0 1-1 0V8h-1.5a.5.5 0 0 1 0-1H13V5.5a.5.5 0 0 1 .5-.5" />
@@ -85,13 +86,12 @@
                         </div>
                         <p class="error-message text-red-500 text-sm mt-1"></p>
                     </div>
-                  
+
                     <div class="relative">
                         <label for="role-button" class="font-bold text-[18px] text-[#000000]">I am a</label>
 
                         <!-- This whole 'div' is our custom dropdown component -->
-                        <div x-data="{ open: false, selected: '', selectedLabel: 'Select Your Role' }"
-                            class="relative mt-1">
+                        <div x-data="{ open: false, selected: '', selectedLabel: 'Select Your Role' }" class="relative mt-1">
                             <!-- In your custom dropdown component -->
                             <input type="hidden" name="role" id="role-value" x-model="selected">
                             <!-- 1. The Fake Select Box (a button) -->
@@ -177,9 +177,10 @@
 
                             <button type="button"
                                 class="toggle-password absolute inset-y-0 right-0 flex items-center pr-3 cursor-pointer">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
-                                    class="bi bi-eye text-gray-400 w-5 h-5" viewBox="0 0 16 16" stroke="currentColor"
-                                    stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                                    fill="currentColor" class="bi bi-eye text-gray-400 w-5 h-5" viewBox="0 0 16 16"
+                                    stroke="currentColor" stroke-width="0.5" stroke-linecap="round"
+                                    stroke-linejoin="round">
                                     <path
                                         d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8M1.173 8a13 13 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5s3.879 1.168 5.168 2.457A13 13 0 0 1 14.828 8q-.086.13-.195.288c-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5s-3.879-1.168-5.168-2.457A13 13 0 0 1 1.172 8z" />
                                     <path
@@ -208,9 +209,10 @@
 
                             <span
                                 class="toggle-password absolute inset-y-0 right-0 flex items-center pr-3 cursor-pointer">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
-                                    class="bi bi-eye text-gray-400 w-5 h-5" viewBox="0 0 16 16" stroke="currentColor"
-                                    stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                                    fill="currentColor" class="bi bi-eye text-gray-400 w-5 h-5" viewBox="0 0 16 16"
+                                    stroke="currentColor" stroke-width="0.5" stroke-linecap="round"
+                                    stroke-linejoin="round">
                                     <path
                                         d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8M1.173 8a13 13 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5s3.879 1.168 5.168 2.457A13 13 0 0 1 14.828 8q-.086.13-.195.288c-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5s-3.879-1.168-5.168-2.457A13 13 0 0 1 1.172 8z" />
                                     <path
@@ -243,94 +245,93 @@
                     <span class="flex-shrink mx-4  text-[15px] text-[#000000] font-semibold">Or Sign in with</span>
                     <div class="flex-grow border-t border-gray-300"></div>
                 </div>
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-               <a href="{{ route('google.login') }}" 
-                class="flex items-center justify-center py-[8px] px-[35px] border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50">
-                <svg xmlns="http://www.w3.org/2000/svg" class="mr-2 text-primary rounded-full" width="16" height="16"
-                    fill="currentColor" class="bi bi-google" viewBox="0 0 16 16">
-                    <path
-                        d="M15.545 6.558a9.4 9.4 0 0 1 .139 1.626c0 2.434-.87 4.492-2.384 5.885h.002C11.978 15.292 10.158 16 8 16A8 8 0 1 1 8 0a7.7 7.7 0 0 1 5.352 2.082l-2.284 2.284A4.35 4.35 0 0 0 8 3.166c-2.087 0-3.86 1.408-4.492 3.304a4.8 4.8 0 0 0 0 3.063h.003c.635 1.893 2.405 3.301 4.492 3.301 1.078 0 2.004-.276 2.722-.764h-.003a3.7 3.7 0 0 0 1.599-2.431H8v-3.08z" />
-                </svg>
-                Google
-            </a>
-            <button type="button"
-                class="flex items-center justify-center py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50">
-                <svg class="w-5 h-5 mr-2 text-primary" fill="currentColor" viewBox="0 0 24 24">
-                    <path
-                        d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-1.5c-.84 0-1 .16-1 .97V12h2.5l-.5 3H13v6.95c5.05-.5 9-4.76 9-9.95z" />
-                </svg>
-                Facebook
-            </button>
-            <a href="{{ route('github.login') }}" 
-                class="flex items-center justify-center py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50">
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 mr-2 text-primary" width="16" height="16"
-                    fill="currentColor" class="bi bi-github" viewBox="0 0 16 16">
-                    <path
-                        d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8" />
-                </svg>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <a href="{{ route('google.login') }}"
+                        class="flex items-center justify-center py-[8px] px-[35px] border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="mr-2 text-primary rounded-full" width="16"
+                            height="16" fill="currentColor" class="bi bi-google" viewBox="0 0 16 16">
+                            <path
+                                d="M15.545 6.558a9.4 9.4 0 0 1 .139 1.626c0 2.434-.87 4.492-2.384 5.885h.002C11.978 15.292 10.158 16 8 16A8 8 0 1 1 8 0a7.7 7.7 0 0 1 5.352 2.082l-2.284 2.284A4.35 4.35 0 0 0 8 3.166c-2.087 0-3.86 1.408-4.492 3.304a4.8 4.8 0 0 0 0 3.063h.003c.635 1.893 2.405 3.301 4.492 3.301 1.078 0 2.004-.276 2.722-.764h-.003a3.7 3.7 0 0 0 1.599-2.431H8v-3.08z" />
+                        </svg>
+                        Google
+                    </a>
+                    <button type="button"
+                        class="flex items-center justify-center py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50">
+                        <svg class="w-5 h-5 mr-2 text-primary" fill="currentColor" viewBox="0 0 24 24">
+                            <path
+                                d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-1.5c-.84 0-1 .16-1 .97V12h2.5l-.5 3H13v6.95c5.05-.5 9-4.76 9-9.95z" />
+                        </svg>
+                        Facebook
+                    </button>
+                    <a href="{{ route('github.login') }}"
+                        class="flex items-center justify-center py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 mr-2 text-primary" width="16"
+                            height="16" fill="currentColor" class="bi bi-github" viewBox="0 0 16 16">
+                            <path
+                                d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8" />
+                        </svg>
 
-                Github
-            </a>
-        </div>
+                        Github
+                    </a>
+                </div>
             </div>
 
             <!-- Step 2: Verification Code -->
-            <div class="form-step hidden" data-step="2">
-                <div class="text-center mb-1">
-                    <h1 class="text-[32px] text-[#000000] font-bold ">
-                        Enter Verification code!
-                    </h1>
-                </div>
-                <p class="mb-4 flex justify-center items-center text-center text-[16px] text-[#000000] whitespace-break-spaces">
-                    Please enter the verification code sent to your registered
-                    email/phone number to complete your verification.
-                </p>
-                <p id="verification-error" class="text-red-500 text-center mb-4"></p>
-                <div class="flex justify-center gap-2 sm:gap-4 mb-6 otp-container">
-                    <input type="number"
-                        class="otp-input w-12 h-14 sm:w-16 sm:h-16 text-center text-2xl font-semibold border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
-                        maxlength="1" />
-                    <input type="number"
-                        class="otp-input w-12 h-14 sm:w-16 sm:h-16 text-center text-2xl font-semibold border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
-                        maxlength="1" />
-                    <input type="number"
-                        class="otp-input w-12 h-14 sm:w-16 sm:h-16 text-center text-2xl font-semibold border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
-                        maxlength="1" />
-                    <input type="number"
-                        class="otp-input w-12 h-14 sm:w-16 sm:h-16 text-center text-2xl font-semibold border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
-                        maxlength="1" />
-                    <input type="number"
-                        class="otp-input w-12 h-14 sm:w-16 sm:h-16 text-center text-2xl font-semibold border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
-                        maxlength="1" />
-                    <input type="number"
-                        class="otp-input w-12 h-14 sm:w-16 sm:h-16 text-center text-2xl font-semibold border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
-                        maxlength="1" />
-                </div>
-                <div class="flex justify-between items-center text-sm text-gray-600 mb-8">
-                    <p class="text-[14px]">
-                        Remaining Time:
-                        <span id="timer" class="font-medium text-primary">10:00s</span>
-                    </p>
-                    <p>
-                        Didn't got the code?
-                        <a href="#" id="resend-code" class="font-medium text-primary hover:text-primary">Resend</a>
-                    </p>
-                </div>
-                <div class="space-y-4">
-                    <button type="button"
-                        class="next-btn w-full bg-primary text-white font-bold py-3 px-4 rounded-lg mt-8  transition-colors">
-                        Verify Code
-                    </button>
-                    <button type="button"
-                        class="cancel-btn w-full bg-primary text-white font-bold py-3 px-4 rounded-lg mt-8  transition-colors">
-                        Cancel
-                    </button>
-                </div>
-                <p class="text-center text-[16px] text-[#000000] mt-8">
-                    Want to know why we ask for this code?
-                    <a href="#" class="text-primary text-[16px] font-semibold hover:underline">Learn more.</a>
-                </p>
-            </div>
+           <div class="form-step hidden" data-step="2">
+    <div class="text-center mb-4">
+        <h1 class="text-2xl sm:text-3xl md:text-4xl text-[#000000] font-bold">
+            Enter Verification Code
+        </h1>
+    </div>
+    <p class="mb-4 text-center text-sm sm:text-base text-[#000000] whitespace-normal px-4 sm:px-6">
+        Please enter the verification code sent to your registered email/phone number to complete your verification.
+    </p>
+    <p id="verification-error" class="text-red-500 text-center mb-4 text-sm sm:text-base"></p>
+    <div class="flex justify-center gap-2 sm:gap-4 mb-6 otp-container flex-wrap">
+        <input type="number"
+            class="otp-input w-10 h-12 sm:w-12 sm:h-14 md:w-16 md:h-16 text-center text-lg sm:text-xl md:text-2xl font-semibold border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
+            maxlength="1" />
+        <input type="number"
+            class="otp-input w-10 h-12 sm:w-12 sm:h-14 md:w-16 md:h-16 text-center text-lg sm:text-xl md:text-2xl font-semibold border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
+            maxlength="1" />
+        <input type="number"
+            class="otp-input w-10 h-12 sm:w-12 sm:h-14 md:w-16 md:h-16 text-center text-lg sm:text-xl md:text-2xl font-semibold border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
+            maxlength="1" />
+        <input type="number"
+            class="otp-input w-10 h-12 sm:w-12 sm:h-14 md:w-16 md:h-16 text-center text-lg sm:text-xl md:text-2xl font-semibold border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
+            maxlength="1" />
+        <input type="number"
+            class="otp-input w-10 h-12 sm:w-12 sm:h-14 md:w-16 md:h-16 text-center text-lg sm:text-xl md:text-2xl font-semibold border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
+            maxlength="1" />
+        <input type="number"
+            class="otp-input w-10 h-12 sm:w-12 sm:h-14 md:w-16 md:h-16 text-center text-lg sm:text-xl md:text-2xl font-semibold border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
+            maxlength="1" />
+    </div>
+    <div class="flex flex-col sm:flex-row justify-between items-center text-sm text-gray-600 mb-8 px-4 sm:px-6">
+        <p class="text-[13px] sm:text-[14px] mb-2 sm:mb-0">
+            Remaining Time:
+            <span id="timer" class="font-medium text-primary">10:00s</span>
+        </p>
+        <p>
+            Didn't get the code?
+            <a href="#" id="resend-code" class="font-medium text-primary hover:text-primary">Resend</a>
+        </p>
+    </div>
+    <div class="space-y-4 px-4 sm:px-6">
+        <button type="button"
+            class="next-btn w-full bg-primary text-white font-bold py-2 sm:py-3 px-4 rounded-lg transition-colors">
+            Verify Code
+        </button>
+        <button type="button"
+            class="cancel-btn w-full bg-primary text-white font-bold py-2 sm:py-3 px-4 rounded-lg transition-colors">
+            Cancel
+        </button>
+    </div>
+    <p class="text-center text-sm sm:text-base text-[#000000] mt-6 sm:mt-8 px-4 sm:px-6">
+        Want to know why we ask for this code?
+        <a href="#" class="text-primary text-sm sm:text-base font-semibold hover:underline">Learn more.</a>
+    </p>
+</div>
 
             <!-- Step 3: Profile Picture -->
             <div class="form-step hidden" data-step="3">
@@ -366,7 +367,8 @@
                 <label for="profile-picture-upload" id="image-label"
                     class=" relative flex flex-col items-center justify-center w-full h-64 border-2 border-gray-300 border-solid rounded-lg cursor-pointer bg-gray-50 hover:bg-gray-100 overflow-hidden">
                     <div class="flex flex-col items-center justify-center pt-5 pb-6" id="upload-info">
-                        <svg class="w-16 h-16 mb-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg class="w-16 h-16 mb-4 text-gray-400" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z">
                             </path>
@@ -402,21 +404,21 @@
                 <ul class="space-y-3 mb-8 text-gray-700 text-base">
                     <li class="flex items-start">
                         <svg class="w-6 h-6 text-primary mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586
         7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
                         </svg>
                         <span>Photocopies and printouts of documents will not be accepted.</span>
                     </li>
                     <li class="flex items-start">
                         <svg class="w-6 h-6 text-primary mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586
         7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
                         </svg>
                         <span>The photo and all details must be clearly visible.</span>
                     </li>
                     <li class="flex items-start">
                         <svg class="w-6 h-6 text-primary mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586
         7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
                         </svg>
                         <span>Only files less than 10MB in JPG, JPEG, PNG, or PDF format will be accepted.</span>
@@ -430,12 +432,14 @@
 
 
                     <div class="flex flex-col items-center justify-center pt-5 pb-6">
-                        <svg class="w-16 h-16 mb-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg class="w-16 h-16 mb-4 text-gray-400" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12">
                             </path>
                         </svg>
-                        <p class="mb-2 text-sm text-gray-500"><span class="font-semibold">Click to upload</span> or drag
+                        <p class="mb-2 text-sm text-gray-500"><span class="font-semibold">Click to upload</span> or
+                            drag
                             and drop</p>
                         <p class="text-xs text-gray-500">JPG, PNG, PDF (MAX. 10MB)</p>
                     </div>
@@ -504,7 +508,6 @@
         </form>
     </div>
     @push('scripts')
-
-    <script src="{{ asset('assets/js/custom/register.js') }}"></script>
+        <script src="{{ asset('assets/js/custom/register.js') }}"></script>
     @endpush
 </x-guest-layout>

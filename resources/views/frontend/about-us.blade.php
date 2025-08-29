@@ -95,7 +95,7 @@
                    @endif
                     <p class="font-normal text-[18px]">{{ $about->CEO_title ?? 'A word from our CEO' }} - <span class="font-bold">{{ $about->CEO_name ?? 'John Doe' }}</span></p>
                 </div>
-                <div class="text-center flex justify-center items-center whitespace-nowrap">
+                <div class="text-center flex justify-center items-center whitespace-wrap">
                    <div class="max-w-4xl mx-auto prose prose-lg text-center gap-2">
                         @if($about && $about->CEO_quotes && is_array($about->CEO_quotes))
                             @foreach($about->CEO_quotes as $quote)

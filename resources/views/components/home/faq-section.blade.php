@@ -18,7 +18,7 @@
     selectItem(item) {
       this.activeItem = this.activeItem === item ? null : item;
     }
-  }" class="max-w-6xl mx-auto px-4  sm:px-6 lg:px-8 my-4">
+  }" class="max-w-6xl mx-auto px-4  sm:px-6 lg:px-4 my-4">
     <template x-for="item in items" :key="item.title">
       <div class="mb-3 rounded-lg border  shadow-sm">
         <!-- Header -->
