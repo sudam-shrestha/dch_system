@@ -64,6 +64,27 @@ class MyDashboardController extends Controller
             'likedDrivers' => $likedDrivers
         ]);
     }
+    public function cancelCarBooking($id)
+{
+    $user = Auth::user();
+    $passenger = Passenger::where('user_id', $user->id)->firstOrFail();
+
+    $booking = $passenger->car_bookings()->findOrFail($id);
+    $booking->delete();
+
+    return response()->json(['message' => 'Vehicle booking deleted successfully.']);
+}
+
+public function cancelDriverBooking($id)
+{
+    $user = Auth::user();
+    $passenger = Passenger::where('user_id', $user->id)->firstOrFail();
+
+    $booking = $passenger->driver_bookings()->findOrFail($id);
+    $booking->delete();
+
+    return response()->json(['message' => 'Driver booking deleted successfully.']);
+}
 public function search(Request $request)
 {
     $user = Auth::user();

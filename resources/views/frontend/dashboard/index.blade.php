@@ -61,9 +61,7 @@
                     <div id="vehicle-bookings-content">
                         @include('frontend.dashboard.partials.vehicle_bookings_list')
                     </div>
-                    {{-- <div id="vehicle-booking-pagination" class="pagination flex justify-center text-sm mb-8" @if($carBookings->isEmpty()) style="display: none;" @endif>
-                        @include('frontend.dashboard.partials.pagination', ['paginator' => $carBookings, 'type' => 'vehicle_bookings'])
-                    </div> --}}
+                  
                 </div>
 
                 <!-- Driver Bookings Panel -->
@@ -75,9 +73,7 @@
                     <div id="driver-bookings-content">
                         @include('frontend.dashboard.partials.driver_bookings_list')
                     </div>
-                    {{-- <div id="driver-booking-pagination" class="pagination flex justify-center text-sm mb-8" @if($driverBookings->isEmpty()) style="display: none;" @endif>
-                        @include('frontend.dashboard.partials.pagination', ['paginator' => $driverBookings, 'type' => 'driver_bookings'])
-                    </div> --}}
+                  
                 </div>
 
                 <!-- Liked Vehicles Panel -->
@@ -89,9 +85,7 @@
                     <div id="liked-vehicles-content">
                         @include('frontend.dashboard.partials.liked_vehicles_list')
                     </div>
-                    {{-- <div id="liked-vehicle-pagination" class="pagination flex justify-center text-sm mb-8" @if($likedVehicles->isEmpty()) style="display: none;" @endif>
-                        @include('frontend.dashboard.partials.pagination', ['paginator' => $likedVehicles, 'type' => 'liked_vehicles'])
-                    </div> --}}
+                  
                 </div>
 
                 <!-- Liked Drivers Panel -->
@@ -103,9 +97,7 @@
                     <div id="liked-drivers-content">
                         @include('frontend.dashboard.partials.liked_drivers_list')
                     </div>
-                    {{-- <div id="liked-driver-pagination" class="pagination flex justify-center text-sm mb-8" @if($likedDrivers->isEmpty()) style="display: none;" @endif>
-                        @include('frontend.dashboard.partials.pagination', ['paginator' => $likedDrivers, 'type' => 'liked_drivers'])
-                    </div> --}}
+                  
                 </div>
             </div>
         </div>
@@ -156,7 +148,7 @@
     </div>
 </div>
 
- @push('scripts')
+@push('scripts')
     <script>
         function confirmDialog() {
             return {
@@ -189,7 +181,7 @@
 
                     try {
                         const response = await fetch(this.actionUrl, {
-                            method: 'POST',
+                            method: 'POST', // Changed to POST as per route requirements
                             headers: {
                                 'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
                                 'X-Requested-With': 'XMLHttpRequest',
@@ -219,19 +211,29 @@
                                 }, 300);
                             }
                             
-                            window.dispatchEvent(new CustomEvent('show-flash-message', { detail: { type: 'success', message: data.message }}));
+                            window.dispatchEvent(new CustomEvent('show-flash-message', { detail: { type: 'success', message: data.message || 'Booking canceled successfully.' }}));
                         } else {
-                            throw new Error(data.message || 'An unknown error occurred.');
+                            throw new Error(data.message || 'Failed to cancel booking.');
                         }
 
                     } catch (error) {
                         window.dispatchEvent(new CustomEvent('show-flash-message', { detail: { type: 'error', message: error.message }}));
                     } finally {
-                        this(stats) this.close();
+                        this.close();
                     }
                 }
             }
         }
+
+        // Flash message handler
+        window.addEventListener('show-flash-message', (event) => {
+            const { type, message } = event.detail;
+            const flashContainer = document.createElement('div');
+            flashContainer.className = `mb-6 bg-${type === 'success' ? 'green' : 'red'}-100 border-l-4 border-${type === 'success' ? 'green' : 'red'}-500 text-${type === 'success' ? 'green' : 'red'}-700 p-4`;
+            flashContainer.innerHTML = `<p>${message}</p>`;
+            document.querySelector('.max-w-7xl').prepend(flashContainer);
+            setTimeout(() => flashContainer.remove(), 5000);
+        });
     </script>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script>
@@ -296,5 +298,5 @@
             attachPaginationListeners('#liked-drivers-content', '#liked-driver-search', 'liked_drivers', '#liked-driver-pagination');
         });
     </script>
-    @endpush
+@endpush
 </x-frontend-layout>
