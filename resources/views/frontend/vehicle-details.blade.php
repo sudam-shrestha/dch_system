@@ -90,8 +90,8 @@
                         @csrf
                         <input type="hidden" name="vehicle_id" value="{{ $vehicle->id }}">
                         <input type="hidden" name="passenger_id" value="{{ $passenger->id ?? '' }}">
-                        <input type="hidden" name="car_owner_id" value="{{ $vehicle->carOwner->id }}">
-                        <input type="hidden" name="vehicle_type_id" value="{{ $vehicle->vehicleType->id }}">
+                        <input type="hidden" name="car_owner_id" value="{{ $vehicle->carOwner->id ?? null }}">
+                        <input type="hidden" name="vehicle_type_id" value="{{ $vehicle->vehicleType->id ?? null }}">
                         @php
                             $today = now()->toDateString();
                             $booked = collect($bookedDates);
