@@ -22,7 +22,7 @@
 
     <!-- Testimonial Slider Container -->
   @if($testimonials->count() > 0)
-  <div class="testimonial-slider">
+  <div class="testimonial-slider ">
         <!-- Testimonial Card 1 -->
         @forelse($testimonials as $key => $testimonial)
         <div class="px-3">

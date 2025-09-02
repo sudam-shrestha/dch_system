@@ -71,7 +71,7 @@ body {
 }
 
 .container {
-    width: 80%;
+    width: 88%;
     margin: auto;
 }
 /* Firefox */
@@ -81,10 +81,15 @@ input[type="number"] {
 
 @media (max-width: 1450px) {
     .container {
-        width: 95%;
-        max-width: 1106px;
+        width: 88%;
+        
         margin: auto;
     }
+}
+@media (min-width: 1536px) {
+  .container {
+    max-width: 1636px;
+  }
 }
 
 /* Container for the navigation links */

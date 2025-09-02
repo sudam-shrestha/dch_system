@@ -1,6 +1,6 @@
 <section id="contact"
   class="relative bg-white selection:bg-[var(--primary)] selection:text-white my-5 md:my-10 md:py-5 mx-3 md:mx-5">
-  <div class="mx-auto max-w-2xl text-center">
+  <div class="mx-auto max-w-4xl text-center">
     <h2 class="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">Contact<span class="text-primary"> Us</span>
     </h2>
     <p class="mt-2 text-lg leading-8 text-gray-600">
@@ -9,7 +9,7 @@
   </div>
 
   <form id="contact-form" action="{{ route('contact-us') }}" method="POST"
-    class="mx-auto mt-16 max-w-2xl shadow-md rounded-lg px-6 py-6 sm:mt-10">
+    class="mx-auto mt-16 max-w-4xl shadow-md rounded-lg px-6 py-6 sm:mt-10">
     @csrf
 
     <div class="grid grid-cols-1 gap-x-8 gap-y-2 sm:grid-cols-2">

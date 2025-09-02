@@ -5,7 +5,7 @@
     @include('frontend.partials.hero-skeleton')
     <!-- Content -->
     <div class="hero-section grid md:grid-cols-2 items-center pb-5" id="hero-content" style="display: none;">
-        <div class="ml-4 md:ml-16 order-last md:order-first flex justify-center flex-col ">
+        <div class="ml-4 md:ml-16 lg:ml-[96px] order-last md:order-first flex justify-center flex-col ">
             <p class="font-bold text-gray-800 text-[32px] sm:text-[38px] md:text-[48px] whitespace-wrap">
                 {!! $home_page->hero_title ?? 'Find <span class="text-primary">Cars, Drivers and Passenger</span> at same place' !!}
             </p>

@@ -1,8 +1,8 @@
 <header x-data="{ sidebarOpen: false, scrolled: false, showProfileMenu: false, sidebarProfileMenu: false }"
     x-init="window.addEventListener('scroll', () => scrolled = window.scrollY > 0);" :class="{ 'shadow-md': scrolled }"
-    class="bg-white sticky top-0 z-[9999] transition duration-300 ease-in-out w-full">
+    class="bg-white sticky top-0 z-[9999] transition duration-300 ease-in-out w-full ">
     <nav>
-        <div class="container !max-w-[1145px] w-full flex justify-between md:grid grid-cols-4 h-[81px] py-5 gap-2 items-center">
+        <div class="container  w-full flex justify-between md:grid grid-cols-4 h-[81px] py-5 gap-2 items-center">
             <a href="{{ route('home') }}"
                 class="col-span-1 text-[1.3rem] font-bold md:text-2xl text-primary whitespace-nowrap">
                 Cab Hiring System

@@ -3,7 +3,7 @@
     <div class="w-3/4 h-8 md:h-10 mx-auto bg-gray-200 animate-pulse rounded my-10"></div>
 
     <!-- FAQ Items Placeholder -->
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 my-4">
+    <div class="max-w-8xl mx-auto px-4 sm:px-6 lg:px-8 my-4">
         @for ($i = 0; $i < 6; $i++)
             <div class="mb-3 rounded-lg border bg-gray-50 shadow-sm">
                 <!-- Header Placeholder -->

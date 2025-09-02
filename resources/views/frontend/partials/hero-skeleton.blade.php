@@ -1,7 +1,7 @@
 <!-- Hero Skeleton Loader -->
 <div class="hero-section grid md:grid-cols-2 items-center px-2 pb-5 md:-mt-2 md:-mb-5" id="hero-skeleton">
     <!-- Left Column: Text and Buttons Skeleton -->
-    <div class="ml-4 md:ml-16 order-last md:order-first flex justify-center flex-col gap-3">
+    <div class="ml-4 md:ml-16 lg:ml-24 order-last md:order-first flex justify-center flex-col gap-4">
         <!-- Title Placeholder -->
         <div class="h-10 sm:h-12 w-5/6 bg-gray-200 rounded-lg animate-pulse mb-3 mt-2"></div>
         <div class="h-10 sm:h-12 w-4/6 bg-gray-200 rounded-lg animate-pulse mb-3"></div>
