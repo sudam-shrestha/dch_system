@@ -32,7 +32,7 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->authGuard('admin')
-            ->registration()
+            // ->registration()
             ->sidebarCollapsibleOnDesktop()
             ->profile(EditProfile::class)
             
