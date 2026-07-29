@@ -3,7 +3,7 @@
         @csrf
         <div class="text-center mb-4">
             <h1 class="text-[32px] font-bold text-[#000000]">
-                Welcome To Cab-Hiring
+                Welcome To  {{config("app.name")}}
             </h1>
             <p class="text-[32px] font-bold !text-primary text-primary">
                 Sign in Now!
@@ -81,7 +81,7 @@
 
             <!-- reCAPTCHA -->
             <div class="relative">
-               
+
                 @if(config('services.recaptcha.secret_key'))
                     <div class="relative mt-1">
                     <div class="g-recaptcha" data-sitekey="{{ config('services.recaptcha.site_key') }}"
@@ -176,12 +176,12 @@
 
         function onRecaptchaExpired() {
             // Show expiration error via flash message
-          
+
             showToast('error', 'reCAPTCHA verification expired. Please try again.');
             $('#g-recaptcha-response-error').addClass('hidden').text('');
         }
         $(document).ready(function() {
-       
+
         // Form submission with AJAX
         $('#loginForm').on('submit', function(event) {
             event.preventDefault(); // Prevent default form submission
@@ -207,7 +207,7 @@
                     // Clear all error messages on success
                     $('.error-message').addClass('hidden').text('');
                     // Show success message via flash message
-               
+
                     showToast('success', response.message || 'Login successful!');
                     // Redirect to intended URL or home
                     setTimeout(() => {
@@ -226,7 +226,7 @@ error: function(xhr) {
 
         // A) Handle the "Invalid Credentials" case specifically with a toast
         if (response.message && response.message.includes('These credentials do not match')) {
-                  
+
                     showToast('error', response.message);
         }
 
@@ -236,7 +236,7 @@ error: function(xhr) {
                 // Construct the ID for the error message element
                 const errorFieldId = `#${field.replace(/[\.\[\]]/g, '-')}-error`;
                 const $errorField = $(errorFieldId);
-                
+
                 // If a dedicated placeholder for the error exists, use it.
                 // This will now correctly find #g-recaptcha-response-error
                 if ($errorField.length) {
@@ -244,17 +244,17 @@ error: function(xhr) {
                 } else {
                     // Fallback to a toast if a dedicated error field isn't found
                     // This is good for unexpected errors.
-                 
+
                     showToast('error', messages.join(' '));
                 }
             });
         }
     } else {
         // Fallback for non-JSON errors or network issues
-         
+
             showToast('error', 'An unexpected error occurred. Please try again.');
     }
-    
+
     // Restore scroll position
     $(window).scrollTop(scrollPosition);
 },
@@ -267,7 +267,7 @@ error: function(xhr) {
             });
         });
 
-        
+
     });
     </script>
     @endpush

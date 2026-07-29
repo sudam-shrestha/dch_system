@@ -15,18 +15,19 @@ class Vehicle extends Model
     'tags' => 'array',
     'meta_keywords' => 'array',
     ];
-            protected $fillable = [
-                'car_owner_id',
-                'vehicle_type_id',
-                'name',
-                'short_description',
-                'description',
-                'seat',
-                'transmission',
-                'pictures',
-                'location_range',
-                'meta_keywords'
-            ];
+            // protected $fillable = [
+            //     'car_owner_id',
+            //     'vehicle_type_id',
+            //     'name',
+            //     'short_description',
+            //     'description',
+            //     'seat',
+            //     'transmission',
+            //     'pictures',
+            //     'location_range',
+            //     'meta_keywords'
+            // ];
+            protected $guarded = [];
 
             public function carOwner()
             {
@@ -51,13 +52,13 @@ class Vehicle extends Model
     public function isLikedByCurrentUser(): bool
     {
         $user = Auth::user();
-    
+
 
         // If no user is logged in, or the user is not a passenger, they can't have liked it.
         if (!$user || !$user->passenger) {
             return false;
         }
-        
+
         // Eager load the relationship if it's not already loaded for efficiency.
         // This prevents N+1 query issues in a loop.
         if (!$this->relationLoaded('likedByPassengers')) {

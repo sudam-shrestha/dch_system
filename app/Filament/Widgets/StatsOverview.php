@@ -11,11 +11,12 @@ use App\Models\Vehicle;
 use App\Models\CarBooking;
 use App\Models\DriverBooking;
 use Carbon\Carbon;
+use Filament\Notifications\Notification;
 
 class StatsOverview extends BaseWidget
 {
     protected static ?int $sort = 1;
-   
+
     protected function getStats(): array
     {
         $startDate = Carbon::now()->subDays(7);
@@ -127,4 +128,5 @@ class StatsOverview extends BaseWidget
                 ->color($driverBookingsTrendColor),
         ];
     }
+
 }

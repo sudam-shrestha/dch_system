@@ -133,13 +133,13 @@ class VehicleResource extends Resource
                         ]),
                     Forms\Components\TextInput::make('wheel_drive')
                         ->required()
-                        ->numeric()
+                         ->numeric()
                         ->maxLength(255),
                     Forms\Components\TextInput::make('rating')
                         ->required()
                         ->step(0.1)
                         ->numeric(),
-                    
+
                     Forms\Components\TextInput::make('price')
                         ->required()
                         ->minValue(500)

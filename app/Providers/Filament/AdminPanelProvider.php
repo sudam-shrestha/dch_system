@@ -3,6 +3,7 @@
 namespace App\Providers\Filament;
 
 use App\Filament\Pages\Auth\EditProfile;
+use App\Filament\Pages\Dashboard;
 use App\Filament\Widgets\RecentCarBooking;
 use App\Filament\Widgets\RecentDriverBooking;
 use App\Filament\Widgets\StatsOverview;
@@ -11,6 +12,7 @@ use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
 use Filament\Pages;
+use Filament\Pages\Auth\Login;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
@@ -35,7 +37,7 @@ class AdminPanelProvider extends PanelProvider
             // ->registration()
             ->sidebarCollapsibleOnDesktop()
             ->profile(EditProfile::class)
-            
+
             ->login()
             ->colors([
                 'primary' => Color::Indigo,
@@ -45,7 +47,8 @@ class AdminPanelProvider extends PanelProvider
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\\Filament\\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\\Filament\\Pages')
             ->pages([
-                Pages\Dashboard::class,
+               Pages\Dashboard::class,
+            // \App\Filament\Pages\Dashboard::class,
             ])
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\\Filament\\Widgets')
             ->widgets([
@@ -74,9 +77,9 @@ class AdminPanelProvider extends PanelProvider
                 // BreezyCore::make()
                 // ->myProfile()
                 // ->enableTwoFactorAuthentication(force: false)
-                // ->enableBrowserSessions(condition: true) 
+                // ->enableBrowserSessions(condition: true)
             // )
-             
+
             ;
     }
 }

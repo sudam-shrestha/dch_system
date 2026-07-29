@@ -11,6 +11,7 @@ class EditVehicle extends EditRecord
 {
     protected static string $resource = VehicleResource::class;
 
+
     protected function getHeaderActions(): array
     {
         return [
@@ -21,7 +22,7 @@ class EditVehicle extends EditRecord
 {
     return $this->getResource()::getUrl('index');
 }
-   
+
     protected function getSavedNotification(): ?Notification
     {
         return Notification::make()

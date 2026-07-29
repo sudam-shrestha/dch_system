@@ -40,7 +40,7 @@
             <div class="form-step" data-step="1">
                 <div class="text-center mb-4">
                     <h1 class="text-[32px] font-bold  text-[#000000]">
-                        Welcome To Cab-Hiring
+                        Welcome To {{config("app.name")}}
                     </h1>
                     <p class="text-[32px] font-bold text-primary ">
                         Register Now!

@@ -148,7 +148,19 @@ class CarBookingResource extends Resource
                         'booked' => 'Booked',
                         'rejected' => 'Rejected',
                         'completed' => 'Completed'
-                    ]),
+                    ])->afterStateUpdated(function ($record, $state) {
+    $messages = [
+        'pending' => 'Booking has been marked as pending.',
+        'booked' => 'Booking has been confirmed successfully!',
+        'rejected' => 'Booking has been rejected successfully!',
+        'completed' => 'Booking has been completed successfully!',
+    ];
+
+    Notification::make()
+        ->success()
+        ->title($messages[$state] ?? 'Booking status updated successfully!')
+        ->send();
+}),
                 Tables\Columns\TextColumn::make('date')
                     ->date()
                     ->sortable()
@@ -161,7 +173,7 @@ class CarBookingResource extends Resource
                 Tables\Columns\TextColumn::make('to')
                     ->searchable()
                     ->icon('heroicon-o-flag'),
-              
+
 
                 Tables\Columns\TextColumn::make('payment_type')
                     ->searchable()

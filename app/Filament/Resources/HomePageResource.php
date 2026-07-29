@@ -23,7 +23,7 @@ class HomePageResource extends Resource
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
 
-    
+
     protected static ?string $navigationGroup = 'Page Management';
     public static function getNavigationBadge(): ?string
     {
@@ -61,7 +61,7 @@ class HomePageResource extends Resource
                     ->default(null)
                     ->columnSpanFull(),
                 Forms\Components\RichEditor::make('hero_description')
-                    ->maxLength(255)
+                    ->maxLength(2555)
                     ->default(null)
                     ->columnSpanFull(),
                 Forms\Components\FileUpload::make('hero_images')
@@ -87,7 +87,7 @@ class HomePageResource extends Resource
                 Forms\Components\Textarea::make('register_cta_description')
                     ->columnSpanFull(),
                 Forms\Components\FileUpload::make('register_cta_image')
-                    
+
                     ->directory('register-cta-image')
                     ->columnSpanFull(),
 
@@ -95,7 +95,7 @@ class HomePageResource extends Resource
                     ->grid(2)
                     ->relationship('whyUs')
                     ->schema([
-                    
+
             TextInput::make('title')
             ->required(),
             Textarea::make('description')
